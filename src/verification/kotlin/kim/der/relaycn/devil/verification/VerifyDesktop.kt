@@ -1,0 +1,63 @@
+package kim.der.relaycn.devil.verification
+
+import kim.der.relaycn.devil.main as generateMappings
+
+import java.nio.file.Files
+import java.nio.file.Path
+import java.util.jar.JarEntry
+import java.util.jar.JarFile
+import java.util.jar.JarOutputStream
+
+private fun copyEntries(input: Path, output: JarOutputStream, select: (String) -> Boolean) {
+    JarFile(input.toFile()).use { jar ->
+        for (entry in jar.entries()) {
+            if (!select(entry.name)) continue
+            output.putNextEntry(JarEntry(entry.name))
+            jar.getInputStream(entry).use { it.copyTo(output) }
+            output.closeEntry()
+        }
+    }
+}
+
+private fun generate(out: Path, vararg versions: String) =
+    generateMappings(arrayOf("rules/desktop.tsv", out.toString(), *versions))
+
+fun main(args: Array<String>) {
+    val old = Path.of(args[0])
+    val latest = Path.of(args[1])
+    val temp = Path.of(args[2])
+    val first = "1.14=$old"
+    val second = "1.15=$latest"
+    val generated = temp.resolve("reversed")
+    generate(generated, second, first)
+    for (version in listOf("1.14", "1.15")) {
+        for (extension in listOf("tiny", "tsv")) {
+            val name = "$version.$extension"
+            check(Files.mismatch(Path.of("mappings", name), generated.resolve(name)) == -1L) { "$name differs" }
+        }
+    }
+
+    // 测试输入保留具名类，删除其他指纹来源，模拟后续发行版移除一部分函数。
+    val keep = Files.readAllLines(generated.resolve("1.15.tiny")).filter { it.startsWith("c\t") }
+        .map { it.split('\t')[1] + ".class" }.toSet()
+    val subset = temp.resolve("subset.jar")
+    JarOutputStream(Files.newOutputStream(subset)).use { copyEntries(latest, it, keep::contains) }
+    val expanded = temp.resolve("expanded")
+    generate(expanded, first, "fixture=$subset", second)
+    for (version in listOf("1.14", "1.15")) {
+        val name = "$version.tsv"
+        check(Files.readAllLines(expanded.resolve(name)).containsAll(Files.readAllLines(generated.resolve(name))))
+        check(Files.mismatch(generated.resolve("$version.tiny"), expanded.resolve("$version.tiny")) == -1L)
+    }
+    check(Files.readAllLines(expanded.resolve("fixture.tsv")).size < Files.readAllLines(generated.resolve("1.15.tsv")).size)
+
+    // 两个原版计时类具有不同的原名，放在同一输入中可制造真实的职责冲突。
+    val conflict = temp.resolve("ambiguous.jar")
+    JarOutputStream(Files.newOutputStream(conflict)).use { jar ->
+        copyEntries(old, jar) { true }
+        copyEntries(latest, jar) { it == "com/corrodinggames/rts/gameFramework/br.class" }
+    }
+    val error = runCatching { generate(temp.resolve("conflict"), first, "ambiguous=$conflict") }.exceptionOrNull()
+    check(error is IllegalStateException && error.message == "GameTiming: expected one match, found 2") { "$error" }
+    println("Verified checked-in outputs, sparse third version and ambiguous GameTiming")
+}

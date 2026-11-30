@@ -1,9 +1,12 @@
 # version=1.15 sha256=8a550a37e2d8a5430866090d4e7d5892f9010b47f52a5a09350fc66c620deec9
 stable	owner	method	descriptor	evidence
-DesktopGame.initializePlatform	com/corrodinggames/rts/java/Main	h	()V	anchor
-DesktopGame.parseArguments	com/corrodinggames/rts/java/Main	a	([Ljava/lang/String;)V	anchor
-DesktopGame.readConsole	com/corrodinggames/rts/java/Main	f	()V	anchor
-DesktopRenderer.loadFont	com/corrodinggames/rts/java/e	a	(Lcom/corrodinggames/rts/java/f;Z)Lcom/corrodinggames/rts/java/f;	anchor
+DesktopLauncher.initializePlatform	com/corrodinggames/rts/java/Main	h	()V	anchor
+DesktopLauncher.readConsoleCommands	com/corrodinggames/rts/java/Main	f	()V	anchor
+DesktopLauncher.startDesktop	com/corrodinggames/rts/java/Main	a	([Ljava/lang/String;)V	anchor
+GameTiming.elapsedMillisSince	com/corrodinggames/rts/gameFramework/br	a	(J)F	bytecode
+GameTiming.millisBetween	com/corrodinggames/rts/gameFramework/br	a	(JJ)D	bytecode
+GameTiming.nowNanos	com/corrodinggames/rts/gameFramework/br	a	()J	bytecode
+SlickRenderer.getOrCreateFont	com/corrodinggames/rts/java/e	a	(Lcom/corrodinggames/rts/java/f;Z)Lcom/corrodinggames/rts/java/f;	anchor
 method_0022e618c4a31cad461f8de3	com/corrodinggames/rts/java/c/g	b	()V	fingerprint
 method_0079876e0b6ae03ff1a0b6c8	com/corrodinggames/rts/game/a/a	d	(Ljava/lang/String;)V	fingerprint
 method_008e0073ed241c6bc20318b5	com/corrodinggames/rts/java/c/b	g	()V	fingerprint
