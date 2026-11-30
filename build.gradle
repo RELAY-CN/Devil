@@ -5,3 +5,23 @@ plugins {
 repositories { mavenCentral() }
 dependencies { implementation 'org.ow2.asm:asm-tree:9.11.1' }
 application { mainClass = 'kim.der.relaycn.devil.MappingsKt' }
+
+sourceSets {
+    verification {
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+configurations.verificationImplementation.extendsFrom configurations.implementation
+
+tasks.register('verifyMappings', JavaExec) {
+    group = 'verification'
+    description = '用两个原版桌面 JAR 复核已提交的映射和歧义处理'
+    dependsOn verificationClasses
+    classpath = sourceSets.verification.runtimeClasspath
+    mainClass = 'kim.der.relaycn.devil.verification.VerifyDesktopKt'
+    doFirst {
+        args = ['game114', 'game115'].collect { file(providers.gradleProperty(it).get()).absolutePath }
+        args temporaryDir.absolutePath
+    }
+}

@@ -1,0 +1,2 @@
+/mappings/*.tsv text eol=lf
+/mappings/*.tiny text eol=lf

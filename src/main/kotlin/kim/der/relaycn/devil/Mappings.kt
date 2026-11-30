@@ -13,34 +13,39 @@ import java.util.jar.JarFile
 private const val GAME = "com/corrodinggames/"
 private val descriptorType = Regex("Lcom/corrodinggames/[^;]+;")
 private fun hash(bytes: ByteArray) = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))
-private data class Method(val owner: String, val name: String, val desc: String, val literals: Set<String>, val fingerprint: String)
-private data class Rule(val owner: String, val method: String, val anchors: Set<String>)
+private data class Method(val owner: String, val name: String, val desc: String, val fingerprint: String)
 
-private fun read(jar: Path): List<Method> = JarFile(jar.toFile()).use { input ->
+private fun read(jar: Path): List<ClassNode> = JarFile(jar.toFile()).use { input ->
     input.entries().asSequence().filter { it.name.startsWith(GAME) && it.name.endsWith(".class") }
-        .flatMap { entry ->
+        .map { entry ->
             val node = ClassNode()
             input.getInputStream(entry).use { ClassReader(it).accept(node, ClassReader.SKIP_DEBUG or ClassReader.SKIP_FRAMES) }
-            node.methods.asSequence().filter { !it.name.startsWith("<") }.map { method ->
-                val literals = method.instructions.filterIsInstance<LdcInsnNode>().mapNotNull { it.cst as? String }.toSet()
-                // 自动迁移要求有稳定文本及外部 API 调用，并保留指令序列和操作数，避免误配短 getter。
-                val calls = method.instructions.filterIsInstance<MethodInsnNode>().filterNot { it.owner.startsWith(GAME) }
-                val shape = buildString {
-                    append(descriptorType.replace(method.desc, "Lgame;"))
-                    for (insn in method.instructions) {
-                        if (insn.opcode < 0) continue
-                        append('|').append(insn.opcode)
-                        when (insn) {
-                            is LdcInsnNode -> append(':').append(insn.cst)
-                            is org.objectweb.asm.tree.IntInsnNode -> append(':').append(insn.operand)
-                            is MethodInsnNode -> if (!insn.owner.startsWith(GAME)) append(':').append(insn.owner).append('.').append(insn.name).append(insn.desc)
-                        }
+            node
+        }.toList()
+}
+
+private fun fingerprints(classes: List<ClassNode>) = classes.flatMap { node ->
+    node.methods.filter { !it.name.startsWith("<") }.map { method ->
+        val literals = method.instructions.filterIsInstance<LdcInsnNode>().mapNotNull { it.cst as? String }
+        // 文本和外部调用用于筛掉短 getter；不完整的操作数归一化只用于产生候选。
+        val externalCall = method.instructions.filterIsInstance<MethodInsnNode>().any { !it.owner.startsWith(GAME) }
+        val shape = buildString {
+            append(descriptorType.replace(method.desc, "Lgame;"))
+            for (insn in method.instructions) {
+                if (insn.opcode < 0) continue
+                append('|').append(insn.opcode)
+                when (insn) {
+                    is LdcInsnNode -> append(':').append(insn.cst)
+                    is org.objectweb.asm.tree.IntInsnNode -> append(':').append(insn.operand)
+                    is MethodInsnNode -> if (!insn.owner.startsWith(GAME)) {
+                        append(':').append(insn.owner).append('.').append(insn.name).append(insn.desc)
                     }
                 }
-                val key = if (literals.any { it.length >= 8 } && calls.isNotEmpty()) hash(shape.encodeToByteArray()) else ""
-                Method(node.name, method.name, method.desc, literals, key)
             }
-        }.toList()
+        }
+        val key = if (literals.any { it.length >= 8 } && externalCall) hash(shape.encodeToByteArray()) else ""
+        Method(node.name, method.name, method.desc, key)
+    }
 }
 
 fun main(args: Array<String>) {
@@ -48,7 +53,7 @@ fun main(args: Array<String>) {
     val rules = Files.readAllLines(Path.of(args[0])).filter { it.isNotBlank() && !it.startsWith("#") }.map {
         val parts = it.split('\t')
         require(parts.size >= 4) { "Expected owner, method and two or more anchors: $it" }
-        Rule(parts[0], parts[1], parts.drop(2).toSet())
+        MethodRule(parts[0], parts[1], parts.drop(2).toSet())
     }
     val out = Path.of(args[1])
     val inputs = args.drop(2).associate { spec ->
@@ -57,25 +62,27 @@ fun main(args: Array<String>) {
         parts[0] to Path.of(parts[1])
     }.toSortedMap()
     require(inputs.size == args.size - 2) { "Duplicate version" }
-    val methods = inputs.mapValues { read(it.value) }
-    val named = methods.mapValues { (_, entries) ->
-        rules.associateWith { rule ->
-            entries.singleOrNull { it.literals.containsAll(rule.anchors) }
-                ?: error("Missing or ambiguous anchor for ${rule.owner}.${rule.method}")
-        }
-    }
-    val unique = methods.mapValues { (_, entries) ->
-        entries.filter { it.fingerprint.isNotEmpty() }.groupBy { it.fingerprint }.filterValues { it.size == 1 }.mapValues { it.value.single() }
-    }
-    val keys = unique.values.map { it.keys }.reduce { a, b -> a.intersect(b) }.sorted()
     val rows = inputs.keys.associateWith { mutableListOf<String>() }
-    for ((version, aliases) in named) {
-        for ((rule, method) in aliases) rows.getValue(version).add(listOf(rule.owner + "." + rule.method, method.owner, method.name, method.desc, "anchor").joinToString("\t"))
+    val tiny = mutableMapOf<String, String>()
+    val unique = inputs.mapValues { (version, jar) ->
+        val classes = read(jar)
+        val names = DesktopNames(classes, rules)
+        val namedMethods = names.methods.map { (rule, method) ->
+            val owner = names.owner(rule)
+            val evidence = if (rule.anchors.isEmpty()) "bytecode" else "anchor"
+            rows.getValue(version).add(listOf(rule.owner + "." + rule.method, owner, method.name, method.desc, evidence).joinToString("\t"))
+            Triple(owner, method.name, method.desc)
+        }.toSet()
+        tiny[version] = names.tiny()
+        fingerprints(classes).filter { it.fingerprint.isNotEmpty() }.groupBy { it.fingerprint }
+            .filterValues { it.size == 1 }.mapValues { it.value.single() }
+            .filterValues { Triple(it.owner, it.name, it.desc) !in namedMethods }
     }
-    for (key in keys) {
-        if (inputs.keys.any { unique.getValue(it).getValue(key) in named.getValue(it).values }) continue
-        for (version in inputs.keys) {
-            val method = unique.getValue(version).getValue(key)
+    // 新版本缺失或重复的指纹只影响该版本，保留其他版本之间已经成立的对应关系。
+    val counts = unique.values.flatMap { it.keys }.groupingBy { it }.eachCount()
+    for ((version, entries) in unique) {
+        for ((key, method) in entries) {
+            if (counts.getValue(key) < 2) continue
             rows.getValue(version).add(listOf("method_" + key.take(24), method.owner, method.name, method.desc, "fingerprint").joinToString("\t"))
         }
     }
@@ -85,6 +92,8 @@ fun main(args: Array<String>) {
         val body = listOf("# version=$version sha256=" + hash(Files.readAllBytes(inputs.getValue(version))),
             "stable\towner\tmethod\tdescriptor\tevidence") + records.sorted()
         Files.writeString(out.resolve("$version.tsv"), body.joinToString("\n", postfix = "\n"))
-        println("$version: ${rules.size} named anchors, ${records.size - rules.size} unique fingerprints")
+        Files.writeString(out.resolve("$version.tiny"), tiny.getValue(version))
+        val candidates = records.count { it.endsWith("\tfingerprint") }
+        println("$version: ${records.size - candidates} reviewed methods, $candidates fingerprint candidates")
     }
 }
