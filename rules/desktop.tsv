@@ -1,0 +1,5 @@
+# Stable owner, method, exact string anchors
+DesktopGame	initializePlatform	displayModes	loading libRocket
+DesktopGame	parseArguments	Reading args	-debugscript requires parameters
+DesktopGame	readConsole	ADMIN	Too many stdin errors, ignoring
+DesktopRenderer	loadFont	font/Roboto-Bold.ttf	loadGlyphs
