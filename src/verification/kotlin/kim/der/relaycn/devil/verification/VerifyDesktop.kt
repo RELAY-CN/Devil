@@ -26,6 +26,8 @@ fun main(args: Array<String>) {
     val old = Path.of(args[0])
     val latest = Path.of(args[1])
     val temp = Path.of(args[2])
+    verifyRules(temp.resolve("rules"))
+    verifyRudp(latest, temp.resolve("rudp"))
     val first = "1.14=$old"
     val second = "1.15=$latest"
     val generated = temp.resolve("reversed")
@@ -59,5 +61,20 @@ fun main(args: Array<String>) {
     }
     val error = runCatching { generate(temp.resolve("conflict"), first, "ambiguous=$conflict") }.exceptionOrNull()
     check(error is IllegalStateException && error.message == "GameTiming: expected one match, found 2") { "$error" }
+    // 额外发行样本独立复现，候选集合不受可选输入是否存在影响。
+    for (spec in args.drop(3)) {
+        val version = spec.substringBefore('=')
+        val rules = when (version) {
+            "1.13.3" -> "rules/desktop.tsv"
+            else -> error("Unknown verification input: $version")
+        }
+        val extra = temp.resolve(version)
+        generateMappings(arrayOf(rules, extra.toString(), spec))
+        for (extension in listOf("tiny", "tsv")) {
+            val name = "$version.$extension"
+            check(Files.mismatch(Path.of("mappings", name), extra.resolve(name)) == -1L) { "$name differs" }
+        }
+        println("Verified $version output reproducibility")
+    }
     println("Verified checked-in outputs, sparse third version and ambiguous GameTiming")
 }

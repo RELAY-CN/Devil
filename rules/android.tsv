@@ -1,0 +1,3 @@
+# Android uses the same common/RUDP rules, without desktop launch and renderer rules.
+@include	common.tsv
+@include	rudp.tsv

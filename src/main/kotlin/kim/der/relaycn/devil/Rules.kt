@@ -1,0 +1,107 @@
+package kim.der.relaycn.devil
+
+import org.objectweb.asm.tree.ClassNode
+import org.objectweb.asm.tree.LdcInsnNode
+import java.nio.file.Files
+import java.nio.file.Path
+
+internal fun normalizeDescriptor(desc: String): String = desc
+    .replace(Regex("Lcom/corrodinggames/[^;]+;"), "Lgame;")
+    .replace(Regex("La/a/[^;]+;"), "Lrudp;")
+
+internal fun <T> Iterable<T>.one(label: String, predicate: (T) -> Boolean): T {
+    val hits = filter(predicate)
+    check(hits.size == 1) { "$label: expected one match, found ${hits.size}" }
+    return hits.single()
+}
+
+private data class Rule(val parts: List<String>, val source: String)
+private const val INTERNAL_NAME = "[A-Za-z_$][A-Za-z0-9_$]*(?:/[A-Za-z_$][A-Za-z0-9_$]*)*"
+private const val VALUE_TYPE = "\\[*(?:[ZCBSIFJD]|L$INTERNAL_NAME;)"
+private val methodDescriptor = Regex("\\((?:$VALUE_TYPE)*\\)(?:V|$VALUE_TYPE)")
+private val fieldDescriptor = Regex(VALUE_TYPE)
+// 把有语义的空格写成可见转义，避免编辑器清理行尾空格后改变匹配条件。
+private fun List<String>.anchors() = map { it.replace("\\u0020", " ") }.toSet()
+
+internal class Rules(path: Path) {
+    private val rows = mutableListOf<Rule>()
+    private val desktop = mutableListOf<MethodRule>()
+    private var rudp = false
+
+    init { load(path, linkedSetOf()) }
+
+    private fun load(path: Path, visiting: MutableSet<Path>) {
+        val real = path.toRealPath()
+        require(visiting.add(real)) { "Include cycle: ${(visiting + real).joinToString(" -> ")}" }
+        Files.readAllLines(real).forEachIndexed { index, line ->
+            if (line.isBlank() || line.startsWith("#")) return@forEachIndexed
+            val parts = line.split('\t')
+            val source = "$path:${index + 1}"
+            require(parts.none { it.isEmpty() }) { "$source: empty column" }
+            when (parts[0]) {
+                "@include" -> {
+                    require(parts.size == 2) { "$source: expected include path" }
+                    load(real.parent.resolve(parts[1]), visiting)
+                }
+                "@rudp" -> {
+                    require(parts.size == 1 && !rudp) { "$source: duplicate or invalid @rudp" }
+                    rudp = true
+                }
+                "c", "m", "f" -> {
+                    val minimum = when (parts[0]) { "c", "m" -> 5; else -> 4 }
+                    require(parts.size >= minimum && (parts[0] != "f" || parts.size == 4)) { "$source: invalid rule" }
+                    rows += Rule(parts, source)
+                }
+                else -> {
+                    require(parts.size >= 4 && parts[0] in setOf("DesktopLauncher", "SlickRenderer")) {
+                        "$source: unknown rule ${parts[0]}"
+                    }
+                    desktop += MethodRule(parts[0], parts[1], parts.drop(2).anchors())
+                }
+            }
+        }
+        visiting.remove(real)
+    }
+
+    fun apply(classes: List<ClassNode>): NamedMappings {
+        val names = NamedMappings(classes)
+        val strings = classes.associateWith { type ->
+            type.methods.flatMap { method -> method.instructions.filterIsInstance<LdcInsnNode>().mapNotNull { it.cst as? String } }.toSet()
+        }
+        for ((parts, source) in rows.filter { it.parts[0] == "c" }) {
+            val (_, alias, named) = parts
+            require(alias.matches(Regex("[A-Z][A-Za-z0-9]*")) && named.matches(Regex(INTERNAL_NAME))) {
+                "$source: invalid class name"
+            }
+            val anchors = parts.drop(3).anchors()
+            require(anchors.size >= 2) { "$source: class needs two distinct anchors" }
+            names.type(alias, classes.one("$source $alias") { strings.getValue(it).containsAll(anchors) }, named)
+        }
+        for ((parts, source) in rows.filter { it.parts[0] != "c" }) {
+            val (kind, alias, named, desc) = parts
+            require(named.matches(Regex("[a-z][A-Za-z0-9]*"))) { "$source: invalid member name" }
+            val owner = names.owner(alias)
+            if (kind == "f") {
+                val actual = if (desc.startsWith("L@") && desc.endsWith(';')) {
+                    "L${names.owner(desc.substring(2, desc.length - 1)).name};"
+                } else desc
+                require(fieldDescriptor.matches(actual)) { "$source: invalid field descriptor $desc" }
+                names.field(alias, named, owner.fields.one("$source $alias.$named") { it.desc == actual })
+            } else {
+                val descriptors = desc.split('|').toSet()
+                require(descriptors.all(methodDescriptor::matches)) {
+                    "$source: invalid method descriptor $desc"
+                }
+                val anchors = parts.drop(4).anchors()
+                val method = owner.methods.one("$source $alias.$named") { method ->
+                    !method.name.startsWith('<') && normalizeDescriptor(method.desc) in descriptors &&
+                        method.instructions.filterIsInstance<LdcInsnNode>().mapNotNull { it.cst as? String }.containsAll(anchors)
+                }
+                names.method(alias, named, method, "anchor")
+            }
+        }
+        if (rudp) addRudpNames(classes, names)
+        if (desktop.isNotEmpty()) DesktopNames(classes, desktop).contribute(names)
+        return names
+    }
+}
