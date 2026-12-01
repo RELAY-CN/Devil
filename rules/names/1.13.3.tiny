@@ -58,6 +58,25 @@ c	com/corrodinggames/librocket/a	com/corrodinggames/rts/java/SlickLibRocket
 	f	Lorg/newdawn/slick/opengl/renderer/SGL;	i	gl
 	f	Lcom/corrodinggames/librocket/b;	j	alertPopup
 	f	Lcom/corrodinggames/librocket/b;	k	activePopup
+	m	()Z	a	isIdle
+	m	(Lcom/ElementDocument;)Z	a	showDocumentAsPopup
+	m	(Lcom/ElementDocument;Ljava/lang/String;Ljava/lang/Object;Ljava/util/HashMap;)V	a	setupButtonElement
+	m	(Lcom/corrodinggames/librocket/b;)Lcom/ElementDocument;	a	createMessageBoxDocument
+	m	(Ljava/lang/String;Ljava/lang/String;)Ljava/util/regex/Matcher;	a	matchRegex
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;ZZ)Lcom/ElementDocument;	a	createPopupDocument
+	m	()Lcom/ElementDocument;	b	getPopupDocument
+	m	(Ljava/lang/String;)Ljava/lang/Object;	b	getDocumentMetadata
+	m	(Ljava/lang/String;Ljava/lang/String;)V	b	showPopupWithTitle
+	m	()Lcom/ElementDocument;	c	getAlertDocument
+	m	(Lcom/corrodinggames/librocket/b;)Z	c	showPopup
+	m	(Ljava/lang/String;)V	c	showPopupWithMessage
+	m	()Lcom/ElementDocument;	d	getAlertOrPopupDocument
+	m	()Lcom/ElementDocument;	e	getPopupOrActiveDocument
+	m	()Lcom/ElementDocument;	f	getAlertPopupOrActiveDocument
+	m	()Z	g	closeAnyPopup
+	m	()Z	h	closeAlertPopup
+	m	()Z	i	closePopup
+	m	()Ljava/lang/String;	j	getPopupTextInput
 c	com/corrodinggames/librocket/b	com/corrodinggames/librocket/CommonLibRocketPopup
 	f	Lcom/ElementDocument;	a	elementDocument
 	f	Ljava/lang/String;	b	title
@@ -676,6 +695,8 @@ c	com/corrodinggames/rts/a/k	com/corrodinggames/rts/appFramework/TouchEvent
 	m	()[F	d	getPointerX
 	m	()[I	e	getPointerIds
 	m	()[F	f	getPointerY
+	f	F	f	primaryPointerX
+	f	F	g	primaryPointerY
 c	com/corrodinggames/rts/a/l	com/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity
 	f	Lcom/corrodinggames/rts/a/l;	b	lastLoaded
 	f	Landroid/os/Handler;	c	uiHandler
@@ -1844,7 +1865,7 @@ c	com/corrodinggames/rts/game/units/a/d	com/corrodinggames/rts/game/units/action
 	m	()Lcom/corrodinggames/rts/game/units/a;	l_	getCurrentAttackMode
 	m	()Lcom/corrodinggames/rts/game/units/a;	n	getAndCacheAttackMode
 	m	()Z	p	isAvailableForSelection
-c	com/corrodinggames/rts/game/units/a/e	com/corrodinggames/rts/game/units/a/e
+c	com/corrodinggames/rts/game/units/a/e	com/corrodinggames/rts/game/units/actions/AttackMoveAction
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	(Lcom/corrodinggames/rts/game/units/ad;Z)I	a	getCountForUnit
 	m	()Ljava/lang/String;	b	getDisplayName
@@ -1853,6 +1874,7 @@ c	com/corrodinggames/rts/game/units/a/e	com/corrodinggames/rts/game/units/a/e
 	m	()Lcom/corrodinggames/rts/game/units/a/s;	f	getActionCategory
 	m	()Z	g	canQueueMultiple
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
+	m	()Lcom/corrodinggames/rts/game/units/ar;	m	getUnitType
 c	com/corrodinggames/rts/game/units/a/f	com/corrodinggames/rts/game/units/actions/GuardAction
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	(Lcom/corrodinggames/rts/game/units/ad;Z)I	a	getCountForUnit
@@ -9569,16 +9591,27 @@ c	com/corrodinggames/rts/gameFramework/f/ai	com/corrodinggames/rts/gameFramework
 	m	()Z	a	cancel
 	m	()V	b	start
 	m	()V	run	run
-c	com/corrodinggames/rts/gameFramework/f/aj	com/corrodinggames/rts/gameFramework/f/aj
+c	com/corrodinggames/rts/gameFramework/f/aj	com/corrodinggames/rts/gameFramework/network/NewConnectionRunnable
 	f	Ljava/net/ServerSocket;	c	serverSocket
 	f	Z	d	udp
 	f	I	i	uniqueAttemptCount
 	f	Lcom/corrodinggames/rts/gameFramework/f/aa;	m	networkEngine
+	f	Z	b	listening
+	f	J	e	attemptWindowStartMillis
+	f	Ljava/util/ArrayList;	h	connectionAttempts
+	f	Z	j	lockdownLogged
+	f	Z	k	uniqueLimitLogged
+	f	Z	l	sameIpLimitLogged
+	m	()V	a	stopListening
+	m	(Ljava/net/InetAddress;Z)Z	a	isIpAllowed
+	m	(Z)V	a	openServerSocket
 c	com/corrodinggames/rts/gameFramework/f/aj$1	com/corrodinggames/rts/gameFramework/network/NewConnectionRunnable$1
 c	com/corrodinggames/rts/gameFramework/f/ak	com/corrodinggames/rts/gameFramework/network/NewConnectionAttempt
 	f	Ljava/net/InetAddress;	a	address
 	f	I	b	attemptCount
 	f	Lcom/corrodinggames/rts/gameFramework/f/aj;	e	newConnectionRunnable
+	f	Z	c	attemptLimitLogged
+	f	Z	d	excessiveAttemptsLogged
 c	com/corrodinggames/rts/gameFramework/f/al	com/corrodinggames/rts/gameFramework/net/OutputNetStream
 	f	Ljava/io/DataOutputStream;	a	currentStream
 	f	Ljava/io/ByteArrayOutputStream;	b	byteStream
@@ -10303,6 +10336,9 @@ c	com/corrodinggames/rts/gameFramework/h/e	com/corrodinggames/rts/gameFramework/
 	m	()I	r	getMemoryUsage
 	m	()V	s	invalidateTeamImages
 	m	()V	t	preload
+	f	Z	h	filterBitmap
+	m	(Z)V	a	setFilterBitmap
+	m	()V	e	onFilterChanged
 c	com/corrodinggames/rts/gameFramework/h/f	com/corrodinggames/rts/gameFramework/render/BitmapOrTextureLazyColoring
 	f	Z	p	loaded
 	f	I	q	teamColor
@@ -10315,7 +10351,7 @@ c	com/corrodinggames/rts/gameFramework/h/f	com/corrodinggames/rts/gameFramework/
 	m	()Lcom/corrodinggames/rts/gameFramework/h/e;	d	getLoadedImage
 	m	()I	r	getMemoryUsage
 	m	()V	t	preload
-c	com/corrodinggames/rts/gameFramework/h/g	com/corrodinggames/rts/gameFramework/h/g
+c	com/corrodinggames/rts/gameFramework/h/g	com/corrodinggames/rts/gameFramework/render/CanvasDirect
 	f	Landroid/graphics/Canvas;	a	canvas
 	f	Z	b	enabled
 	m	()V	a	restore
@@ -10333,6 +10369,14 @@ c	com/corrodinggames/rts/gameFramework/h/g	com/corrodinggames/rts/gameFramework/
 	m	([FIILandroid/graphics/Paint;)V	a	drawLines
 	m	()V	b	save
 	m	()Z	c	isEnabled
+	m	(FF)V	a	scale
+	m	(Landroid/graphics/Bitmap;FFLandroid/graphics/Paint;)V	a	drawBitmap
+	m	(Landroid/graphics/Bitmap;Landroid/graphics/Matrix;Landroid/graphics/Paint;)V	a	drawBitmap
+	m	(Landroid/graphics/Bitmap;Landroid/graphics/Rect;Landroid/graphics/RectF;Landroid/graphics/Paint;)V	a	drawBitmap
+	m	(Landroid/graphics/Rect;Landroid/graphics/Region$Op;)V	a	clipRect
+	m	(Landroid/graphics/RectF;Landroid/graphics/Region$Op;)V	a	clipRect
+	m	(Lcom/corrodinggames/rts/gameFramework/h/i;)V	a	executeDrawCommand
+	m	(FF)V	b	translate
 c	com/corrodinggames/rts/gameFramework/h/h	com/corrodinggames/rts/gameFramework/render/CanvasLike
 	m	()V	a	restore
 	m	(FFF)V	a	rotate
@@ -12346,21 +12390,31 @@ c	com/corrodinggames/rts/java/e	com/corrodinggames/rts/java/SlickRenderer
 	m	()Lcom/corrodinggames/rts/gameFramework/h/e;	l	getOOMImage
 	m	()Lorg/newdawn/slick/Color;	m	getCachedColor
 	m	()Z	n	shouldScaleFontForUiScale
+	m	(Lcom/corrodinggames/rts/java/f;Ljava/lang/String;Z)Lorg/newdawn/slick/Font;	a	getFontWithGlyphs
 c	com/corrodinggames/rts/java/f	com/corrodinggames/rts/java/FontKey
 	f	I	a	size
 	f	Z	b	bold
 	f	Z	c	fallback
 	f	Lorg/newdawn/slick/Font;	d	font
-	f	I	e	index
-	f	[Ljava/lang/String;	f	fallbackFonts
+	f	I	e	nextGlyphTextIndex
+	f	[Ljava/lang/String;	f	loadedGlyphTexts
 	f	Lcom/corrodinggames/rts/java/e;	g	canvas
+	m	()Lcom/corrodinggames/rts/java/f;	a	copy
+	m	(Ljava/lang/String;)Z	a	hasGlyphsForText
+	m	(Ljava/lang/String;)V	b	rememberGlyphText
 c	com/corrodinggames/rts/java/g	com/corrodinggames/rts/java/InGameActivityJava
 	m	(I)V	c	selectMenuOption
 	m	(I)V	d	selectMenuOptionInternal
-c	com/corrodinggames/rts/java/h	com/corrodinggames/rts/java/h
+c	com/corrodinggames/rts/java/h	com/corrodinggames/rts/java/DesktopGuiEngine
 	f	Lcom/corrodinggames/librocket/a;	b	slickLibRocket
 	f	Lcom/corrodinggames/rts/java/Main;	c	desktopLauncher
 	f	Lcom/corrodinggames/rts/java/d;	d	javaGameView
+	f	Lcom/corrodinggames/rts/java/h;	a	instance
+	m	()Lcom/corrodinggames/rts/java/h;	a	getInstance
+	m	(Lcom/corrodinggames/rts/java/Main;Lcom/corrodinggames/librocket/a;Lcom/corrodinggames/rts/java/d;)Lcom/corrodinggames/rts/java/h;	a	createInstance
+	m	()V	b	showMainMenu
+	m	(Lcom/corrodinggames/rts/java/Main;Lcom/corrodinggames/librocket/a;Lcom/corrodinggames/rts/java/d;)V	b	initialize
+	m	()V	c	showSettings
 c	com/corrodinggames/rts/java/j	com/corrodinggames/rts/java/j
 	f	Lcom/corrodinggames/rts/gameFramework/f/c;	b	connection
 c	com/corrodinggames/rts/java/k	com/corrodinggames/rts/java/DesktopGameHooks
@@ -12542,3 +12596,21 @@ c	com/corrodinggames/rts/java/x	com/corrodinggames/rts/java/SlickKeycodes
 	m	(IIZ)Z	a	isKeyDownWithModifierMask
 	m	(II)F	b	getJoystickAxisValue
 	m	(II)Ljava/lang/String;	c	getKeyBindingLabel
+c	com/corrodinggames/rts/a/o	com/corrodinggames/rts/appFramework/ReplaySelectActivity
+	m	()[Ljava/lang/String;	j	listReplayFiles
+c	com/corrodinggames/rts/game/units/custom/d/a/b	com/corrodinggames/rts/game/units/custom/resources/builtIn/BuiltInResourceAmmo
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	resetAmount
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	b	addAmount
+c	com/corrodinggames/rts/game/units/custom/d/a/d	com/corrodinggames/rts/game/units/custom/resources/builtIn/BuiltInResourceEnergy
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	resetAmount
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	b	addAmount
+c	com/corrodinggames/rts/game/units/custom/d/a/e	com/corrodinggames/rts/game/units/custom/resources/builtIn/BuiltInResourceHp
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	resetAmount
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	b	addAmount
+c	com/corrodinggames/rts/game/units/custom/d/a/f	com/corrodinggames/rts/game/units/custom/resources/builtIn/BuiltInResourceShield
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	resetAmount
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	b	addAmount
