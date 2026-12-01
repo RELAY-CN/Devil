@@ -1,8 +1,12 @@
 plugins {
+    id 'org.jetbrains.dokka' version '2.3.0'
     id 'application'
     id 'org.jetbrains.kotlin.jvm' version '2.4.21'
 }
 repositories { mavenCentral() }
+dokka.dokkaPublications.named('html') {
+    outputDirectory.set(layout.projectDirectory.dir('Java-Doc/pages/snapshot'))
+}
 dependencies { implementation 'org.ow2.asm:asm-tree:9.11.1' }
 application { mainClass = 'kim.der.relaycn.devil.MappingsKt' }
 
