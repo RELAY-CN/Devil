@@ -1,0 +1,7 @@
+# Names follow GermanCoding/RUDP; structural member rules are in RudpNames.kt.
+c	Segment	net/rudp/impl/Segment	Invalid segment	Invalid segment:
+c	ReliableSocket	net/rudp/ReliableSocket	ReliableSocket-Closing	Socket input is already shutdown
+c	ReliableSocketProfile	net/rudp/ReliableSocketProfile	IOException on ReliableSocketProfile default:	maxSendQueueSize	maxRecvQueueSize
+m	Segment	parse	([BII)Lrudp;|([BI)Lrudp;	Invalid segment	Invalid segment:
+m	ReliableSocketProfile	checkValue	(Ljava/lang/String;III)V	 out of range
+@rudp

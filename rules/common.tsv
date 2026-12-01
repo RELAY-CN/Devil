@@ -1,0 +1,75 @@
+# kind, alias, named class / named method / named field, descriptor (methods/fields), exact anchors
+# Game object descriptors normalize to Lgame;. RUDP descriptors normalize to Lrudp;.
+c	GameEngine	com/corrodinggames/rts/gameFramework/GameEngine	GameEngine:GameEngine()	gameEngine already created
+c	RWGameEngine	com/corrodinggames/rts/game/RWGameEngine	GameEngine init has already been called	NetworkEngine	ReplayEngine
+c	NetworkEngine	com/corrodinggames/rts/gameFramework/net/NetworkEngine	setCurrentStepRate:	sendServerInfo: we are not a server!
+c	GameSaver	com/corrodinggames/rts/gameFramework/GameSaver	Section: unit shells	Section: CurrentUnitId
+c	ReplayEngine	com/corrodinggames/rts/gameFramework/ReplayEngine	startReplayingFile: A replay is already playing	startSaving: A replay is already saving
+c	UnitConfig	com/corrodinggames/rts/gameFramework/utility/UnitConfig	Not tracking reads	Could not find section: [
+c	InputNetStream	com/corrodinggames/rts/gameFramework/net/InputNetStream	InputNetStream:endBlock	Skipping end block:
+c	OutputNetStream	com/corrodinggames/rts/gameFramework/net/OutputNetStream	DataFormatException error calling streamBlock.close() (this is expected on android 4.4)	Error calling streamBlock.close() to clean up memory
+c	LocaleEngine	com/corrodinggames/rts/gameFramework/LocaleEngine	Root locate file:	 is missing, it is required
+c	ModEngine	com/corrodinggames/rts/gameFramework/mod/ModEngine	loadSelection: Unknown option:	loadSelection: Did not find mod in settings:
+c	MusicController	com/corrodinggames/rts/gameFramework/MusicController	. Music track skipped.	Lockup detected in music subsystem
+m	GameEngine	setRunning	()V	--- setRunning ---
+m	GameEngine	setStopped	()V	--- setStopped ---	gameThread already null
+m	GameEngine	updateKeyState	()V	updateKeyState
+m	GameEngine	getMapLevel	(Ljava/lang/String;)Ljava/lang/Integer;	getMapLevel for :	getMapLevel:
+m	GameEngine	writeCrashToFile	(Ljava/lang/String;Ljava/lang/String;)V	Exception in writeCrashToFile	yyyy-MM-dd HH:mm:ss.SSS
+m	GameEngine	printMemoryUsage	()V	Maximum memory (bytes):\u0020	Total memory (bytes):\u0020
+m	GameEngine	reportProblem	(Ljava/lang/String;)V	reportProblem:\u0020
+m	RWGameEngine	initialize	(Landroid/content/Context;)V	GameEngine init has already been called	NetworkEngine
+m	NetworkEngine	setCurrentStepRate	(FLjava/lang/String;)V	setCurrentStepRate:	 is too small, source:
+m	NetworkEngine	updateAIDifficulty	()V	updateAIDifficulty with gameHasBeenStarted=true
+m	NetworkEngine	disconnect	(Ljava/lang/String;)V	Disconnect:\u0020
+m	NetworkEngine	showPlayerListPopup	()V	showPlayerListPopup(): Showing playlist messagebox.
+m	NetworkEngine	shouldGameBePaused	()Z	shouldGameBePaused: isGoingToBlockThisFrame()==true: 	shouldGameBePaused: isGoingToBlockThisFrame()==false
+m	NetworkEngine	sendServerInfo	(Lgame;)V	sendServerInfo: we are not a server!
+m	NetworkEngine	sendKick	(Lgame;Ljava/lang/String;)V	sendKick: we are not a server!
+m	NetworkEngine	sendIncorrectPassword	(Lgame;)V	sendIncorrectPassword	sendIncorrectPassword: we are not a server!
+m	NetworkEngine	sendUpdatePlayer	(Lgame;)V	sendUpdatePlayer: we are not a server!	sendUpdatePlayer: warning saving with lower team count
+m	NetworkEngine	startSingleplayerServer	()Z	singleplayer server started
+m	NetworkEngine	sendPacketToServer	(Lgame;)V	Skipping sendPacketToServer, not networked
+m	NetworkEngine	sendPacketOnConnection	(Lgame;Lgame;)V	Skipping sendPacketOnConnection, not networked
+m	NetworkEngine	registerConnection	()V	registerConnection: We are a server
+m	NetworkEngine	sendRegisterConnection	(Lgame;)V	sendRegisterConnection...
+m	NetworkEngine	sendSystemMessage	(Ljava/lang/String;)V	sendSystemMessage:	cannot send sendSystemMessage:
+m	NetworkEngine	sendChatMessage	(Ljava/lang/String;)V	sendChatMessage: not networked:
+m	NetworkEngine	updateNamesOfAI	()Z	updateNamesOfAI
+m	NetworkEngine	getNetworkMapPath	()Ljava/lang/String;	getNetworkMapPath: unhandled type:
+m	GameSaver	saveToFile	(Ljava/lang/String;)V|(Ljava/lang/String;Z)V	Finished writing save, renaming to final filename	saveGame: Removing temp save file after crash
+m	GameSaver	writeSave	(Lgame;)V	Section: unit shells	Section: CurrentUnitId
+m	GameSaver	loadFromFile	(Ljava/lang/String;Z)Z	Could not load, is a directory
+m	GameSaver	readSave	(Lgame;ZZZ)Z|(Lgame;ZZ)Z	 with NetworkedPlayer	 with Player
+m	ReplayEngine	startReplayingFile	(Ljava/lang/String;Ljava/io/File;)Z	startReplayingFile: A replay is already playing	startReplayingFile: A replay is already saving
+m	ReplayEngine	startRecording	(Ljava/lang/String;)V	startSaving: A replay is already playing	startSaving: A replay is already saving
+m	ReplayEngine	updateReplay	(F)V|()V	IOException, read of replay?	Precommand Team: commandingPlayer==null
+m	UnitConfig	validateUsedKeys	()V	Not tracking reads	: No keys in section: [
+m	UnitConfig	readConfig	(Ljava/io/BufferedReader;)V	: Unexpected format on line:
+m	UnitConfig	getString	(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;	Could not find section: [	 in configuration file under [
+m	UnitConfig	getPoint	(Ljava/lang/String;Ljava/lang/String;Landroid/graphics/PointF;)Landroid/graphics/PointF;|(Ljava/lang/String;Ljava/lang/String;)Landroid/graphics/PointF;	 elements expected 2	 expected format: x,y
+m	UnitConfig	getRect	(Ljava/lang/String;Ljava/lang/String;Landroid/graphics/Rect;)Landroid/graphics/Rect;	: getRect: expected 4 ints, not:	: getRect expected ints got:\u0020
+m	UnitConfig	getLong	(Ljava/lang/String;Ljava/lang/String;J)J|(Ljava/lang/String;Ljava/lang/String;)J	: Failed to read long:
+m	UnitConfig	parseTime	(Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)F|(Ljava/lang/String;Z)F	 expected a float with optional 's' postfix
+m	InputNetStream	readEnum	(Ljava/lang/Class;)Ljava/lang/Enum;	\u0020is out of range for\u0020
+m	InputNetStream	readUnitType	()Lgame;	 is out of range for UnitType
+m	InputNetStream	checkMark	(Ljava/lang/String;)V	Mark wasn't read for:
+m	InputNetStream	startBlock	(Ljava/lang/String;ZZ)V|(Ljava/lang/String;Z)V	Skipping start block:
+m	InputNetStream	getBlockRaw	(Ljava/lang/String;)[B	getBlockRaw
+m	InputNetStream	startBlockAndGetName	(ZZ)Ljava/lang/String;|(Z)Ljava/lang/String;	Skipping start block: startBlockAndGetName()
+m	InputNetStream	endBlock	(Ljava/lang/String;)V	Skipping end block:
+m	OutputNetStream	endBlock	(Ljava/lang/String;)V	DataFormatException error calling streamBlock.close() (this is expected on android 4.4)	Error calling streamBlock.close() to clean up memory
+m	LocaleEngine	loadBundle	(Ljava/lang/String;Ljava/util/Locale;)Ljava/util/ResourceBundle;	Root locate file:	 is missing, it is required
+m	LocaleEngine	translateMapName	(Ljava/lang/String;)Ljava/lang/String;	maps.name.	translated:
+m	LocaleEngine	convertInlineBlocks	(Ljava/lang/String;)Ljava/lang/String;	convertInlineBlocks: No key:
+m	ModEngine	loadSelection	()V	loadSelection: Unknown option:	loadSelection: Did not find mod in settings:
+m	ModEngine	scanModDirectory	(Ljava/lang/String;ZZ)V	getAllModList: ERROR	getAllModList: Failed to load:
+m	ModEngine	getAllModList	()Ljava/util/ArrayList;	========= Mods ===========	getAllModList: SteamEngine==null
+m	ModEngine	addExtraMapsForPath	([Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;	addExtraMapsForPath: 	NEW_PATH|maps2/
+m	MusicController	loadTrack	(Ljava/lang/String;Z)Lgame;	OutOfMemoryError loading:	. Music track skipped.
+f	GameEngine	instance	L@GameEngine;
+f	GameEngine	networkEngine	L@NetworkEngine;
+f	GameEngine	gameSaver	L@GameSaver;
+f	GameEngine	replayEngine	L@ReplayEngine;
+f	GameEngine	modEngine	L@ModEngine;
+f	GameEngine	musicController	L@MusicController;

@@ -20,12 +20,17 @@ configurations.verificationImplementation.extendsFrom configurations.implementat
 
 tasks.register('verifyMappings', JavaExec) {
     group = 'verification'
-    description = '用两个原版桌面 JAR 复核已提交的映射和歧义处理'
+    description = '复核桌面映射、规则失败路径及可选的旧版样本'
     dependsOn verificationClasses
     classpath = sourceSets.verification.runtimeClasspath
     mainClass = 'kim.der.relaycn.devil.verification.VerifyDesktopKt'
     doFirst {
         args = ['game114', 'game115'].collect { file(providers.gradleProperty(it).get()).absolutePath }
         args temporaryDir.absolutePath
+        ['game113': '1.13.3'].each { property, version ->
+            if (providers.gradleProperty(property).isPresent()) {
+                args "${version}=${file(providers.gradleProperty(property).get()).absolutePath}"
+            }
+        }
     }
 }

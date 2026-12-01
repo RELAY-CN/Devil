@@ -1,0 +1,7 @@
+# Desktop network setup and game lifecycle methods.
+m	NetworkEngine	getChangeableSetup	()Lgame;	getChangeableSetup
+m	NetworkEngine	applyChangedSetup	(Lgame;)V	applyChangedSetup but not server or proxy controller
+m	NetworkEngine	applyProxyControl	(Lgame;)V	applyProxyControl	-sharedControl\u0020
+m	NetworkEngine	sendPacketToAll	(Lgame;)V	Skipping sendPacketToAll, not networked
+m	NetworkEngine	onStartGameFailed	()V	onStartGameFailed
+m	NetworkEngine	addAIToGame	()V	addAIToGame
