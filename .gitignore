@@ -1,4 +1,5 @@
-/Java-Doc/pages/
+/Java-Doc/*
+!/Java-Doc/build.gradle.kts
 .gradle/
 .kotlin/
 build/

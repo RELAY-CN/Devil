@@ -1,10 +1,53 @@
-# Devil Project
+# Devil
 
-《铁锈战争》桌面与 Android 的跨版本 Tiny v2 映射及生成工具。
+**为《铁锈战争》的桌面与 Android 字节码建立可复核的语义名称。**
 
-- [映射覆盖、规则和验证](docs/mappings.md)
-- [生成 Java-Doc](docs/java-doc.md)
+不同版本中的混淆类名、方法名和字段名会变化。Devil 从字符串锚点、方法签名、继承关系和字段赋值中确认职责，把规则匹配结果写成 Tiny v2 映射，并保留原始签名与证据，便于阅读、对照和重建命名 JAR。
 
-[许可证](LICENSE.md)
+[映射规则与验证](docs/mappings.md) · [Java-Doc](docs/java-doc.md) · [CC0 许可证](LICENSE.md)
+
+![Devil 跨版本映射流程：原版字节码经规则核对生成 Tiny 与证据，再重建核验](docs/images/mapping-pipeline.svg)
+
+*映射生成与命名 JAR 重建原理图。*
+
+## 从证据到映射
+
+| 环节 | 输入与结果 |
+| --- | --- |
+| 准备版本 | 使用自行准备的原版 JAR；Android APK 先转换为 JVM JAR |
+| 确认职责 | 按规则唯一定位类与成员，复核参数槽位和字段来源 |
+| 生成产物 | Tiny 使用 `official` → `named`；TSV 保留原始签名、匹配证据与输入摘要 |
+| 重建核验 | 重现提交映射，检查失败路径，再对重命名 JAR 执行定向验证 |
+
+跨输入的字节码指纹用于提出候选，不直接作为语义名称写入 Tiny。规则存在缺失、歧义或命名冲突时，生成会失败；应先核对证据，再扩展规则。
+
+映射仍在持续补充。**覆盖范围应以对应输入和规则实际生成的产物为准**；候选数量、已命名数量和完整游戏兼容性是不同指标。
+
+## 快速开始
+
+在项目根目录使用 JDK 25 与 Gradle 9.2.1。以下游戏路径是占位示例，请替换为自己的原版文件；输出使用 `build/`，便于先查看结果。
+
+```sh
+gradle run --args="rules/desktop.tsv build/mappings 1.14=/games/1.14/game-lib.jar 1.15=/games/1.15/game-lib.jar"
+```
+
+输出目录包含按版本命名的 `.tiny` 和 `.tsv` 文件。输入 JAR 摘要与类内容摘要写入证据 TSV，可用来确认本次结果对应的版本。
+
+```sh
+gradle verifyMappings -Pgame114=/games/1.14/game-lib.jar -Pgame115=/games/1.15/game-lib.jar
+```
+
+`verifyMappings` 使用桌面样本检查规则与提交产物；可选的 `-Pgame113` 增加旧版本样本。APK 转换、规则格式、Tiny Remapper 的访问修复参数和 RUDP smoke test 见[映射教程](docs/mappings.md)。
+
+## 阅读与扩展
+
+- [`rules/`](rules/)：桌面、Android 和 RUDP 的规则入口。新增名称时，同时保留能够复核的行为依据。
+- [`mappings/`](mappings/)：按版本保存的映射与证据。生成结果需要结合对应输入复现。
+- [映射规则与验证](docs/mappings.md)：规则约束、失败行为和重建命令。
+- [生成 Java-Doc](docs/java-doc.md)：本地 API 文档入口。
+
+## 许可证
+
+Devil Project 由 QuickLinkX Team 维护，许可文本见 [CC0 1.0 Universal](LICENSE.md)。游戏程序和素材的权利归其各自权利人。
 
 感谢 [Anvil](https://github.com/RWPP-Team/Anvil)、[Tape](https://github.com/TapeRTS/Tape)、[RWPP](https://github.com/RWPP-Team/RWPP) 和 [RUDP](https://github.com/GermanCoding/RUDP) 项目。

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="490" viewBox="0 0 1120 490" role="img" aria-labelledby="title desc">
+  <title id="title">Devil 跨版本语义映射原理图</title>
+  <desc id="desc">原版 JVM 字节码经过证据与规则匹配，生成 Tiny 和证据 TSV，再使用重建与定向测试核验。指纹仅作候选，不能替代语义确认。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#75cdb9" stroke-width="1.5"/></marker>
+    <style>text{font-family:Segoe UI,Microsoft YaHei,sans-serif}.label{font-size:14px;fill:#9faec5}.heading{font-size:22px;font-weight:600;fill:#f1f5fb}.body{font-size:16px;fill:#ced8e8}</style>
+  </defs>
+  <rect width="1120" height="490" rx="20" fill="#101b2e"/>
+  <text x="40" y="43" class="label" letter-spacing="3">DEVIL / MAPPING PIPELINE</text>
+  <text x="40" y="91" font-size="34" font-weight="650" fill="#f1f5fb">跨版本语义映射</text>
+  <text x="40" y="123" class="body">从原始签名到可读名称，每一步保留可复核的依据。</text>
+  <g fill="#1b2a40" stroke="#34445d">
+    <rect x="40" y="165" width="235" height="180" rx="12"/>
+    <rect x="308" y="165" width="235" height="180" rx="12"/>
+    <rect x="576" y="165" width="235" height="180" rx="12"/>
+    <rect x="844" y="165" width="235" height="180" rx="12"/>
+  </g>
+  <g stroke="#75cdb9" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M279 255H301"/><path d="M547 255H569"/><path d="M815 255H837"/>
+  </g>
+  <g>
+    <text x="60" y="199" class="label">01 / INPUT</text><text x="60" y="235" class="heading">原版字节码</text>
+    <text x="60" y="271" class="body">桌面 JAR / Android JAR</text><text x="60" y="301" class="body">记录输入与类内容摘要</text>
+    <text x="328" y="199" class="label">02 / EVIDENCE</text><text x="328" y="235" class="heading">证据与规则</text>
+    <text x="328" y="271" class="body">锚点 · 签名 · 继承关系</text><text x="328" y="301" class="body">唯一匹配后确认名称</text>
+    <text x="596" y="199" class="label">03 / OUTPUT</text><text x="596" y="235" class="heading">Tiny + 证据 TSV</text>
+    <text x="596" y="271" class="body">official → named</text><text x="596" y="301" class="body">名称与原始成员可对照</text>
+    <text x="864" y="199" class="label">04 / VERIFY</text><text x="864" y="235" class="heading">重建与核验</text>
+    <text x="864" y="271" class="body">规则验证 · Tiny Remapper</text><text x="864" y="301" class="body">RUDP 定向 smoke test</text>
+  </g>
+  <rect x="40" y="370" width="1039" height="56" rx="10" fill="#183c3e"/>
+  <text x="60" y="405" font-size="17" fill="#adf0da">指纹只提供候选；缺失、歧义与命名冲突必须先解决，再生成映射。</text>
+  <text x="40" y="461" class="label">原创原理图 · 来源：Mappings.kt、Rules.kt 与 docs/mappings.md · 非运行截图</text>
+</svg>
