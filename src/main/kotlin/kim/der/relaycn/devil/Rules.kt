@@ -15,11 +15,14 @@ internal fun <T> Iterable<T>.one(label: String, predicate: (T) -> Boolean): T {
     return hits.single()
 }
 
-private data class Rule(val parts: List<String>, val source: String)
 private const val INTERNAL_NAME = "[A-Za-z_$][A-Za-z0-9_$]*(?:/[A-Za-z_$][A-Za-z0-9_$]*)*"
+
 private const val VALUE_TYPE = "\\[*(?:[ZCBSIFJD]|L$INTERNAL_NAME;)"
+
 private val methodDescriptor = Regex("\\((?:$VALUE_TYPE)*\\)(?:V|$VALUE_TYPE)")
+
 private val fieldDescriptor = Regex(VALUE_TYPE)
+
 // 把有语义的空格写成可见转义，避免编辑器清理行尾空格后改变匹配条件。
 private fun List<String>.anchors() = map { it.replace("\\u0020", " ") }.toSet()
 

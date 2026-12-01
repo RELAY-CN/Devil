@@ -8,9 +8,6 @@ import org.objectweb.asm.tree.*
 import java.security.MessageDigest
 import java.util.HexFormat
 
-internal data class StructureKey(val kind: String, val owner: String, val name: String = "", val desc: String = "")
-internal data class StructureSelector(val kind: String, val round: Int, val digest: String)
-
 /** 名称仅用于连接输入图；匹配条件包含指令、常量、外部 API 和带位置的读写关系。 */
 internal class StructureGraph(val classes: List<ClassNode>) {
     val nodes = linkedMapOf<StructureKey, Any>()
