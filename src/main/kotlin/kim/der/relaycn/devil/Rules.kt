@@ -28,6 +28,7 @@ internal class Rules(path: Path) {
     private val desktop = mutableListOf<MethodRule>()
     private var rudp = false
     private val exact = linkedMapOf<String, Path>()
+    private val structures = mutableListOf<Path>()
 
     init { load(path, linkedSetOf()) }
 
@@ -40,6 +41,12 @@ internal class Rules(path: Path) {
             val source = "$path:${index + 1}"
             require(parts.none { it.isEmpty() }) { "$source: empty column" }
             when (parts[0]) {
+                "@structure" -> {
+                    require(parts.size == 2) { "$source: expected structure rule path" }
+                    val selected = real.parent.resolve(parts[1]).normalize()
+                    require(selected !in structures) { "$source: duplicate structure rule path" }
+                    structures.add(selected)
+                }
                 "@exact" -> {
                     require(parts.size == 3 && parts[1].matches(Regex("[0-9a-f]{64}"))) { "$source: expected class digest and mapping path" }
                     require(exact.putIfAbsent(parts[1], real.parent.resolve(parts[2])) == null) { "$source: duplicate exact digest" }
@@ -107,6 +114,7 @@ internal class Rules(path: Path) {
         }
         if (rudp) addRudpNames(classes, names)
         if (desktop.isNotEmpty()) DesktopNames(classes, desktop).contribute(names)
+        structures.forEach { StructureRules(it).contribute(classes, names) }
         exact[classHash]?.let { ExactNames(it).contribute(classes, names) }
         completeHierarchy(classes, names)
         checkBindings(classes, names)
