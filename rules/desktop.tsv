@@ -2,9 +2,7 @@
 @include	common.tsv
 @include	rudp.tsv
 @include	desktop-network.tsv
-@exact	201b018e50c36a3522499a9f870cbb145f3da3f5164edf3c18374244f770cb9a	names/1.15.tiny
-@exact	904a756d21645623f8e5b8a4118f7b6e88413937aac9ec5a681f99071eaf0045	names/1.14.tiny
-@exact	189cd47a6809c8cb03ccb246d6439d4b88c15e23864601c13be792a11c18a5db	names/1.13.3.tiny
+@structure	structures.tsv
 DesktopLauncher	initializePlatform	displayModes	loading libRocket
 DesktopLauncher	startDesktop	Reading args	-debugscript requires parameters
 DesktopLauncher	readConsoleCommands	ADMIN	Too many stdin errors, ignoring

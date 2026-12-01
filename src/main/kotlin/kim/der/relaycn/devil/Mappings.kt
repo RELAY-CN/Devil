@@ -14,9 +14,9 @@ private const val GAME = "com/corrodinggames/"
 private val descriptorType = Regex("Lcom/corrodinggames/[^;]+;")
 private fun hash(bytes: ByteArray) = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))
 private data class Method(val owner: String, val name: String, val desc: String, val fingerprint: String)
-private data class GameClasses(val nodes: List<ClassNode>, val sha256: String)
+internal data class GameClasses(val nodes: List<ClassNode>, val sha256: String)
 
-private fun read(jar: Path): GameClasses = JarFile(jar.toFile()).use { input ->
+internal fun readGameClasses(jar: Path): GameClasses = JarFile(jar.toFile()).use { input ->
     val digest = MessageDigest.getInstance("SHA-256")
     val nodes = input.entries().asSequence()
         .filter { (it.name.startsWith(GAME) || it.name.startsWith("a/a/")) && it.name.endsWith(".class") }
@@ -59,6 +59,11 @@ private fun fingerprints(classes: List<ClassNode>) = classes.flatMap { node ->
 }
 
 fun main(args: Array<String>) {
+    if (args.firstOrNull() == "--compile-structures") {
+        require(args.size >= 4 && args.size % 2 == 0) { "Usage: Devil --compile-structures output.tsv jar names.tiny [...]" }
+        compileStructureRules(Path.of(args[1]), args.drop(2).chunked(2).map { Path.of(it[0]) to Path.of(it[1]) })
+        return
+    }
     require(args.size >= 3) { "Usage: Devil rules.tsv output-directory version=jar [...]" }
     val rules = Rules(Path.of(args[0]))
     val out = Path.of(args[1])
@@ -73,7 +78,7 @@ fun main(args: Array<String>) {
     val coverage = mutableMapOf<String, String>()
     val classHashes = mutableMapOf<String, String>()
     val unique = inputs.mapValues { (version, jar) ->
-        val (classes, classHash) = read(jar)
+        val (classes, classHash) = readGameClasses(jar)
         require(classes.isNotEmpty()) { "$jar: no JVM game classes; convert APK/DEX with dex2jar first" }
         classHashes[version] = classHash
         val names = rules.apply(classes, classHash)

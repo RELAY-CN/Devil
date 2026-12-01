@@ -3,8 +3,11 @@ package kim.der.relaycn.devil
 import org.objectweb.asm.Opcodes.*
 import org.objectweb.asm.tree.ClassNode
 
-private val unreadable = Regex("[a-zA-Z]{1,2}[0-9]*|(?:C|m|f)[0-9]+.*|(?:method|field|class)_[0-9a-f]+.*")
-private fun readable(name: String) = !unreadable.matches(name) && !name.contains("PENDING", ignoreCase = true)
+private val unreadable = Regex("[a-zA-Z]{1,2}(?:[0-9]*|_+)|(?:C|m|f)[0-9]+.*|(?:method|field|class)_[0-9a-f]+.*")
+internal fun readableName(name: String) = !unreadable.matches(name) && !name.contains("PENDING", ignoreCase = true)
+internal fun readableClass(name: String) = name.substringAfterLast('/').split('$').all {
+    it.all(Char::isDigit) || readableName(it)
+}
 
 /** 使用全部游戏声明作分母，避免只统计已选规则或只统计顶层类而夸大覆盖。 */
 internal fun coverage(classes: List<ClassNode>, names: NamedMappings): String = buildString {
@@ -18,7 +21,7 @@ internal fun coverage(classes: List<ClassNode>, names: NamedMappings): String = 
         fun count(kind: String, original: String, target: String, isClass: Boolean = false) {
             val row = counts.getValue(kind)
             row[0]++
-            val usable = if (isClass) target.substringAfterLast('/').split('$').all { it.all(Char::isDigit) || readable(it) } else readable(target)
+            val usable = if (isClass) readableClass(target) else readableName(target)
             if (usable) row[if (target == original) 2 else 1]++
         }
         for (type in types) {
