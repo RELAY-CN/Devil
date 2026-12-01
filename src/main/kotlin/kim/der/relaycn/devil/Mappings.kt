@@ -70,21 +70,28 @@ fun main(args: Array<String>) {
     require(inputs.size == args.size - 2) { "Duplicate version" }
     val rows = inputs.keys.associateWith { mutableListOf<String>() }
     val tiny = mutableMapOf<String, String>()
+    val coverage = mutableMapOf<String, String>()
     val classHashes = mutableMapOf<String, String>()
     val unique = inputs.mapValues { (version, jar) ->
         val (classes, classHash) = read(jar)
         require(classes.isNotEmpty()) { "$jar: no JVM game classes; convert APK/DEX with dex2jar first" }
         classHashes[version] = classHash
-        val names = rules.apply(classes)
+        val names = rules.apply(classes, classHash)
+        val namedTypes = names.classNames()
         val namedMethods = names.methods.map { entry ->
             val method = entry.method
             val owner = names.owner(entry.owner).name
             val overloaded = names.methods.count { it.owner == entry.owner && it.name == entry.name } > 1
-            val stable = entry.owner + "." + entry.name + if (overloaded) normalizeDescriptor(method.desc) else ""
+            val namedDescriptor = Regex("L([^;]+);").replace(method.desc) {
+                "L${namedTypes[it.groupValues[1]] ?: it.groupValues[1]};"
+            }
+            val stableOwner = if (entry.owner == owner) namedTypes.getValue(owner) else entry.owner
+            val stable = stableOwner + "." + entry.name + if (overloaded) namedDescriptor else ""
             rows.getValue(version).add(listOf(stable, owner, method.name, method.desc, entry.evidence).joinToString("\t"))
             Triple(owner, method.name, method.desc)
         }.toSet()
         tiny[version] = names.tiny()
+        coverage[version] = coverage(classes, names)
         fingerprints(classes).filter { it.fingerprint.isNotEmpty() }.groupBy { it.fingerprint }
             .filterValues { it.size == 1 }.mapValues { it.value.single() }
             .filterValues { Triple(it.owner, it.name, it.desc) !in namedMethods }
@@ -107,7 +114,8 @@ fun main(args: Array<String>) {
             "stable\towner\tmethod\tdescriptor\tevidence") + records.sorted()
         Files.writeString(out.resolve("$version.tsv"), body.joinToString("\n", postfix = "\n"))
         Files.writeString(out.resolve("$version.tiny"), tiny.getValue(version))
+        Files.writeString(out.resolve("$version.coverage.tsv"), coverage.getValue(version))
         val candidates = records.count { it.endsWith("\tfingerprint") }
-        println("$version: ${records.size - candidates} reviewed methods, $candidates fingerprint candidates")
+        println("$version: ${records.size - candidates} named methods, $candidates fingerprint candidates")
     }
 }

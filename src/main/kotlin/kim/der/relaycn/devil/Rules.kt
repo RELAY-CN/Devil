@@ -27,6 +27,7 @@ internal class Rules(path: Path) {
     private val rows = mutableListOf<Rule>()
     private val desktop = mutableListOf<MethodRule>()
     private var rudp = false
+    private val exact = linkedMapOf<String, Path>()
 
     init { load(path, linkedSetOf()) }
 
@@ -39,6 +40,10 @@ internal class Rules(path: Path) {
             val source = "$path:${index + 1}"
             require(parts.none { it.isEmpty() }) { "$source: empty column" }
             when (parts[0]) {
+                "@exact" -> {
+                    require(parts.size == 3 && parts[1].matches(Regex("[0-9a-f]{64}"))) { "$source: expected class digest and mapping path" }
+                    require(exact.putIfAbsent(parts[1], real.parent.resolve(parts[2])) == null) { "$source: duplicate exact digest" }
+                }
                 "@include" -> {
                     require(parts.size == 2) { "$source: expected include path" }
                     load(real.parent.resolve(parts[1]), visiting)
@@ -63,7 +68,7 @@ internal class Rules(path: Path) {
         visiting.remove(real)
     }
 
-    fun apply(classes: List<ClassNode>): NamedMappings {
+    fun apply(classes: List<ClassNode>, classHash: String): NamedMappings {
         val names = NamedMappings(classes)
         val strings = classes.associateWith { type ->
             type.methods.flatMap { method -> method.instructions.filterIsInstance<LdcInsnNode>().mapNotNull { it.cst as? String } }.toSet()
@@ -102,6 +107,9 @@ internal class Rules(path: Path) {
         }
         if (rudp) addRudpNames(classes, names)
         if (desktop.isNotEmpty()) DesktopNames(classes, desktop).contribute(names)
+        exact[classHash]?.let { ExactNames(it).contribute(classes, names) }
+        completeHierarchy(classes, names)
+        checkBindings(classes, names)
         return names
     }
 }

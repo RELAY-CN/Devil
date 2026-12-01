@@ -27,20 +27,26 @@ fun main(args: Array<String>) {
     val latest = Path.of(args[1])
     val temp = Path.of(args[2])
     verifyRules(temp.resolve("rules"))
+    verifyExact(temp.resolve("exact"))
     verifyRudp(latest, temp.resolve("rudp"))
     val first = "1.14=$old"
     val second = "1.15=$latest"
     val generated = temp.resolve("reversed")
     generate(generated, second, first)
     for (version in listOf("1.14", "1.15")) {
-        for (extension in listOf("tiny", "tsv")) {
+        for (extension in listOf("tiny", "tsv", "coverage.tsv")) {
             val name = "$version.$extension"
             check(Files.mismatch(Path.of("mappings", name), generated.resolve(name)) == -1L) { "$name differs" }
         }
     }
 
     // 测试输入保留具名类，删除其他指纹来源，模拟后续发行版移除一部分函数。
-    val keep = Files.readAllLines(generated.resolve("1.15.tiny")).filter { it.startsWith("c\t") }
+    val baseRules = temp.resolve("base-rules.tsv")
+    Files.writeString(baseRules, Files.readString(Path.of("rules/desktop.tsv")).lineSequence()
+        .filter { !it.startsWith("@exact\t") }.joinToString("\n").replace("@include\t", "@include\t${Path.of("rules").toAbsolutePath()}/"))
+    val base = temp.resolve("base")
+    generateMappings(arrayOf(baseRules.toString(), base.toString(), second))
+    val keep = Files.readAllLines(base.resolve("1.15.tiny")).filter { it.startsWith("c\t") }
         .map { it.split('\t')[1] + ".class" }.toSet()
     val subset = temp.resolve("subset.jar")
     JarOutputStream(Files.newOutputStream(subset)).use { copyEntries(latest, it, keep::contains) }
@@ -70,7 +76,7 @@ fun main(args: Array<String>) {
         }
         val extra = temp.resolve(version)
         generateMappings(arrayOf(rules, extra.toString(), spec))
-        for (extension in listOf("tiny", "tsv")) {
+        for (extension in listOf("tiny", "tsv", "coverage.tsv")) {
             val name = "$version.$extension"
             check(Files.mismatch(Path.of("mappings", name), extra.resolve(name)) == -1L) { "$name differs" }
         }
