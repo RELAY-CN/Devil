@@ -2169,6 +2169,7 @@ c	com/corrodinggames/rts/a/h	com/corrodinggames/rts/appFramework/SaveSelectActiv
 	m	(Landroid/view/ContextMenu;Landroid/view/View;Landroid/view/ContextMenu$ContextMenuInfo;)V	onCreateContextMenu	onCreateContextMenu
 c	com/corrodinggames/rts/a/i	com/corrodinggames/rts/appFramework/SaveDateComparator
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare	compare
+	m	(Ljava/lang/String;Ljava/lang/String;)I	a	compare
 c	com/corrodinggames/rts/a/j	com/corrodinggames/rts/appFramework/AndroidCompatReflection
 	f	I	m	ACTION_POINTER_INDEX_SHIFT
 	f	I	l	ACTION_POINTER_UP
@@ -2243,12 +2244,14 @@ c	com/corrodinggames/rts/a/n	com/corrodinggames/rts/appFramework/ServerListActiv
 	f	Landroid/os/Handler;	c	handler
 	f	Lcom/corrodinggames/rts/a/n;	b	serverListActivity
 c	com/corrodinggames/rts/a/n$1	com/corrodinggames/rts/appFramework/ServerListActivity$1
+	m	(Lcom/corrodinggames/rts/gameFramework/f/g;Lcom/corrodinggames/rts/gameFramework/f/g;)I	a	compare
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare	compare
 c	com/corrodinggames/rts/a/o	com/corrodinggames/rts/appFramework/ReplaySelectActivity
 	m	()[Ljava/lang/String;	j	listReplayFiles
 	m	(Landroid/view/ContextMenu;Landroid/view/View;Landroid/view/ContextMenu$ContextMenuInfo;)V	onCreateContextMenu	onCreateContextMenu
 c	com/corrodinggames/rts/a/p	com/corrodinggames/rts/appFramework/ReplayDateComparator
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare	compare
+	m	(Ljava/lang/String;Ljava/lang/String;)I	a	compare
 c	com/corrodinggames/rts/b/a	com/corrodinggames/rts/scripting/ScriptDebugSocketServer
 	f	Ljava/net/ServerSocket;	a	serverSocket
 	m	()V	run	run
@@ -2839,6 +2842,7 @@ c	com/corrodinggames/rts/game/b/g	com/corrodinggames/rts/game/map/MapTile
 	f	S	c	uniqueTileId
 	f	Z	d	water
 	f	Z	e	waterBridge
+	m	()Lcom/corrodinggames/rts/game/b/g;	a	clone
 	m	()Ljava/lang/Object;	clone	clone
 	m	(Lcom/corrodinggames/rts/game/b/b;Lcom/corrodinggames/rts/game/b/e;Lcom/corrodinggames/rts/game/b/i;ISSZ)Lcom/corrodinggames/rts/game/b/g;	a	createTile
 	m	(Ljava/lang/String;)V	a	warnMissingUnitData
@@ -2886,8 +2890,13 @@ c	com/corrodinggames/rts/game/b/i	com/corrodinggames/rts/game/map/TileSet
 	m	(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	a	registerEmbeddedPng
 	m	(I)V	c	setLastGid
 c	com/corrodinggames/rts/game/b/j	com/corrodinggames/rts/game/map/TileSetCachedBitmap
+	f	Ljava/lang/String;	c	basePath
 	f	Lcom/corrodinggames/rts/gameFramework/h/e;	e	bitmapOrTexture
+	f	Ljava/lang/String;	f	embeddedBase64
 	f	Ljava/lang/String;	g	embeddedImageName
+	f	Ljava/lang/String;	d	imageKey
+	f	Z	b	inUse
+	f	I	a	nextEmbeddedImageId
 c	com/corrodinggames/rts/game/c	com/corrodinggames/rts/game/c
 	m	(F)V	a	updateResourceTimers
 c	com/corrodinggames/rts/game/d	com/corrodinggames/rts/game/TeamPlayer
@@ -3183,6 +3192,7 @@ c	com/corrodinggames/rts/game/m	com/corrodinggames/rts/game/Team
 	m	()V	w	clearAllTeams
 	m	()V	a	clearFog
 	m	(I)V	f	clearSurrenderVotes
+	m	(Lcom/corrodinggames/rts/game/m;)I	a	compareTo
 	m	(Ljava/lang/Object;)I	compareTo	compareTo
 	m	(I)I	d	countSurrenderEligible
 	m	(I)I	c	countSurrenderVotes
@@ -3324,6 +3334,7 @@ c	com/corrodinggames/rts/game/units/a/d	com/corrodinggames/rts/game/units/action
 	m	(Lcom/corrodinggames/rts/game/units/a;)Lcom/corrodinggames/rts/game/units/a;	a	getNextAttackMode
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	m	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	p	isAvailableForSelection
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	isAvailableForUnit
@@ -3349,6 +3360,7 @@ c	com/corrodinggames/rts/game/units/a/f	com/corrodinggames/rts/game/units/action
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	m	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	p	isAvailableForSelection
 	m	()Z	h	isToggleAction
@@ -3357,6 +3369,7 @@ c	com/corrodinggames/rts/game/units/a/g	com/corrodinggames/rts/game/units/action
 	f	Lcom/corrodinggames/rts/game/units/a/r;	a	wrappedAction
 	m	(Lcom/corrodinggames/rts/game/units/ad;Z)Z	b	canAffordForUnit
 	m	()Z	g	canQueueMultiple
+	m	(Lcom/corrodinggames/rts/game/units/a/r;)I	a	compareTo
 	m	(Ljava/lang/Object;)I	compareTo	compareTo
 	m	(Ljava/lang/Object;)Z	equals	equals
 	m	()Lcom/corrodinggames/rts/game/units/a/s;	f	getActionCategory
@@ -3395,6 +3408,7 @@ c	com/corrodinggames/rts/game/units/a/h	com/corrodinggames/rts/game/units/action
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	u	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	p	isAvailableForSelection
 	m	()Z	h	isToggleAction
@@ -3414,6 +3428,7 @@ c	com/corrodinggames/rts/game/units/a/i	com/corrodinggames/rts/game/units/action
 	m	()Ljava/lang/String;	x	getLocaleKey
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	u	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	p	isAvailableForSelection
 c	com/corrodinggames/rts/game/units/a/j	com/corrodinggames/rts/game/units/actions/MapPingType
@@ -3455,6 +3470,7 @@ c	com/corrodinggames/rts/game/units/a/l	com/corrodinggames/rts/game/units/action
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	x	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	h	isToggleAction
 c	com/corrodinggames/rts/game/units/a/m	com/corrodinggames/rts/game/units/actions/RepairTargetAction
@@ -3466,6 +3482,7 @@ c	com/corrodinggames/rts/game/units/a/m	com/corrodinggames/rts/game/units/action
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	x	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	h	isToggleAction
 c	com/corrodinggames/rts/game/units/a/n	com/corrodinggames/rts/game/units/actions/SetRallyAction
@@ -3478,6 +3495,7 @@ c	com/corrodinggames/rts/game/units/a/n	com/corrodinggames/rts/game/units/action
 	m	()Lcom/corrodinggames/rts/gameFramework/h/e;	r	getIcon
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	x	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	h	isToggleAction
 c	com/corrodinggames/rts/game/units/a/o	com/corrodinggames/rts/game/units/actions/CutSpecialAction
@@ -3514,6 +3532,7 @@ c	com/corrodinggames/rts/game/units/a/r	com/corrodinggames/rts/game/units/action
 	m	(Lcom/corrodinggames/rts/game/units/ad;Z)Z	d	canPlayerCancel
 	m	()Z	g	canQueueMultiple
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	f	canTargetUnit
+	m	(Lcom/corrodinggames/rts/game/units/a/r;)I	a	compareTo
 	m	(Ljava/lang/Object;)I	compareTo	compareTo
 	m	(Ljava/lang/Object;)Z	equals	equals
 	m	()Lcom/corrodinggames/rts/game/units/a/s;	f	getActionCategory
@@ -3620,6 +3639,7 @@ c	com/corrodinggames/rts/game/units/a/w	com/corrodinggames/rts/game/units/action
 	m	()Lcom/corrodinggames/rts/game/units/a/t;	e	getActionType
 	m	(Lcom/corrodinggames/rts/game/units/ad;Z)I	a	getCountForUnit
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	x	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	h	isToggleAction
 c	com/corrodinggames/rts/game/units/a/x	com/corrodinggames/rts/game/units/actions/UnitInfoBox
@@ -3825,6 +3845,7 @@ c	com/corrodinggames/rts/game/units/ad	com/corrodinggames/rts/game/units/Unit
 	m	()I	bU	countAvailableSpecialActions
 	m	(Lcom/corrodinggames/rts/game/units/q;)I	d	countReclaimersTargeting
 	m	(Lcom/corrodinggames/rts/game/units/q;)I	e	countRepairersTargeting
+	m	()V	cu	createLostUnitBlueprint
 	m	()Ljava/util/HashMap;	br	createPlaceholderUnits
 	m	(Lcom/corrodinggames/rts/gameFramework/h/e;)Lcom/corrodinggames/rts/gameFramework/h/e;	a	createShadowImage
 	m	(Lcom/corrodinggames/rts/gameFramework/h/e;II)Lcom/corrodinggames/rts/gameFramework/h/e;	a	createShadowImage
@@ -3968,7 +3989,7 @@ c	com/corrodinggames/rts/game/units/ad	com/corrodinggames/rts/game/units/Unit
 	m	()V	K	updateCollisionFlag
 	m	(Lcom/corrodinggames/rts/game/m;)V	e	updateVisibilityForTeam
 	m	(Lcom/corrodinggames/rts/gameFramework/f/al;)V	a	write
-c	com/corrodinggames/rts/game/units/ae	com/corrodinggames/rts/game/units/ae
+c	com/corrodinggames/rts/game/units/ae	com/corrodinggames/rts/game/units/UnitTeamVisibility
 	f	Lcom/corrodinggames/rts/gameFramework/b/a;	c	fogGhost
 	f	Z	a	lastSeenAlive
 	f	I	b	lastSeenTechLevel
@@ -4372,6 +4393,7 @@ c	com/corrodinggames/rts/game/units/ar$43	com/corrodinggames/rts/game/units/Unit
 	m	()Z	x	isAvailableInDemo
 	m	()Z	j	isBuilding
 c	com/corrodinggames/rts/game/units/ar$44	com/corrodinggames/rts/game/units/UnitType$44
+	m	(Lcom/corrodinggames/rts/game/units/as;Lcom/corrodinggames/rts/game/units/as;)I	a	compare
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare	compare
 c	com/corrodinggames/rts/game/units/ar$45	com/corrodinggames/rts/game/units/UnitType$45
 	m	(Z)Lcom/corrodinggames/rts/game/units/ad;	a	createUnit
@@ -4823,6 +4845,7 @@ c	com/corrodinggames/rts/game/units/custom/a	com/corrodinggames/rts/game/units/c
 	f	F	c	timeSlope
 	f	F	b	value
 	f	F	d	valueDelta
+	m	(Lcom/corrodinggames/rts/game/units/custom/a;)I	a	compareTo
 	m	(Ljava/lang/Object;)I	compareTo	compareTo
 c	com/corrodinggames/rts/game/units/custom/a/a	com/corrodinggames/rts/game/units/custom/actions/AbstractActionOutcome
 	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/game/units/a/r;Landroid/graphics/PointF;Lcom/corrodinggames/rts/game/units/ad;I)Z	a	apply
@@ -5651,6 +5674,7 @@ c	com/corrodinggames/rts/game/units/custom/f	com/corrodinggames/rts/game/units/c
 	m	(Lcom/corrodinggames/rts/game/units/ad;)V	c	applyFlagChanges
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	d	checkFlagRequirements
 	m	(Lcom/corrodinggames/rts/game/units/custom/f;Lcom/corrodinggames/rts/game/units/custom/f;)Lcom/corrodinggames/rts/game/units/custom/f;	a	combine
+	m	(Lcom/corrodinggames/rts/game/units/custom/f;)I	a	compareTo
 	m	(Ljava/lang/Object;)I	compareTo	compareTo
 	m	(II)Z	a	containsAllBits
 	m	(II)Z	b	containsAnyBits
@@ -5877,6 +5901,7 @@ c	com/corrodinggames/rts/game/units/custom/j	com/corrodinggames/rts/game/units/c
 	m	(I)F	f	getTurretWarmupCooldownRate
 	m	(I)F	t	getTurretWarmupDelayTransfer
 	m	()Lcom/corrodinggames/rts/game/units/as;	q	getUnitTypeInterface
+	m	()Lcom/corrodinggames/rts/game/units/custom/k;	cQ	getUnitTypeInterface
 	m	()Ljava/util/ArrayList;	db	getUpgradeActions
 	m	()I	aK	getUpgradeTechLevel
 	m	()I	df	getUsedTransportSlots
@@ -6713,6 +6738,7 @@ c	com/corrodinggames/rts/game/units/custom/o	com/corrodinggames/rts/game/units/c
 	f	Ljava/lang/String;	d	sourceLocation
 	f	Ljava/lang/String;	a	unitName
 c	com/corrodinggames/rts/game/units/custom/p	com/corrodinggames/rts/game/units/custom/CustomUnitMetadataCustomUnitAlphabeticalComparator
+	m	(Lcom/corrodinggames/rts/game/units/custom/k;Lcom/corrodinggames/rts/game/units/custom/k;)I	a	compare
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare	compare
 c	com/corrodinggames/rts/game/units/custom/q	com/corrodinggames/rts/game/units/custom/q
 	f	Lcom/corrodinggames/rts/game/units/custom/a/f;	b	extraAction
@@ -6852,6 +6878,7 @@ c	com/corrodinggames/rts/game/units/d/a$1	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 c	com/corrodinggames/rts/game/units/d/a/a	com/corrodinggames/rts/game/units/buildings/turrets/AntiAirTurret
 	f	Lcom/corrodinggames/rts/gameFramework/h/e;	c	antiAirIconImage
@@ -6893,6 +6920,7 @@ c	com/corrodinggames/rts/game/units/d/a/a$1	com/corrodinggames/rts/game/units/bu
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	isAvailableForUnit
 c	com/corrodinggames/rts/game/units/d/a/b	com/corrodinggames/rts/game/units/buildings/turrets/Turret
@@ -6975,6 +7003,7 @@ c	com/corrodinggames/rts/game/units/d/a/b$1	com/corrodinggames/rts/game/units/bu
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	isAvailableForUnit
 	m	(Lcom/corrodinggames/rts/game/units/ad;)V	c	onQueueItemCompleted
@@ -6986,6 +7015,7 @@ c	com/corrodinggames/rts/game/units/d/a/b$2	com/corrodinggames/rts/game/units/bu
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	isAvailableForUnit
 	m	(Lcom/corrodinggames/rts/game/units/ad;)V	c	onQueueItemCompleted
@@ -6997,6 +7027,7 @@ c	com/corrodinggames/rts/game/units/d/a/b$3	com/corrodinggames/rts/game/units/bu
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	isAvailableForUnit
 	m	(Lcom/corrodinggames/rts/game/units/ad;)V	c	onQueueItemCompleted
@@ -7008,6 +7039,7 @@ c	com/corrodinggames/rts/game/units/d/a/b$4	com/corrodinggames/rts/game/units/bu
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	isAvailableForUnit
 	m	(Lcom/corrodinggames/rts/game/units/ad;)V	c	onQueueItemCompleted
@@ -7142,6 +7174,7 @@ c	com/corrodinggames/rts/game/units/d/b$1	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	x	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 c	com/corrodinggames/rts/game/units/d/b$2	com/corrodinggames/rts/game/units/buildings/AntiNukeLauncher$2
 	m	(Lcom/corrodinggames/rts/game/units/ad;Z)Z	b	canAffordForUnit
@@ -7151,6 +7184,7 @@ c	com/corrodinggames/rts/game/units/d/b$2	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 c	com/corrodinggames/rts/game/units/d/c	com/corrodinggames/rts/game/units/buildings/Building
 	f	I	u	animFrame
@@ -7247,6 +7281,7 @@ c	com/corrodinggames/rts/game/units/d/e$1	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 c	com/corrodinggames/rts/game/units/d/f	com/corrodinggames/rts/game/units/buildings/Extractor
 	f	Lcom/corrodinggames/rts/gameFramework/h/e;	h	extractorBackImage
@@ -7294,6 +7329,7 @@ c	com/corrodinggames/rts/game/units/d/f$1	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 c	com/corrodinggames/rts/game/units/d/f$2	com/corrodinggames/rts/game/units/buildings/Extractor$2
 	m	(Lcom/corrodinggames/rts/game/units/ad;Z)Z	b	canAffordForUnit
@@ -7303,6 +7339,7 @@ c	com/corrodinggames/rts/game/units/d/f$2	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 c	com/corrodinggames/rts/game/units/d/g	com/corrodinggames/rts/game/units/buildings/Fabricator
 	f	I	j	animFrameCounter
@@ -7342,6 +7379,7 @@ c	com/corrodinggames/rts/game/units/d/g$1	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	isAvailableForUnit
 c	com/corrodinggames/rts/game/units/d/g$2	com/corrodinggames/rts/game/units/buildings/Fabricator$2
@@ -7352,6 +7390,7 @@ c	com/corrodinggames/rts/game/units/d/g$2	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	isAvailableForUnit
 c	com/corrodinggames/rts/game/units/d/h	com/corrodinggames/rts/game/units/buildings/Factory
@@ -7475,6 +7514,7 @@ c	com/corrodinggames/rts/game/units/d/l$1	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 c	com/corrodinggames/rts/game/units/d/m	com/corrodinggames/rts/game/units/buildings/LandFactoryBuildQueue
 c	com/corrodinggames/rts/game/units/d/n	com/corrodinggames/rts/game/units/buildings/LaserDefence
@@ -7526,6 +7566,7 @@ c	com/corrodinggames/rts/game/units/d/n$1	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	isAvailableForUnit
 c	com/corrodinggames/rts/game/units/d/o	com/corrodinggames/rts/game/units/buildings/NukeLauncher
@@ -7574,6 +7615,7 @@ c	com/corrodinggames/rts/game/units/d/o$1	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	x	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 c	com/corrodinggames/rts/game/units/d/o$2	com/corrodinggames/rts/game/units/buildings/NukeLauncher$2
 	m	(Lcom/corrodinggames/rts/game/units/ad;Z)Z	b	canAffordForUnit
@@ -7583,6 +7625,7 @@ c	com/corrodinggames/rts/game/units/d/o$2	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 c	com/corrodinggames/rts/game/units/d/p	com/corrodinggames/rts/game/units/buildings/RepairBay
 	f	Lcom/corrodinggames/rts/game/units/d/q;	e	autoRepairCallback
@@ -7659,6 +7702,7 @@ c	com/corrodinggames/rts/game/units/d/r$1	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	isAvailableForUnit
 c	com/corrodinggames/rts/game/units/d/s	com/corrodinggames/rts/game/units/buildings/SupplyDepot
@@ -7691,6 +7735,7 @@ c	com/corrodinggames/rts/game/units/d/s$1	com/corrodinggames/rts/game/units/buil
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	y	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 c	com/corrodinggames/rts/game/units/d/t	com/corrodinggames/rts/game/units/buildings/Wall_V
 	f	Lcom/corrodinggames/rts/gameFramework/h/e;	c	bodyDeadImage
@@ -8602,6 +8647,7 @@ c	com/corrodinggames/rts/game/units/g$1	com/corrodinggames/rts/game/units/Editor
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	d	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	h	isToggleAction
 c	com/corrodinggames/rts/game/units/g$10	com/corrodinggames/rts/game/units/EditorUnit$10
@@ -8614,6 +8660,7 @@ c	com/corrodinggames/rts/game/units/g$10	com/corrodinggames/rts/game/units/Edito
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	i_	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	h	isToggleAction
 c	com/corrodinggames/rts/game/units/g$11	com/corrodinggames/rts/game/units/EditorUnit$11
@@ -8626,6 +8673,7 @@ c	com/corrodinggames/rts/game/units/g$11	com/corrodinggames/rts/game/units/Edito
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	j_	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	h	isToggleAction
 c	com/corrodinggames/rts/game/units/g$12	com/corrodinggames/rts/game/units/EditorUnit$12
@@ -8651,6 +8699,7 @@ c	com/corrodinggames/rts/game/units/g$4	com/corrodinggames/rts/game/units/Editor
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 c	com/corrodinggames/rts/game/units/g$5	com/corrodinggames/rts/game/units/EditorUnit$5
+	m	(Lcom/corrodinggames/rts/game/units/as;Lcom/corrodinggames/rts/game/units/as;)I	a	compare
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare	compare
 c	com/corrodinggames/rts/game/units/g$6	com/corrodinggames/rts/game/units/EditorUnit$6
 c	com/corrodinggames/rts/game/units/g$7	com/corrodinggames/rts/game/units/EditorUnit$7
@@ -8662,6 +8711,7 @@ c	com/corrodinggames/rts/game/units/g$7	com/corrodinggames/rts/game/units/Editor
 	m	()Ljava/lang/String;	a	getDisplayDescription
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
+	m	()Lcom/corrodinggames/rts/game/units/ar;	d	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	h	isToggleAction
 c	com/corrodinggames/rts/game/units/g$8	com/corrodinggames/rts/game/units/EditorUnit$8
@@ -8674,6 +8724,7 @@ c	com/corrodinggames/rts/game/units/g$8	com/corrodinggames/rts/game/units/Editor
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	g_	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	h	isToggleAction
 c	com/corrodinggames/rts/game/units/g$9	com/corrodinggames/rts/game/units/EditorUnit$9
@@ -8686,6 +8737,7 @@ c	com/corrodinggames/rts/game/units/g$9	com/corrodinggames/rts/game/units/Editor
 	m	()Ljava/lang/String;	b	getDisplayName
 	m	()I	c	getPriceValue
 	m	()Ljava/lang/String;	f_	getTooltipText
+	m	()Lcom/corrodinggames/rts/game/units/ar;	h_	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/as;	i	getUnitType
 	m	()Z	h	isToggleAction
 c	com/corrodinggames/rts/game/units/h	com/corrodinggames/rts/game/units/EditorActionButtonAddCredits
@@ -9644,6 +9696,7 @@ c	com/corrodinggames/rts/gameFramework/b/a	com/corrodinggames/rts/gameFramework/
 	f	Landroid/graphics/RectF;	A	blueprintRect
 	f	Lcom/corrodinggames/rts/game/units/q;	o	buildUnit
 	f	Landroid/graphics/RectF;	E	footprintRect
+	f	Z	q	hideUntilPlacementValid
 	f	Z	n	isBuild
 	f	F	b	lifetime
 	f	Landroid/graphics/Paint;	C	outlinePaint
@@ -9654,10 +9707,13 @@ c	com/corrodinggames/rts/gameFramework/b/a	com/corrodinggames/rts/gameFramework/
 	f	Z	c	removed
 	f	Lcom/corrodinggames/rts/game/units/ad;	v	targetUnit
 	f	Lcom/corrodinggames/rts/game/m;	e	team
+	f	I	f	techLevel
 	f	Landroid/graphics/Point;	x	tempTilePoint
 	f	Landroid/graphics/RectF;	y	unitRect1
 	f	Landroid/graphics/RectF;	z	unitRect2
 	f	Lcom/corrodinggames/rts/game/units/as;	d	unitType
+	f	F	g	worldX
+	f	F	h	worldY
 	m	()V	a	clearAll
 	m	(Lcom/corrodinggames/rts/game/units/q;Lcom/corrodinggames/rts/game/units/q;)Z	a	doFootprintsIntersect
 	m	(F)V	d	draw
@@ -10518,6 +10574,7 @@ c	com/corrodinggames/rts/gameFramework/c/z	com/corrodinggames/rts/gameFramework/
 	f	Z	g	dimmed
 	f	J	c	time
 	m	(Lcom/corrodinggames/rts/gameFramework/c/z;)Z	a	canMergeWith
+	m	(Lcom/corrodinggames/rts/gameFramework/c/z;)I	c	compareTo
 	m	(Ljava/lang/Object;)I	compareTo	compareTo
 	m	()J	b	getDisplayDuration
 	m	()Ljava/lang/String;	a	getText
@@ -10812,6 +10869,7 @@ c	com/corrodinggames/rts/gameFramework/f/ae	com/corrodinggames/rts/gameFramework
 	f	I	c	startingCredits
 	f	I	g	startingUnits
 	f	Z	l	teamsLocked
+	m	()Lcom/corrodinggames/rts/gameFramework/f/ae;	b	clone
 	m	()Ljava/lang/Object;	clone	clone
 	m	(Lcom/corrodinggames/rts/gameFramework/f/h;)V	a	read
 	m	()V	a	resetToDefaults
@@ -11086,6 +11144,7 @@ c	com/corrodinggames/rts/gameFramework/f/k	com/corrodinggames/rts/gameFramework/
 c	com/corrodinggames/rts/gameFramework/f/k$1	com/corrodinggames/rts/gameFramework/network/MasterServerConnector$1
 	f	Ljava/util/List;	b	postParameters
 	f	Ljava/lang/String;	a	requestUrl
+	m	()Lcom/corrodinggames/rts/gameFramework/f/q;	a	call
 	m	()Ljava/lang/Object;	call	call
 c	com/corrodinggames/rts/gameFramework/f/l	com/corrodinggames/rts/gameFramework/network/MasterServerTimeoutTask
 	f	I	a	serverIndex
@@ -11170,7 +11229,9 @@ c	com/corrodinggames/rts/gameFramework/g/a	com/corrodinggames/rts/gameFramework/
 	f	[Lcom/corrodinggames/rts/gameFramework/g/j;	a	EMPTY
 	f	[Lcom/corrodinggames/rts/gameFramework/g/j;	c	items
 	f	I	b	size
+	m	(ILcom/corrodinggames/rts/gameFramework/g/j;)V	a	add
 	m	(ILjava/lang/Object;)V	add	add
+	m	(Lcom/corrodinggames/rts/gameFramework/g/j;)Z	a	add
 	m	(Ljava/lang/Object;)Z	add	add
 	m	(ILjava/util/Collection;)Z	addAll	addAll
 	m	(Ljava/util/Collection;)Z	addAll	addAll
@@ -11179,6 +11240,7 @@ c	com/corrodinggames/rts/gameFramework/g/a	com/corrodinggames/rts/gameFramework/
 	m	()Ljava/lang/Object;	clone	clone
 	m	(Ljava/lang/Object;)Z	contains	contains
 	m	(Ljava/lang/Object;)Z	equals	equals
+	m	(I)Lcom/corrodinggames/rts/gameFramework/g/j;	a	get
 	m	(I)Ljava/lang/Object;	get	get
 	m	()I	hashCode	hashCode
 	m	(Ljava/lang/Object;)I	indexOf	indexOf
@@ -11188,9 +11250,11 @@ c	com/corrodinggames/rts/gameFramework/g/a	com/corrodinggames/rts/gameFramework/
 	m	(Ljava/lang/Object;)I	lastIndexOf	lastIndexOf
 	m	(I)I	c	newCapacity
 	m	()Lcom/corrodinggames/rts/gameFramework/g/j;	b	pop
+	m	(I)Lcom/corrodinggames/rts/gameFramework/g/j;	b	remove
 	m	(I)Ljava/lang/Object;	remove	remove
 	m	(Ljava/lang/Object;)Z	remove	remove
 	m	(II)V	removeRange	removeRange
+	m	(ILcom/corrodinggames/rts/gameFramework/g/j;)Lcom/corrodinggames/rts/gameFramework/g/j;	b	set
 	m	(ILjava/lang/Object;)Ljava/lang/Object;	set	set
 	m	()I	size	size
 	m	(II)Ljava/lang/IndexOutOfBoundsException;	a	throwIndexOutOfBoundsException
@@ -11203,6 +11267,7 @@ c	com/corrodinggames/rts/gameFramework/g/b	com/corrodinggames/rts/gameFramework/
 	f	Lcom/corrodinggames/rts/gameFramework/g/a;	a	list
 	f	I	b	remaining
 	m	()Z	hasNext	hasNext
+	m	()Lcom/corrodinggames/rts/gameFramework/g/j;	a	next
 	m	()Ljava/lang/Object;	next	next
 	m	()V	remove	remove
 c	com/corrodinggames/rts/gameFramework/g/c	com/corrodinggames/rts/gameFramework/path/FastNodeQueue
@@ -11390,6 +11455,7 @@ c	com/corrodinggames/rts/gameFramework/g/j	com/corrodinggames/rts/gameFramework/
 	f	I	c	score
 	f	S	a	tileX
 	f	S	b	tileY
+	m	(Lcom/corrodinggames/rts/gameFramework/g/j;)I	a	compareTo
 	m	(Ljava/lang/Object;)I	compareTo	compareTo
 	m	(III)V	a	computeScore
 	m	(SS)V	a	set
@@ -12602,6 +12668,7 @@ c	com/corrodinggames/rts/gameFramework/utility/a	com/corrodinggames/rts/gameFram
 c	com/corrodinggames/rts/gameFramework/utility/a$1	com/corrodinggames/rts/gameFramework/utility/ANRError$1
 	f	Ljava/lang/Thread;	a	thread
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare	compare
+	m	(Ljava/lang/Thread;Ljava/lang/Thread;)I	a	compare
 c	com/corrodinggames/rts/gameFramework/utility/aa	com/corrodinggames/rts/gameFramework/utility/TimedOverlay
 	f	Landroid/graphics/RectF;	b	bounds
 	f	Z	c	isLine
@@ -12691,6 +12758,7 @@ c	com/corrodinggames/rts/gameFramework/utility/g	com/corrodinggames/rts/gameFram
 	m	(Ljava/lang/Object;)V	a	addLast
 	m	()V	f	checkInvariants
 	m	()V	clear	clear
+	m	()Lcom/corrodinggames/rts/gameFramework/utility/g;	d	clone
 	m	()Ljava/lang/Object;	clone	clone
 	m	(Ljava/lang/Object;)Z	contains	contains
 	m	([Ljava/lang/Object;)[Ljava/lang/Object;	a	copyElements
@@ -12856,7 +12924,9 @@ c	com/corrodinggames/rts/gameFramework/utility/s	com/corrodinggames/rts/gameFram
 	f	[Lcom/corrodinggames/rts/gameFramework/v;	c	items
 	f	Ljava/lang/String;	d	name
 	f	I	b	size
+	m	(ILcom/corrodinggames/rts/gameFramework/v;)V	a	add
 	m	(ILjava/lang/Object;)V	add	add
+	m	(Lcom/corrodinggames/rts/gameFramework/v;)Z	a	add
 	m	(Ljava/lang/Object;)Z	add	add
 	m	(ILjava/util/Collection;)Z	addAll	addAll
 	m	(Ljava/util/Collection;)Z	addAll	addAll
@@ -12865,6 +12935,7 @@ c	com/corrodinggames/rts/gameFramework/utility/s	com/corrodinggames/rts/gameFram
 	m	(Ljava/lang/Object;)Z	contains	contains
 	m	(Ljava/lang/Object;)Z	equals	equals
 	m	()V	b	fastClear
+	m	(I)Lcom/corrodinggames/rts/gameFramework/v;	a	get
 	m	(I)Ljava/lang/Object;	get	get
 	m	()I	hashCode	hashCode
 	m	(Ljava/lang/Object;)I	indexOf	indexOf
@@ -12873,9 +12944,11 @@ c	com/corrodinggames/rts/gameFramework/utility/s	com/corrodinggames/rts/gameFram
 	m	()Ljava/util/Iterator;	iterator	iterator
 	m	(Ljava/lang/Object;)I	lastIndexOf	lastIndexOf
 	m	(I)I	c	newCapacity
+	m	(I)Lcom/corrodinggames/rts/gameFramework/v;	b	remove
 	m	(I)Ljava/lang/Object;	remove	remove
 	m	(Ljava/lang/Object;)Z	remove	remove
 	m	(II)V	removeRange	removeRange
+	m	(ILcom/corrodinggames/rts/gameFramework/v;)Lcom/corrodinggames/rts/gameFramework/v;	b	set
 	m	(ILjava/lang/Object;)Ljava/lang/Object;	set	set
 	m	()I	size	size
 	m	(II)Ljava/lang/IndexOutOfBoundsException;	a	throwIndexOutOfBoundsException
@@ -12888,13 +12961,16 @@ c	com/corrodinggames/rts/gameFramework/utility/t	com/corrodinggames/rts/gameFram
 	f	Lcom/corrodinggames/rts/gameFramework/utility/s;	a	list
 	f	I	b	remaining
 	m	()Z	hasNext	hasNext
+	m	()Lcom/corrodinggames/rts/gameFramework/v;	a	next
 	m	()Ljava/lang/Object;	next	next
 	m	()V	remove	remove
 c	com/corrodinggames/rts/gameFramework/utility/u	com/corrodinggames/rts/gameFramework/utility/UnitList
 	f	[Lcom/corrodinggames/rts/game/units/ad;	a	emptyArray
 	f	[Lcom/corrodinggames/rts/game/units/ad;	c	items
 	f	I	b	size
+	m	(ILcom/corrodinggames/rts/game/units/ad;)V	a	add
 	m	(ILjava/lang/Object;)V	add	add
+	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	add
 	m	(Ljava/lang/Object;)Z	add	add
 	m	(ILjava/util/Collection;)Z	addAll	addAll
 	m	(Ljava/util/Collection;)Z	addAll	addAll
@@ -12902,6 +12978,7 @@ c	com/corrodinggames/rts/gameFramework/utility/u	com/corrodinggames/rts/gameFram
 	m	()Ljava/lang/Object;	clone	clone
 	m	(Ljava/lang/Object;)Z	contains	contains
 	m	(Ljava/lang/Object;)Z	equals	equals
+	m	(I)Lcom/corrodinggames/rts/game/units/ad;	a	get
 	m	(I)Ljava/lang/Object;	get	get
 	m	()I	hashCode	hashCode
 	m	(Ljava/lang/Object;)I	indexOf	indexOf
@@ -12910,9 +12987,11 @@ c	com/corrodinggames/rts/gameFramework/utility/u	com/corrodinggames/rts/gameFram
 	m	()Ljava/util/Iterator;	iterator	iterator
 	m	(Ljava/lang/Object;)I	lastIndexOf	lastIndexOf
 	m	(I)I	c	newCapacity
+	m	(I)Lcom/corrodinggames/rts/game/units/ad;	b	remove
 	m	(I)Ljava/lang/Object;	remove	remove
 	m	(Ljava/lang/Object;)Z	remove	remove
 	m	(II)V	removeRange	removeRange
+	m	(ILcom/corrodinggames/rts/game/units/ad;)Lcom/corrodinggames/rts/game/units/ad;	b	set
 	m	(ILjava/lang/Object;)Ljava/lang/Object;	set	set
 	m	()I	size	size
 	m	(II)Ljava/lang/IndexOutOfBoundsException;	a	throwIndexOutOfBoundsException
@@ -12925,6 +13004,7 @@ c	com/corrodinggames/rts/gameFramework/utility/v	com/corrodinggames/rts/gameFram
 	f	Lcom/corrodinggames/rts/gameFramework/utility/u;	a	list
 	f	I	b	remaining
 	m	()Z	hasNext	hasNext
+	m	()Lcom/corrodinggames/rts/game/units/ad;	a	next
 	m	()Ljava/lang/Object;	next	next
 	m	()V	remove	remove
 c	com/corrodinggames/rts/gameFramework/utility/w	com/corrodinggames/rts/gameFramework/utility/FastByteArrayOutputStream
@@ -13018,6 +13098,7 @@ c	com/corrodinggames/rts/gameFramework/v	com/corrodinggames/rts/gameFramework/Ga
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/f/al;)V	a	write
 c	com/corrodinggames/rts/gameFramework/w	com/corrodinggames/rts/gameFramework/GameObjectRenderOrderComparator
+	m	(Lcom/corrodinggames/rts/gameFramework/v;Lcom/corrodinggames/rts/gameFramework/v;)I	a	compare
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare	compare
 c	com/corrodinggames/rts/gameFramework/y	com/corrodinggames/rts/gameFramework/GameThread
 	f	J	b	lastFrameTimestamp
@@ -13340,6 +13421,7 @@ c	com/corrodinggames/rts/java/audio/a/f	com/corrodinggames/rts/java/audio/util/O
 	f	Lcom/corrodinggames/rts/java/audio/a/g;	f	entry
 	m	()Z	hasNext	hasNext
 	m	()Ljava/util/Iterator;	iterator	iterator
+	m	()Lcom/corrodinggames/rts/java/audio/a/g;	a	next
 	m	()Ljava/lang/Object;	next	next
 	m	()V	remove	remove
 	m	()V	b	reset
@@ -13396,6 +13478,7 @@ c	com/corrodinggames/rts/java/audio/a/j	com/corrodinggames/rts/java/audio/util/O
 	f	Lcom/corrodinggames/rts/java/audio/a/k;	f	entry
 	m	()Z	hasNext	hasNext
 	m	()Ljava/util/Iterator;	iterator	iterator
+	m	()Lcom/corrodinggames/rts/java/audio/a/k;	a	next
 	m	()Ljava/lang/Object;	next	next
 	m	()V	remove	remove
 	m	()V	b	reset
@@ -13443,6 +13526,7 @@ c	com/corrodinggames/rts/java/audio/a/o	com/corrodinggames/rts/java/audio/util/O
 	m	(I)I	c	hash1
 	m	(I)I	d	hash2
 	m	()I	hashCode	hashCode
+	m	()Lcom/corrodinggames/rts/java/audio/a/p;	a	iterator
 	m	()Ljava/util/Iterator;	iterator	iterator
 	m	(Ljava/lang/Object;Ljava/lang/Object;ILjava/lang/Object;ILjava/lang/Object;ILjava/lang/Object;)V	a	push
 	m	(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;	a	put
@@ -13456,7 +13540,9 @@ c	com/corrodinggames/rts/java/audio/a/o	com/corrodinggames/rts/java/audio/util/O
 c	com/corrodinggames/rts/java/audio/a/p	com/corrodinggames/rts/java/audio/util/ObjectMapEntries
 	f	Lcom/corrodinggames/rts/java/audio/a/q;	a	entry
 	m	()Z	hasNext	hasNext
+	m	()Lcom/corrodinggames/rts/java/audio/a/p;	b	iterator
 	m	()Ljava/util/Iterator;	iterator	iterator
+	m	()Lcom/corrodinggames/rts/java/audio/a/q;	a	next
 	m	()Ljava/lang/Object;	next	next
 	m	()V	remove	remove
 	m	()V	c	reset
