@@ -5,12 +5,14 @@ import org.objectweb.asm.Type
 import org.objectweb.asm.tree.*
 
 private const val DESKTOP = "com/corrodinggames/rts/java/"
-internal data class MethodRule(val owner: String, val method: String, val anchors: Set<String>)
 
 private fun MethodNode.code() = instructions.filter { it.opcode >= 0 }
+
 private fun MethodNode.calls(owner: String, name: String) =
     instructions.filterIsInstance<MethodInsnNode>().any { it.owner == owner && it.name == name }
+
 private fun MethodNode.strings() = instructions.filterIsInstance<LdcInsnNode>().mapNotNull { it.cst as? String }
+
 private fun MethodNode.hasCode(vararg opcodes: Int) = code().map { it.opcode } == opcodes.toList()
 
 /** 先从类本身的职责定位 owner，再允许方法和字段在这些 owner 中取名。 */

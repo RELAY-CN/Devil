@@ -11,10 +11,10 @@ import java.util.HexFormat
 import java.util.jar.JarFile
 
 private const val GAME = "com/corrodinggames/"
+
 private val descriptorType = Regex("Lcom/corrodinggames/[^;]+;")
+
 private fun hash(bytes: ByteArray) = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))
-private data class Method(val owner: String, val name: String, val desc: String, val fingerprint: String)
-internal data class GameClasses(val nodes: List<ClassNode>, val sha256: String)
 
 internal fun readGameClasses(jar: Path): GameClasses = JarFile(jar.toFile()).use { input ->
     val digest = MessageDigest.getInstance("SHA-256")

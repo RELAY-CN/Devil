@@ -4,10 +4,6 @@ import org.objectweb.asm.tree.ClassNode
 import org.objectweb.asm.tree.FieldNode
 import org.objectweb.asm.tree.MethodNode
 
-internal data class NamedMethod(val owner: String, val method: MethodNode, val name: String,
-    val evidence: String, val parameters: Map<Int, String>)
-internal data class MemberKey(val owner: String, val name: String, val desc: String)
-
 /** 所有规则共享一个命名表，重复选择和目标名冲突在写入任何产物前失败。 */
 internal class NamedMappings(private val classes: List<ClassNode>) {
     private val owners = linkedMapOf<String, Pair<ClassNode, String>>()
