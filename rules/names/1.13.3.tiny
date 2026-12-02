@@ -679,6 +679,7 @@ c	com/corrodinggames/rts/a/j	com/corrodinggames/rts/appFramework/AndroidCompatRe
 	f	I	l	ACTION_POINTER_UP
 	f	I	m	ACTION_POINTER_INDEX_SHIFT
 	m	()[I	a	getPointerIds
+	f	[I	r	pointerIds
 c	com/corrodinggames/rts/a/k	com/corrodinggames/rts/appFramework/TouchEvent
 	f	I	a	pendingPointerCount
 	f	[F	b	pointerX
@@ -2503,6 +2504,7 @@ c	com/corrodinggames/rts/game/units/ad	com/corrodinggames/rts/game/units/Unit
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	t	isReclaimRangeMelee
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	u	isRepairRangeMelee
 	m	()V	cu	createLostUnitBlueprint
+	f	F	bP	currentHp
 c	com/corrodinggames/rts/game/units/ae	com/corrodinggames/rts/game/units/UnitTeamVisibility
 	f	Z	a	lastSeenAlive
 	f	I	b	lastSeenTechLevel
@@ -4853,6 +4855,8 @@ c	com/corrodinggames/rts/game/units/custom/k	com/corrodinggames/rts/game/units/c
 	m	()Lcom/corrodinggames/rts/gameFramework/h/e;	w	getBuildIcon
 	m	()Z	x	isAvailableInDemo
 	m	()F	y	getBuildSpeed
+	f	Lcom/corrodinggames/rts/game/units/custom/h;	E	customTagTags
+	f	F	dg	maxAttackRange
 c	com/corrodinggames/rts/game/units/custom/k$1	com/corrodinggames/rts/game/units/custom/CustomUnitMetadata$1
 c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/custom/CustomUnitMetadataAnimatedDirection
 	f	Z	a	useMainTurret
@@ -6113,6 +6117,7 @@ c	com/corrodinggames/rts/game/units/e	com/corrodinggames/rts/game/units/CrystalR
 	m	()Z	p	placeOnlyOnResPool
 	m	()Lcom/corrodinggames/rts/game/units/as;	q	getUnitTypeInterface
 	m	()Z	s_	isOnScreen
+	m	()V	c	loadImages
 c	com/corrodinggames/rts/game/units/e/a	com/corrodinggames/rts/game/units/land/ArtilleryTank
 	f	Lcom/corrodinggames/rts/gameFramework/h/e;	a	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/h/e;	b	bodyDeadImage
@@ -11112,6 +11117,7 @@ c	com/corrodinggames/rts/gameFramework/k	com/corrodinggames/rts/gameFramework/Ga
 	m	()Ljava/lang/String;	x	getPlatformName
 	m	()Ljava/lang/String;	y	getVersion
 	m	()Z	z	isGamePaused
+	f	Z	dc	crashAlreadyProcessed
 c	com/corrodinggames/rts/gameFramework/k$1	com/corrodinggames/rts/gameFramework/GameEngine$1
 c	com/corrodinggames/rts/gameFramework/k$2	com/corrodinggames/rts/gameFramework/GameEngine$2
 c	com/corrodinggames/rts/gameFramework/k$2$1	com/corrodinggames/rts/gameFramework/GameEngine$2$1
@@ -11131,6 +11137,8 @@ c	com/corrodinggames/rts/gameFramework/n	com/corrodinggames/rts/gameFramework/Ga
 	m	(Ljava/lang/String;I)V	a	onShowAlert
 	m	(Ljava/lang/String;Ljava/lang/String;)V	a	onShowMessageBox
 	m	(Ljava/lang/String;Z)V	a	onSetLoadingMessage
+	m	()Z	a	shouldPauseForPlatformUi
+	m	(Ljava/lang/Throwable;)V	a	onGameCrash
 c	com/corrodinggames/rts/gameFramework/o	com/corrodinggames/rts/gameFramework/GameEngineGameEngineFactory
 c	com/corrodinggames/rts/gameFramework/p	com/corrodinggames/rts/gameFramework/GameEngineGameEvent
 	f	J	a	timestamp
@@ -11210,7 +11218,7 @@ c	com/corrodinggames/rts/gameFramework/utility/ab	com/corrodinggames/rts/gameFra
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Enum;Ljava/lang/Class;)Ljava/lang/Enum;	a	getEnum
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;)Ljava/lang/Float;	a	getFloat
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;Z)Ljava/lang/Float;	a	getTimeValue
-	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/lang/Integer;	a	getInteger
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/lang/Integer;	a	getColor
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Short;)Ljava/lang/Short;	a	getShort
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V	a	recordRead
 	m	(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;	a	getString
@@ -11706,10 +11714,25 @@ c	com/corrodinggames/rts/java/Main	com/corrodinggames/rts/java/DesktopLauncher
 	m	()V	f	readConsoleCommands
 	m	()V	j	initializePlatform
 	m	([Ljava/lang/String;)V	main	main
+	f	Ljava/lang/Thread;	E	slickGameThread
+	f	Z	f	serverReady
+	f	Z	g	serverGameStarted
+	m	(F)V	a	runQueuedTasks
+	m	(Ljava/lang/String;)V	b	setLoadingMessage
+	m	(Z)V	b	shutdownDesktop
+	m	(Ljava/lang/String;)V	c	startMapWithAi
+	m	(Z)V	c	endGame
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/game/m;	d	getTeamBySlot
+	m	()V	i	startMainLooperThread
+	m	()V	k	resumeGame
+	m	()V	m	startServerGame
+	m	()Ljava/util/ArrayList;	n	listSkirmishMaps
+	m	()V	o	applyResolution
 c	com/corrodinggames/rts/java/Main$1	com/corrodinggames/rts/java/DesktopLauncher$1
 	m	()V	run	run
-c	com/corrodinggames/rts/java/Main$2	com/corrodinggames/rts/java/DesktopLauncher$2
+c	com/corrodinggames/rts/java/Main$2	com/corrodinggames/rts/java/DesktopLauncher$MainLooperRunnable
 	m	()V	run	run
+	f	Ljava/util/concurrent/Semaphore;	a	looperReadySemaphore
 c	com/corrodinggames/rts/java/Main$3	com/corrodinggames/rts/java/DesktopLauncher$3
 	m	()V	run	run
 c	com/corrodinggames/rts/java/Main$4	com/corrodinggames/rts/java/DesktopLauncher$4
@@ -12508,12 +12531,16 @@ c	com/corrodinggames/rts/java/k	com/corrodinggames/rts/java/DesktopGameHooks
 	m	(Ljava/lang/String;I)V	a	onShowAlert
 	m	(Ljava/lang/String;Ljava/lang/String;)V	a	onShowMessageBox
 	m	(Ljava/lang/String;Z)V	a	onSetLoadingMessage
+	m	()Z	a	shouldPauseForPlatformUi
+	m	(Ljava/lang/Throwable;)V	a	onGameCrash
+	m	(Ljava/lang/Throwable;Z)V	a	handleDesktopGameCrash
 c	com/corrodinggames/rts/java/k$1	com/corrodinggames/rts/java/DesktopGameHooks$1
 	m	()V	run	run
 c	com/corrodinggames/rts/java/k$2	com/corrodinggames/rts/java/DesktopGameHooks$2
 	m	()V	run	run
 c	com/corrodinggames/rts/java/l	com/corrodinggames/rts/java/SlickGameLauncher
 	m	()V	run	run
+	f	Lcom/corrodinggames/rts/java/Main;	a	desktopLauncher
 c	com/corrodinggames/rts/java/n	com/corrodinggames/rts/java/n
 	m	(Lorg/apache/http/client/HttpClient;)V	a	setHttpClient
 c	com/corrodinggames/rts/java/o	com/corrodinggames/rts/java/OpenALSoundEngine

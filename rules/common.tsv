@@ -50,6 +50,11 @@ m	UnitConfig	getString	(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;
 m	UnitConfig	getPoint	(Ljava/lang/String;Ljava/lang/String;Landroid/graphics/PointF;)Landroid/graphics/PointF;|(Ljava/lang/String;Ljava/lang/String;)Landroid/graphics/PointF;	 elements expected 2	 expected format: x,y
 m	UnitConfig	getRect	(Ljava/lang/String;Ljava/lang/String;Landroid/graphics/Rect;)Landroid/graphics/Rect;	: getRect: expected 4 ints, not:	: getRect expected ints got:\u0020
 m	UnitConfig	getLong	(Ljava/lang/String;Ljava/lang/String;J)J|(Ljava/lang/String;Ljava/lang/String;)J	: Failed to read long:
+m	UnitConfig	getBoolean	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Boolean;)Ljava/lang/Boolean;	true	false	: unexpected boolean value:'
+m	UnitConfig	getShort	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Short;)Ljava/lang/Short;	short
+m	UnitConfig	getInt	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/lang/Integer;	int
+m	UnitConfig	getFloat	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;)Ljava/lang/Float;	float
+m	UnitConfig	getTimeValue	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;Z)Ljava/lang/Float;	time	Failed to read time:
 m	UnitConfig	parseTime	(Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)F|(Ljava/lang/String;Z)F	 expected a float with optional 's' postfix
 m	InputNetStream	readEnum	(Ljava/lang/Class;)Ljava/lang/Enum;	\u0020is out of range for\u0020
 m	InputNetStream	readUnitType	()Lgame;	 is out of range for UnitType
