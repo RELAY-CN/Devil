@@ -773,6 +773,7 @@ c	com/corrodinggames/rts/a/j	com/corrodinggames/rts/appFramework/AndroidCompatRe
 	f	I	l	ACTION_POINTER_UP
 	f	I	m	ACTION_POINTER_INDEX_SHIFT
 	m	()[I	a	getPointerIds
+	f	[I	r	pointerIds
 c	com/corrodinggames/rts/a/k	com/corrodinggames/rts/appFramework/TouchEvent
 	f	I	a	pendingPointerCount
 	f	[F	b	pointerX
@@ -2992,6 +2993,7 @@ c	com/corrodinggames/rts/game/units/af	com/corrodinggames/rts/game/units/Unit
 	m	()Lcom/corrodinggames/rts/gameFramework/j/e;	v	getMinimapImage
 	m	(Lcom/corrodinggames/rts/game/units/af;)Z	v	isRepairRangeMelee
 	m	()I	y	getNanoRange
+	f	F	bY	currentHp
 c	com/corrodinggames/rts/game/units/ag	com/corrodinggames/rts/game/units/UnitTeamVisibility
 	f	Z	a	lastSeenAlive
 	f	I	b	lastSeenTechLevel
@@ -5712,6 +5714,8 @@ c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/c
 	m	()Lcom/corrodinggames/rts/game/units/custom/i;	x	getTags
 	m	()Z	y	usesCredits
 	m	()Lcom/corrodinggames/rts/gameFramework/j/e;	z	getBuildIcon
+	f	Lcom/corrodinggames/rts/game/units/custom/i;	H	customTagTags
+	f	F	du	maxAttackRange
 c	com/corrodinggames/rts/game/units/custom/l$1	com/corrodinggames/rts/game/units/custom/CustomUnitMetadata$1
 c	com/corrodinggames/rts/game/units/custom/logicBooleans/BooleanParseException	com/corrodinggames/rts/game/units/custom/logicBooleans/BooleanParseException
 c	com/corrodinggames/rts/game/units/custom/logicBooleans/LogicBoolean	com/corrodinggames/rts/game/units/custom/logicBooleans/LogicBoolean
@@ -6999,6 +7003,7 @@ c	com/corrodinggames/rts/game/units/e	com/corrodinggames/rts/game/units/CrystalR
 	m	()Z	p	placeOnlyOnResPool
 	m	()Z	q	isUnrepairable
 	m	()Lcom/corrodinggames/rts/game/units/al;	r	getUnitTypeInterface
+	m	()V	c	loadImages
 c	com/corrodinggames/rts/game/units/e/a	com/corrodinggames/rts/game/units/land/ArtilleryTank
 	f	Lcom/corrodinggames/rts/gameFramework/j/e;	a	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/j/e;	b	bodyDeadImage
@@ -12563,7 +12568,7 @@ c	com/corrodinggames/rts/gameFramework/l	com/corrodinggames/rts/gameFramework/Ga
 	f	Z	am	demoVersion
 	f	Z	an	isReleaseBuild
 	f	Z	ao	automatedTestingActive
-	f	Ljava/lang/Throwable;	aq	throwable
+	f	Ljava/lang/Throwable;	aq	lastUncaughtException
 	f	Z	ar	colorLogEnabled
 	f	Z	as	noBackground
 	f	Z	au	crashHandlerEnabled
@@ -12832,6 +12837,7 @@ c	com/corrodinggames/rts/gameFramework/l	com/corrodinggames/rts/gameFramework/Ga
 	m	()Z	w	isProfilingEnabled
 	m	()Z	x	supportsMultiTouch
 	m	()Ljava/lang/String;	z	getPlatformName
+	f	Z	dv	crashAlreadyProcessed
 c	com/corrodinggames/rts/gameFramework/l$1	com/corrodinggames/rts/gameFramework/GameEngine$1
 c	com/corrodinggames/rts/gameFramework/l$2	com/corrodinggames/rts/gameFramework/GameEngine$2
 c	com/corrodinggames/rts/gameFramework/l$2$1	com/corrodinggames/rts/gameFramework/GameEngine$2$1
@@ -12864,6 +12870,9 @@ c	com/corrodinggames/rts/gameFramework/n	com/corrodinggames/rts/gameFramework/Ga
 	m	(Ljava/lang/String;I)V	a	onShowAlert
 	m	(Ljava/lang/String;Ljava/lang/String;)V	a	onShowMessageBox
 	m	(Ljava/lang/String;Z)V	a	onSetLoadingMessage
+	m	()Z	a	shouldKeepRunningAfterCrash
+	m	(Ljava/lang/Throwable;)V	a	onGameCrash
+	m	()Z	b	shouldPauseForPlatformUi
 c	com/corrodinggames/rts/gameFramework/o	com/corrodinggames/rts/gameFramework/GameEngineGameEngineFactory
 c	com/corrodinggames/rts/gameFramework/p	com/corrodinggames/rts/gameFramework/GameEngineGameEvent
 	f	J	a	timestamp
@@ -12960,7 +12969,7 @@ c	com/corrodinggames/rts/gameFramework/utility/ab	com/corrodinggames/rts/gameFra
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Enum;Ljava/lang/Class;)Ljava/lang/Enum;	a	getEnum
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;)Ljava/lang/Float;	a	getFloat
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;Z)Ljava/lang/Float;	a	getTimeValue
-	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/lang/Integer;	a	getInteger
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/lang/Integer;	a	getColor
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Short;)Ljava/lang/Short;	a	getShort
 	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V	a	recordRead
 	m	(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;	a	getString
@@ -13449,10 +13458,18 @@ c	com/corrodinggames/rts/java/Main	com/corrodinggames/rts/java/DesktopLauncher
 	m	()V	f	readConsoleCommands
 	m	()V	h	initializePlatform
 	m	([Ljava/lang/String;)V	main	main
+	f	J	o	initializationStartNanos
+	f	Ljava/lang/Thread;	r	slickGameThread
+	m	(F)V	a	runQueuedTasks
+	m	(Z)V	a	shutdownDesktop
+	m	(Ljava/lang/String;)V	b	setLoadingMessage
+	m	()V	g	startMainLooperThread
+	m	()V	i	applyResolution
 c	com/corrodinggames/rts/java/Main$1	com/corrodinggames/rts/java/DesktopLauncher$1
 	m	()V	run	run
-c	com/corrodinggames/rts/java/Main$2	com/corrodinggames/rts/java/DesktopLauncher$2
+c	com/corrodinggames/rts/java/Main$2	com/corrodinggames/rts/java/DesktopLauncher$MainLooperRunnable
 	m	()V	run	run
+	f	Ljava/util/concurrent/Semaphore;	a	looperReadySemaphore
 c	com/corrodinggames/rts/java/Main$3	com/corrodinggames/rts/java/DesktopLauncher$3
 	m	()V	run	run
 c	com/corrodinggames/rts/java/Main$4	com/corrodinggames/rts/java/DesktopLauncher$4
@@ -14279,12 +14296,16 @@ c	com/corrodinggames/rts/java/h	com/corrodinggames/rts/java/DesktopGameHooks
 	m	(Ljava/lang/String;I)V	a	onShowAlert
 	m	(Ljava/lang/String;Ljava/lang/String;)V	a	onShowMessageBox
 	m	(Ljava/lang/String;Z)V	a	onSetLoadingMessage
+	m	(Ljava/lang/Throwable;)V	a	onGameCrash
+	m	(Ljava/lang/Throwable;Z)V	a	handleDesktopGameCrash
+	m	()Z	b	shouldPauseForPlatformUi
 c	com/corrodinggames/rts/java/h$1	com/corrodinggames/rts/java/DesktopGameHooks$1
 	m	()V	run	run
 c	com/corrodinggames/rts/java/h$2	com/corrodinggames/rts/java/DesktopGameHooks$2
 	m	()V	run	run
 c	com/corrodinggames/rts/java/i	com/corrodinggames/rts/java/SlickGameLauncher
 	m	()V	run	run
+	f	Lcom/corrodinggames/rts/java/Main;	a	desktopLauncher
 c	com/corrodinggames/rts/java/j	com/corrodinggames/rts/java/j
 	m	(Lorg/apache/http/client/HttpClient;)V	a	setHttpClient
 c	com/corrodinggames/rts/java/k	com/corrodinggames/rts/java/OpenALSoundEngine
