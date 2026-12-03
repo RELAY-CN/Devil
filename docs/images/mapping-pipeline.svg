@@ -22,13 +22,13 @@
     <text x="60" y="199" class="label">01 / INPUT</text><text x="60" y="235" class="heading">原版字节码</text>
     <text x="60" y="271" class="body">桌面 JAR / Android JAR</text><text x="60" y="301" class="body">记录输入与类内容摘要</text>
     <text x="328" y="199" class="label">02 / EVIDENCE</text><text x="328" y="235" class="heading">证据与规则</text>
-    <text x="328" y="271" class="body">锚点 · 签名 · 继承关系</text><text x="328" y="301" class="body">唯一匹配后确认名称</text>
+    <text x="328" y="271" class="body">锚点 · 结构 · 上下文值流</text><text x="328" y="301" class="body">唯一匹配后确认名称</text>
     <text x="596" y="199" class="label">03 / OUTPUT</text><text x="596" y="235" class="heading">Tiny + 证据 TSV</text>
     <text x="596" y="271" class="body">official → named</text><text x="596" y="301" class="body">名称与原始成员可对照</text>
     <text x="864" y="199" class="label">04 / VERIFY</text><text x="864" y="235" class="heading">重建与核验</text>
     <text x="864" y="271" class="body">规则验证 · Tiny Remapper</text><text x="864" y="301" class="body">RUDP 定向 smoke test</text>
   </g>
   <rect x="40" y="370" width="1039" height="56" rx="10" fill="#183c3e"/>
-  <text x="60" y="405" font-size="17" fill="#adf0da">指纹只提供候选；缺失、歧义与命名冲突必须先解决，再生成映射。</text>
+  <text x="60" y="405" font-size="17" fill="#adf0da">指纹只提供候选；关系证据不足保留原名，歧义与命名冲突阻止生成。</text>
   <text x="40" y="461" class="label">原创原理图 · 来源：Mappings.kt、Rules.kt 与 docs/mappings.md · 非运行截图</text>
 </svg>

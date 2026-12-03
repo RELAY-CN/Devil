@@ -19,9 +19,9 @@ private const val INTERNAL_NAME = "[A-Za-z_$][A-Za-z0-9_$]*(?:/[A-Za-z_$][A-Za-z
 
 private const val VALUE_TYPE = "\\[*(?:[ZCBSIFJD]|L$INTERNAL_NAME;)"
 
-private val methodDescriptor = Regex("\\((?:$VALUE_TYPE)*\\)(?:V|$VALUE_TYPE)")
+internal val methodDescriptor = Regex("\\((?:$VALUE_TYPE)*\\)(?:V|$VALUE_TYPE)")
 
-private val fieldDescriptor = Regex(VALUE_TYPE)
+internal val fieldDescriptor = Regex(VALUE_TYPE)
 
 // 把有语义的空格写成可见转义，避免编辑器清理行尾空格后改变匹配条件。
 private fun List<String>.anchors() = map { it.replace("\\u0020", " ") }.toSet()
@@ -32,6 +32,7 @@ internal class Rules(path: Path) {
     private var rudp = false
     private val exact = linkedMapOf<String, Path>()
     private val structures = mutableListOf<Path>()
+    private val contexts = mutableListOf<Path>()
 
     init { load(path, linkedSetOf()) }
 
@@ -44,6 +45,12 @@ internal class Rules(path: Path) {
             val source = "$path:${index + 1}"
             require(parts.none { it.isEmpty() }) { "$source: empty column" }
             when (parts[0]) {
+                "@context" -> {
+                    require(parts.size == 2) { "$source: expected context rule path" }
+                    val selected = real.parent.resolve(parts[1]).normalize()
+                    require(selected !in contexts) { "$source: duplicate context rule path" }
+                    contexts.add(selected)
+                }
                 "@structure" -> {
                     require(parts.size == 2) { "$source: expected structure rule path" }
                     val selected = real.parent.resolve(parts[1]).normalize()
@@ -119,6 +126,7 @@ internal class Rules(path: Path) {
         if (desktop.isNotEmpty()) DesktopNames(classes, desktop).contribute(names)
         structures.forEach { StructureRules(it).contribute(classes, names) }
         exact[classHash]?.let { ExactNames(it).contribute(classes, names) }
+        contexts.forEach { ContextRules(it).contribute(classes, names) }
         completeHierarchy(classes, names)
         checkBindings(classes, names)
         return names

@@ -9,6 +9,7 @@ internal class NamedMappings(private val classes: List<ClassNode>) {
     private val owners = linkedMapOf<String, Pair<ClassNode, String>>()
     private val fields = linkedMapOf<Pair<String, String>, FieldNode>()
     val methods = mutableListOf<NamedMethod>()
+    val contextEvidence = linkedSetOf<String>()
 
     fun owner(alias: String) = owners.getValue(alias).first
     fun alias(type: String) = owners.entries.singleOrNull { it.value.first.name == type }?.key

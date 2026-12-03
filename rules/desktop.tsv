@@ -2,7 +2,9 @@
 @include	common.tsv
 @include	rudp.tsv
 @include	desktop-network.tsv
+@include	context-seeds.tsv
 @structure	structures.tsv
+@context	contexts.tsv
 DesktopLauncher	initializePlatform	displayModes	loading libRocket
 DesktopLauncher	startDesktop	Reading args	-debugscript requires parameters
 DesktopLauncher	readConsoleCommands	ADMIN	Too many stdin errors, ignoring
