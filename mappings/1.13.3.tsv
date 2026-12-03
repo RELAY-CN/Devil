@@ -2137,6 +2137,8 @@ com/corrodinggames/rts/game/units/Unit.updateCollisionFlag	com/corrodinggames/rt
 com/corrodinggames/rts/game/units/Unit.updateVisibilityForTeam	com/corrodinggames/rts/game/units/ad	e	(Lcom/corrodinggames/rts/game/m;)V	structure
 com/corrodinggames/rts/game/units/Unit.write	com/corrodinggames/rts/game/units/ad	a	(Lcom/corrodinggames/rts/gameFramework/f/al;)V	structure
 com/corrodinggames/rts/game/units/UnitFunctions.isValidTarget	com/corrodinggames/rts/game/units/ah	a	(Lcom/corrodinggames/rts/game/units/q;Lcom/corrodinggames/rts/game/units/ad;)Z	structure
+com/corrodinggames/rts/game/units/UnitPathNode.read	com/corrodinggames/rts/game/units/w	a	(Lcom/corrodinggames/rts/gameFramework/f/h;)V	structure
+com/corrodinggames/rts/game/units/UnitPathNode.write	com/corrodinggames/rts/game/units/w	a	(Lcom/corrodinggames/rts/gameFramework/f/al;)V	structure
 com/corrodinggames/rts/game/units/UnitSize.valueOf	com/corrodinggames/rts/game/units/t	valueOf	(Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/t;	structure
 com/corrodinggames/rts/game/units/UnitSize.values	com/corrodinggames/rts/game/units/t	values	()[Lcom/corrodinggames/rts/game/units/t;	structure
 com/corrodinggames/rts/game/units/UnitTurretInstance.reset	com/corrodinggames/rts/game/units/ag	a	(F)V	structure
@@ -7226,7 +7228,12 @@ com/corrodinggames/rts/java/steam/SteamWorkshopListener.onUGCQueryCompleted	com/
 com/corrodinggames/rts/java/steam/SteamWorkshopListener.onUnsubscribeItem	com/corrodinggames/rts/java/a/h	onUnsubscribeItem	(Lcom/codedisaster/steamworks/SteamPublishedFileID;Lcom/codedisaster/steamworks/SteamResult;)V	structure
 com/corrodinggames/rts/java/steam/SteamWorkshopListener.onUserFavoriteItemsListChanged	com/corrodinggames/rts/java/a/h	onUserFavoriteItemsListChanged	(Lcom/codedisaster/steamworks/SteamPublishedFileID;ZLcom/codedisaster/steamworks/SteamResult;)V	structure
 com/corrodinggames/rts/scripting/ScriptDebugSocketConnectionHandler.run	com/corrodinggames/rts/b/b	run	()V	structure
-com/corrodinggames/rts/scripting/ScriptDebugSocketServer$1.run	com/corrodinggames/rts/b/a$1	run	()V	structure
-com/corrodinggames/rts/scripting/ScriptDebugSocketServer$2.run	com/corrodinggames/rts/b/a$2	run	()V	structure
+com/corrodinggames/rts/scripting/ScriptDebugSocketServer$DebugFunctionRunnable.run	com/corrodinggames/rts/b/a$2	run	()V	structure
+com/corrodinggames/rts/scripting/ScriptDebugSocketServer$DebugScriptFileRunner.run	com/corrodinggames/rts/b/a$1	run	()V	structure
+com/corrodinggames/rts/scripting/ScriptDebugSocketServer.addDebugScriptFile	com/corrodinggames/rts/b/a	a	(Ljava/lang/String;)V	structure
+com/corrodinggames/rts/scripting/ScriptDebugSocketServer.createDebugSocket	com/corrodinggames/rts/b/a	a	(ILjava/lang/String;)V	structure
+com/corrodinggames/rts/scripting/ScriptDebugSocketServer.executeCommand	com/corrodinggames/rts/b/a	b	(Ljava/lang/String;)Ljava/lang/String;	structure
+com/corrodinggames/rts/scripting/ScriptDebugSocketServer.isDebugActive	com/corrodinggames/rts/b/a	a	()Z	structure
 com/corrodinggames/rts/scripting/ScriptDebugSocketServer.run	com/corrodinggames/rts/b/a	run	()V	structure
+com/corrodinggames/rts/scripting/ScriptDebugSocketServer.runDebugScripts	com/corrodinggames/rts/b/a	b	()V	structure
 net/rudp/ReliableSocket$1.run	a/a/h$1	run	()V	structure
