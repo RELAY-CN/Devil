@@ -2269,11 +2269,19 @@ c	com/corrodinggames/rts/a/p	com/corrodinggames/rts/appFramework/ReplayDateCompa
 	m	(Ljava/lang/Object;Ljava/lang/Object;)I	compare	compare
 	m	(Ljava/lang/String;Ljava/lang/String;)I	a	compare
 c	com/corrodinggames/rts/b/a	com/corrodinggames/rts/scripting/ScriptDebugSocketServer
+	f	Z	c	debugActive
+	f	Ljava/util/ArrayList;	d	debugScriptFiles
+	f	Z	b	running
 	f	Ljava/net/ServerSocket;	a	serverSocket
+	m	(Ljava/lang/String;)V	a	addDebugScriptFile
+	m	(ILjava/lang/String;)V	a	createDebugSocket
+	m	(Ljava/lang/String;)Ljava/lang/String;	b	executeCommand
+	m	()Z	a	isDebugActive
 	m	()V	run	run
-c	com/corrodinggames/rts/b/a$1	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$1
+	m	()V	b	runDebugScripts
+c	com/corrodinggames/rts/b/a$1	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$DebugScriptFileRunner
 	m	()V	run	run
-c	com/corrodinggames/rts/b/a$2	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$2
+c	com/corrodinggames/rts/b/a$2	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$DebugFunctionRunnable
 	m	()V	run	run
 c	com/corrodinggames/rts/b/a/a	com/corrodinggames/rts/scripting/tests/GameLogicTest
 c	com/corrodinggames/rts/b/a/b	com/corrodinggames/rts/scripting/tests/NetworkTest
@@ -2283,9 +2291,11 @@ c	com/corrodinggames/rts/b/a/e	com/corrodinggames/rts/scripting/tests/PathQueueT
 c	com/corrodinggames/rts/b/a/f	com/corrodinggames/rts/scripting/tests/TestBase
 c	com/corrodinggames/rts/b/a/g	com/corrodinggames/rts/scripting/tests/TestRunner
 c	com/corrodinggames/rts/b/b	com/corrodinggames/rts/scripting/ScriptDebugSocketConnectionHandler
+	f	Lcom/corrodinggames/rts/b/a;	b	server
 	f	Ljava/net/Socket;	a	socket
 	m	()V	run	run
 c	com/corrodinggames/rts/b/c	com/corrodinggames/rts/scripting/ScriptAction
+	f	Ljava/lang/Object;	c	result
 c	com/corrodinggames/rts/game/a	com/corrodinggames/rts/game/GameFlag
 c	com/corrodinggames/rts/game/a/a	com/corrodinggames/rts/game/ai/AI
 	f	I	X	activeBaseCount
@@ -9192,6 +9202,11 @@ c	com/corrodinggames/rts/game/units/v	com/corrodinggames/rts/game/units/PassiveT
 	m	(Lcom/corrodinggames/rts/game/units/q;)I	excludeTeam	excludeTeam
 	m	(Lcom/corrodinggames/rts/game/units/q;)Lcom/corrodinggames/rts/game/m;	onlyEnemiesOfTeam	onlyEnemiesOfTeam
 	m	(Lcom/corrodinggames/rts/game/units/q;F)V	setup	setup
+c	com/corrodinggames/rts/game/units/w	com/corrodinggames/rts/game/units/UnitPathNode
+	f	F	a	worldX
+	f	F	b	worldY
+	m	(Lcom/corrodinggames/rts/gameFramework/f/h;)V	a	read
+	m	(Lcom/corrodinggames/rts/gameFramework/f/al;)V	a	write
 c	com/corrodinggames/rts/game/units/x	com/corrodinggames/rts/game/units/CommandType
 	f	Lcom/corrodinggames/rts/game/units/x;	a	attack
 	f	Lcom/corrodinggames/rts/game/units/x;	b	move

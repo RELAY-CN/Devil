@@ -740,8 +740,16 @@ c	com/corrodinggames/rts/a/p	com/corrodinggames/rts/appFramework/ReplayDateCompa
 	m	(Ljava/lang/String;Ljava/lang/String;)I	a	compare
 c	com/corrodinggames/rts/b/a	com/corrodinggames/rts/scripting/ScriptDebugSocketServer
 	f	Ljava/net/ServerSocket;	a	serverSocket
-c	com/corrodinggames/rts/b/a$1	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$1
-c	com/corrodinggames/rts/b/a$2	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$2
+	f	Z	b	running
+	f	Z	c	debugActive
+	f	Ljava/util/ArrayList;	d	debugScriptFiles
+	m	()Z	a	isDebugActive
+	m	(ILjava/lang/String;)V	a	createDebugSocket
+	m	(Ljava/lang/String;)V	a	addDebugScriptFile
+	m	()V	b	runDebugScripts
+	m	(Ljava/lang/String;)Ljava/lang/String;	b	executeCommand
+c	com/corrodinggames/rts/b/a$1	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$DebugScriptFileRunner
+c	com/corrodinggames/rts/b/a$2	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$DebugFunctionRunnable
 c	com/corrodinggames/rts/b/a/a	com/corrodinggames/rts/scripting/tests/GameLogicTest
 c	com/corrodinggames/rts/b/a/b	com/corrodinggames/rts/scripting/tests/NetworkTest
 c	com/corrodinggames/rts/b/a/c	com/corrodinggames/rts/scripting/tests/MathsTest
@@ -751,7 +759,9 @@ c	com/corrodinggames/rts/b/a/f	com/corrodinggames/rts/scripting/tests/TestBase
 c	com/corrodinggames/rts/b/a/g	com/corrodinggames/rts/scripting/tests/TestRunner
 c	com/corrodinggames/rts/b/b	com/corrodinggames/rts/scripting/ScriptDebugSocketConnectionHandler
 	f	Ljava/net/Socket;	a	socket
+	f	Lcom/corrodinggames/rts/b/a;	b	server
 c	com/corrodinggames/rts/b/c	com/corrodinggames/rts/scripting/ScriptAction
+	f	Ljava/lang/Object;	c	result
 c	com/corrodinggames/rts/game/a	com/corrodinggames/rts/game/GameFlag
 c	com/corrodinggames/rts/game/a/a	com/corrodinggames/rts/game/ai/AI
 	f	Z	R	debugDrawEnabled
@@ -12727,3 +12737,8 @@ c	com/corrodinggames/rts/game/units/custom/d/a/f	com/corrodinggames/rts/game/uni
 	m	(Lcom/corrodinggames/rts/game/units/custom/j;)D	a	getAmount
 	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	resetAmount
 	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	b	addAmount
+c	com/corrodinggames/rts/game/units/w	com/corrodinggames/rts/game/units/UnitPathNode
+	f	F	a	worldX
+	f	F	b	worldY
+	m	(Lcom/corrodinggames/rts/gameFramework/f/al;)V	a	write
+	m	(Lcom/corrodinggames/rts/gameFramework/f/h;)V	a	read

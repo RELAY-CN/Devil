@@ -17,21 +17,30 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 | 原版桌面样本 | 游戏类 | 游戏方法 | 游戏字段 |
 | --- | ---: | ---: | ---: |
-| 1.15 | 1,419 / 1,453（97.66%） | 10,265 / 10,602（96.82%） | 8,094 / 8,795（92.03%） |
-| 1.14 | 963 / 1,004（95.92%） | 8,051 / 8,515（94.55%） | 6,606 / 7,257（91.03%） |
-| 1.13.3 | 848 / 893（94.96%） | 7,053 / 7,603（92.77%） | 5,839 / 6,453（90.49%） |
+| 1.15 | 1,420 / 1,453（97.73%） | 10,294 / 10,602（97.09%） | 8,112 / 8,795（92.23%） |
+| 1.14 | 964 / 1,004（96.02%） | 8,069 / 8,515（94.76%） | 6,614 / 7,257（91.14%） |
+| 1.13.3 | 849 / 893（95.07%） | 7,060 / 7,603（92.86%） | 5,845 / 6,453（90.58%） |
 
 三个原版桌面样本运行默认规则后，三项整体可读率均超过 90%。这些比例只适用于表中的样本；其他版本或改动过方法体、继承关系的输入需要重新验证，无法确认的成员保留原名。
 
 桥接方法按参数槽位转发到具体实现的关系，可用来确认类型化的 `compare`、`compareTo`、集合操作和单位类型查询。三个版本也都能识别 `UnitTeamVisibility`、地图图块集的位图缓存字段，以及建造预览的世界坐标和科技等级。
 
-本批次把结构规则从 37,030 条补到 37,090 条，并给配置读取器补充五条字符串锚点规则。行为依据包括：
+启动与配置批次把结构规则从 37,030 条补到 37,090 条，并给配置读取器补充五条字符串锚点规则。行为依据包括：
 
 - 启动与回调：`startMainLooperThread` 创建守护线程后等待信号量；`MainLooperRunnable.run` 准备 Looper、释放 `looperReadySemaphore`，再进入消息循环。`slickGameThread` 则运行 Slick 容器。`uncaughtException` 经 `onGameCrash` 转给桌面弹窗处理；`crashAlreadyProcessed` 在可选上报和回调前置位，用于阻止重复处理。`shouldKeepRunningAfterCrash` 只在具有相应退出分支的 1.14/1.15 中命名。
 - 配置：布尔、短整数、整数、浮点数和时间读取器由签名、诊断字符串与实际解析调用确认。三版原先的 `getInteger(String,String,Integer)` 实际调用 `android.graphics.Color` 的字符串解析器，现纠正为 `getColor`；普通整数读取仍为 `getInt`。旧版 `maxAttackRange` 由同名配置读取、缩放及炮塔范围合并确认，单位访问器返回同一字段。
 - 图像与单位：`CrystalResource.loadImages` 把 `R.drawable.crystal` 加载到 `bodyImage`，随后由 `getBodyImage` 返回。`JavaImageData` 的 `imageData` 提供尺寸与深度，`imageBufferData` 直接返回构造器接收的缓冲区。`currentHp` 是生命值比例中除以 `maxHp` 的分子；`customTagTags` 经单位访问器传给连接标签筛选。
 
 此外，1.14 的 `throwable` 改为 `lastUncaughtException`，依据是异常处理器把传入的 `Throwable` 保存到该静态字段。1.13.3 的服务器启动、结束、地图列表和按槽位查找队伍，也分别由状态检查、网络断开、`maps/skirmish` 路径和槽位边界检查确认。名称纠正会改变命名 JAR 的符号，使用旧名称的调用方需要同步更新。
+
+路径与编辑批次继续补到 37,162 条结构规则，三版合计新增可读类 3 个、方法 54 个、字段 32 个。新增名称依据如下：
+
+- 路径点：`UnitPathNode` 是 `OrderableUnit.pathNodes` 的元素。`setPathNode` 分别写入两个浮点参数，`applyPendingPath` 传入地图格中心或目标世界坐标，移动逻辑再读取为目标位置，因此命名为 `worldX`、`worldY`。`read`/`write` 按相同顺序读取和写入两个浮点数。
+- 调试脚本：`addDebugScriptFile` 保存文件路径，`runDebugScripts` 启动 `DebugScriptFileRunner`，后者忽略空行和注释并交给 `executeCommand`。`DebugFunctionRunnable` 执行 `processArg`、保存 `result`，并在 `finally` 恢复调试状态。`debugActive` 同时由脚本文件和 socket 开启；1.15 的 `allowDebugScriptServerJoin` 由 `enableFeatures` 置位，并控制调试脚本调用 `joinServer` 的入口。
+- 桌面界面：`Root` 的调用点确认键盘、日志和页面最小尺寸回调；桌面实现把分辨率和退出操作转给启动器。`queueSettingsSave` 设置 `settingsSaveQueued`，渲染循环递增 `settingsSaveDelayFrames`，超过两帧后清零并调用 `SettingsEngine.save`。
+- 地形编辑（1.15）：`computeNeighborMask` 编码八邻域，`transitionTileLookup` 用有符号掩码加 128 索引 256 项过渡表。`setTerrainType` 写入地面和细节层，`updateDetailLayers` 合并两层细节；上次绘制位置及图块用于抑制重复操作。创建编辑图层失败后设置 `terrainEditingFailed`，后续编辑据此提前返回。
+
+仅清零、只返回默认值且没有调用方用途证据的声明继续保留原名。两个调试 runnable 原来已作为匿名类计入可读率，本次具名不重复增加覆盖数。
 
 统计分母包含全部游戏类（含内部类），方法排除构造器、类初始化器、synthetic 和 bridge，字段排除 synthetic。覆盖数包含新增语义名与原本保留的可读名称；短混淆名（含 `a_` 等形式）、编号名、指纹名和 `PENDING` 名不计入。匿名类仅在所属类已具名时随外部类计入。重写方法沿真实继承关系同步名称，静态和私有方法不会因此计入。
 
@@ -106,4 +115,4 @@ java src/verification/java/RudpSmoke.java game-1.15-named.jar
 
 更新映射后，对每个待支持的输入重新执行 Tiny Remapper 和 `RudpSmoke`。后者检查七种段的解析/序列化往返、类型分派、四个头字段、ACK 更新、短包失败和 Profile 的 11 个配置字段。测试不启动游戏或网络连接，不代表完整游戏运行兼容性。
 
-本次三个原版样本均通过 `verifyMappings`、Tiny Remapper 和 `RudpSmoke`，三样本结构规则重编译也与提交产物一致。命名 JAR 还原名称后，比较全部游戏及 RUDP 声明的继承关系、字段、方法指令、操作数和异常处理表：1.15 检查 12,872 个方法体，1.14 检查 10,208 个，1.13.3 检查 9,149 个，共 32,229 个，差异均为零。此检查不覆盖反射字符串、游戏资源或完整启动流程。
+路径与编辑批次的三个原版样本均通过 `verifyMappings`、Tiny Remapper 和 `RudpSmoke`，37,162 条结构规则可由三样本重编译复现，新增名称没有候选外传播或既有可读名称回退。命名 JAR 还原名称后，比较全部游戏及 RUDP 声明的继承关系、字段、方法指令、操作数和异常处理表：1.15 检查 12,872 个方法体，1.14 检查 10,208 个，1.13.3 检查 9,149 个，共 32,229 个，差异均为零。此检查不覆盖反射字符串、游戏资源或完整启动流程。

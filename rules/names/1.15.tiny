@@ -65,6 +65,13 @@ c	com/corrodinggames/librocket/a	com/corrodinggames/librocket/CommonGuiEngine
 	m	()I	i	getKeyModifiers
 	m	()Z	j	isGuiActive
 	m	()V	o	queueBattleroomClose
+	m	(Z)V	d	shutdownDesktop
+	m	()V	g	applyResolution
+	m	()V	h	queueSettingsSave
+	m	()Ljava/util/LinkedList;	k	getGameLogLines
+	m	()V	l	showKeyboard
+	m	()V	m	hideKeyboard
+	m	()V	n	onPageMinimumSizeChanged
 c	com/corrodinggames/librocket/a$1	com/corrodinggames/librocket/CommonGuiEngine$1
 c	com/corrodinggames/librocket/a$2	com/corrodinggames/librocket/CommonGuiEngine$2
 	f	Lcom/corrodinggames/rts/gameFramework/utility/k;	a	booleanHolder
@@ -1079,8 +1086,18 @@ c	com/corrodinggames/rts/R$styleable	com/corrodinggames/rts/R$styleable
 c	com/corrodinggames/rts/R$xml	com/corrodinggames/rts/R$xml
 	f	I	provider_paths	provider_paths
 c	com/corrodinggames/rts/a/a	com/corrodinggames/rts/scripting/ScriptDebugSocketServer
-c	com/corrodinggames/rts/a/a$1	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$1
-c	com/corrodinggames/rts/a/a$2	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$2
+	f	Ljava/net/ServerSocket;	a	serverSocket
+	f	Z	b	running
+	f	Z	c	debugActive
+	f	Z	d	allowDebugScriptServerJoin
+	f	Ljava/util/ArrayList;	e	debugScriptFiles
+	m	()Z	a	isDebugActive
+	m	(ILjava/lang/String;)V	a	createDebugSocket
+	m	(Ljava/lang/String;)V	a	addDebugScriptFile
+	m	()V	b	runDebugScripts
+	m	(Ljava/lang/String;)Ljava/lang/String;	b	executeCommand
+c	com/corrodinggames/rts/a/a$1	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$DebugScriptFileRunner
+c	com/corrodinggames/rts/a/a$2	com/corrodinggames/rts/scripting/ScriptDebugSocketServer$DebugFunctionRunnable
 c	com/corrodinggames/rts/a/a/a	com/corrodinggames/rts/scripting/tests/GameLogicTest
 c	com/corrodinggames/rts/a/a/b	com/corrodinggames/rts/scripting/tests/NetworkTest
 c	com/corrodinggames/rts/a/a/c	com/corrodinggames/rts/scripting/tests/LogicBooleanTest
@@ -1096,7 +1113,10 @@ c	com/corrodinggames/rts/a/a/l	com/corrodinggames/rts/scripting/tests/TestBase
 c	com/corrodinggames/rts/a/a/m	com/corrodinggames/rts/scripting/tests/UnitReferenceTest
 c	com/corrodinggames/rts/a/a/n	com/corrodinggames/rts/scripting/tests/TestRunner
 c	com/corrodinggames/rts/a/b	com/corrodinggames/rts/scripting/ScriptDebugSocketConnectionHandler
+	f	Ljava/net/Socket;	a	socket
+	f	Lcom/corrodinggames/rts/a/a;	b	server
 c	com/corrodinggames/rts/a/c	com/corrodinggames/rts/scripting/ScriptAction
+	f	Ljava/lang/Object;	c	result
 c	com/corrodinggames/rts/appFramework/b	com/corrodinggames/rts/appFramework/BaseActivity
 c	com/corrodinggames/rts/appFramework/c	com/corrodinggames/rts/appFramework/AppContext
 	f	Landroid/os/Handler;	a	uiHandler
@@ -1849,6 +1869,7 @@ c	com/corrodinggames/rts/game/b/b	com/corrodinggames/rts/game/map/Map
 	m	()F	j	getPixelHeight
 	m	()V	k	resetSmoothFogCaches
 	m	()V	l	ensureSmoothFogCache
+	f	Z	S	terrainEditingFailed
 c	com/corrodinggames/rts/game/b/b$1	com/corrodinggames/rts/game/map/Map$1
 c	com/corrodinggames/rts/game/b/b$2	com/corrodinggames/rts/game/map/Map$2
 c	com/corrodinggames/rts/game/b/c	com/corrodinggames/rts/game/map/MapLayerBuffer
@@ -10635,6 +10656,21 @@ c	com/corrodinggames/rts/game/units/o$4	com/corrodinggames/rts/game/units/Editor
 c	com/corrodinggames/rts/game/units/o$5	com/corrodinggames/rts/game/units/EditorUnitCategory$5
 	m	(Lcom/corrodinggames/rts/game/units/as;)Z	a	matches
 c	com/corrodinggames/rts/game/units/p	com/corrodinggames/rts/game/units/TerrainTiler
+	f	[Lcom/corrodinggames/rts/game/units/s;	a	transitionTileLookup
+	f	I	b	lastPaintedTileX
+	f	I	c	lastPaintedTileY
+	f	Lcom/corrodinggames/rts/game/b/g;	d	lastPaintedTile
+	m	()V	a	initializeTransitionTable
+	m	(I)[I	a	createMaskArray
+	m	(I[I)[I	a	expandNeighborMasks
+	m	(Lcom/corrodinggames/rts/game/b/g;)Lcom/corrodinggames/rts/game/units/r;	a	getTerrainType
+	m	(Lcom/corrodinggames/rts/game/units/r;Landroid/graphics/PointF;)V	a	setTerrainType
+	m	(Lcom/corrodinggames/rts/game/units/r;Lcom/corrodinggames/rts/game/b/g;II)Z	a	matchesGroundTile
+	m	(Lcom/corrodinggames/rts/game/units/r;Lcom/corrodinggames/rts/game/b/g;IIIILjava/lang/String;)Z	a	updateTransitionTile
+	m	(Lcom/corrodinggames/rts/game/units/r;Lcom/corrodinggames/rts/game/b/g;IILjava/util/ArrayList;)V	a	updateNeighborTiles
+	m	(Lcom/corrodinggames/rts/game/units/r;Lcom/corrodinggames/rts/game/b/g;Lcom/corrodinggames/rts/game/b/g;II)V	a	updateDetailLayers
+	m	([ILcom/corrodinggames/rts/game/units/s;)V	a	registerTransitionMasks
+	m	(Lcom/corrodinggames/rts/game/units/r;Lcom/corrodinggames/rts/game/b/g;II)B	b	computeNeighborMask
 c	com/corrodinggames/rts/game/units/p$1	com/corrodinggames/rts/game/units/TerrainTiler$1
 c	com/corrodinggames/rts/game/units/q	com/corrodinggames/rts/game/units/SetTerrainTypeAction
 	m	()Ljava/lang/String;	a	getDisplayDescription
@@ -10673,6 +10709,8 @@ c	com/corrodinggames/rts/game/units/r$4	com/corrodinggames/rts/game/units/Terrai
 	m	()Ljava/lang/String;	a	getTileName
 	m	()Ljava/lang/String;	b	getTilesetName
 c	com/corrodinggames/rts/game/units/s	com/corrodinggames/rts/game/units/TilePosition
+	f	I	a	tileX
+	f	I	b	tileY
 c	com/corrodinggames/rts/game/units/t	com/corrodinggames/rts/game/units/DummyNonUnitWithTeam
 	m	()Ljava/lang/String;	c	getDebugString
 	m	()Lcom/corrodinggames/rts/game/units/as;	r	getUnitTypeInterface
@@ -18656,6 +18694,8 @@ c	com/corrodinggames/rts/java/Main	com/corrodinggames/rts/java/DesktopLauncher
 	m	(Ljava/lang/String;)V	b	setLoadingMessage
 	m	()V	g	startMainLooperThread
 	m	()V	i	applyResolution
+	f	Z	u	settingsSaveQueued
+	f	I	v	settingsSaveDelayFrames
 c	com/corrodinggames/rts/java/Main$1	com/corrodinggames/rts/java/DesktopLauncher$1
 	m	()V	run	run
 c	com/corrodinggames/rts/java/Main$2	com/corrodinggames/rts/java/DesktopLauncher$MainLooperRunnable
@@ -19196,6 +19236,10 @@ c	com/corrodinggames/rts/java/b	com/corrodinggames/rts/java/SlickGameContainer
 	f	Lcom/corrodinggames/rts/java/c;	c	slickDisplayMessageThread
 c	com/corrodinggames/rts/java/b/a	com/corrodinggames/rts/java/DesktopGuiEngine
 	f	Lcom/corrodinggames/rts/java/Main;	f	desktopLauncher
+	m	(Z)V	d	shutdownDesktop
+	m	()V	g	applyResolution
+	m	()V	h	queueSettingsSave
+	m	()Lcom/corrodinggames/rts/java/b/a;	p	createInstance
 c	com/corrodinggames/rts/java/c	com/corrodinggames/rts/java/SlickDisplayMessageThread
 	m	()V	run	run
 c	com/corrodinggames/rts/java/c/a	com/corrodinggames/rts/java/steam/SteamJoinLobbyPrompt
@@ -19772,3 +19816,8 @@ c	com/corrodinggames/rts/java/v	com/corrodinggames/rts/java/SlickKeycodes
 	m	(IIZ)Z	a	isKeyDownWithModifierMask
 	m	(II)F	b	getJoystickAxisValue
 	m	(II)Ljava/lang/String;	c	getKeyBindingLabel
+c	com/corrodinggames/rts/game/units/af	com/corrodinggames/rts/game/units/UnitPathNode
+	f	F	a	worldX
+	f	F	b	worldY
+	m	(Lcom/corrodinggames/rts/gameFramework/j/as;)V	a	write
+	m	(Lcom/corrodinggames/rts/gameFramework/j/k;)V	a	read
