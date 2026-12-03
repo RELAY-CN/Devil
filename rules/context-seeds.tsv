@@ -1,0 +1,4 @@
+# 配置键只用于确认解析职责；字段名称仍须通过精确调用参数与返回值来源证明。
+c	ChatMessages	com/corrodinggames/rts/game/units/custom/actions/outcomes/ChatMessages	showMessageToPlayer	showQuickWarLogToAllPlayers
+m	ChatMessages	parse	(Lgame;Lgame;Ljava/lang/String;Ljava/lang/String;Lgame;Ljava/lang/String;Z)V	showMessageToPlayer	showQuickWarLogToAllPlayers
+c	CustomUnitMetadataLoader	com/corrodinggames/rts/game/units/custom/CustomUnitMetadataLoader	@copyFromSection can only be 10 levels deep, maybe you have a loop?	Could not find copyFrom target:

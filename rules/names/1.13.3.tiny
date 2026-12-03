@@ -5158,6 +5158,7 @@ c	com/corrodinggames/rts/game/units/custom/y	com/corrodinggames/rts/game/units/c
 	f	Lcom/corrodinggames/rts/game/units/custom/y;	l	transportingNewUnit
 	f	Lcom/corrodinggames/rts/game/units/custom/y;	m	transportUnloadedOrRemovedUnit
 c	com/corrodinggames/rts/game/units/custom/z	com/corrodinggames/rts/game/units/custom/CustomUnitMetadataLoader
+	m	(Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/ad;	a	parseLocaleString
 	f	I	a	unitsLoadedCount
 	f	I	b	modUnitsLoadedCount
 	f	Lcom/corrodinggames/rts/gameFramework/e/b;	c	currentMod

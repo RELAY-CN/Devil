@@ -43,8 +43,11 @@ fun main(args: Array<String>) {
     verifyRules(temp.resolve("rules"))
     verifyExact(temp.resolve("exact"))
     verifyStructures(temp.resolve("structures"))
+    verifyContexts(temp.resolve("contexts"))
     verifyRenamedInput(old, temp.resolve("renamed-1.14"))
     verifyRenamedInput(latest, temp.resolve("renamed-1.15"))
+    verifyContextInput(old, "1.14", temp.resolve("context-1.14"))
+    verifyContextInput(latest, "1.15", temp.resolve("context-1.15"))
     verifyRudp(latest, temp.resolve("rudp"))
     val first = "1.14=$old"
     val second = "1.15=$latest"
@@ -52,7 +55,7 @@ fun main(args: Array<String>) {
     generate(generated, second, first)
     for (version in listOf("1.14", "1.15")) {
         verifyCoverage(generated, version)
-        for (extension in listOf("tiny", "tsv", "coverage.tsv")) {
+        for (extension in listOf("tiny", "tsv", "coverage.tsv", "context.tsv")) {
             val name = "$version.$extension"
             check(Files.mismatch(Path.of("mappings", name), generated.resolve(name)) == -1L) { "$name differs" }
         }
@@ -61,7 +64,7 @@ fun main(args: Array<String>) {
     // 测试输入保留具名类，删除其他指纹来源，模拟后续发行版移除一部分函数。
     val baseRules = temp.resolve("base-rules.tsv")
     Files.writeString(baseRules, Files.readString(Path.of("rules/desktop.tsv")).lineSequence()
-        .filter { !it.startsWith("@exact\t") && !it.startsWith("@structure\t") }
+        .filter { !it.startsWith("@exact\t") && !it.startsWith("@structure\t") && !it.startsWith("@context\t") }
         .joinToString("\n").replace("@include\t", "@include\t${Path.of("rules").toAbsolutePath()}/"))
     val base = temp.resolve("base")
     generateMappings(arrayOf(baseRules.toString(), base.toString(), second))
@@ -97,7 +100,8 @@ fun main(args: Array<String>) {
         generateMappings(arrayOf(rules, extra.toString(), spec))
         verifyCoverage(extra, version)
         verifyRenamedInput(Path.of(spec.substringAfter('=')), temp.resolve("renamed-$version"))
-        for (extension in listOf("tiny", "tsv", "coverage.tsv")) {
+        verifyContextInput(Path.of(spec.substringAfter('=')), version, temp.resolve("context-$version"))
+        for (extension in listOf("tiny", "tsv", "coverage.tsv", "context.tsv")) {
             val name = "$version.$extension"
             check(Files.mismatch(Path.of("mappings", name), extra.resolve(name)) == -1L) { "$name differs" }
         }

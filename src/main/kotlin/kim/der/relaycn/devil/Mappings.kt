@@ -76,12 +76,15 @@ fun main(args: Array<String>) {
     val rows = inputs.keys.associateWith { mutableListOf<String>() }
     val tiny = mutableMapOf<String, String>()
     val coverage = mutableMapOf<String, String>()
+    val context = mutableMapOf<String, String>()
     val classHashes = mutableMapOf<String, String>()
     val unique = inputs.mapValues { (version, jar) ->
         val (classes, classHash) = readGameClasses(jar)
         require(classes.isNotEmpty()) { "$jar: no JVM game classes; convert APK/DEX with dex2jar first" }
         classHashes[version] = classHash
         val names = rules.apply(classes, classHash)
+        context[version] = (listOf("stable\towner\tfield\tdescriptor\trelation\tscopeOwner\tscopeMethod\tscopeDescriptor\tsource") +
+            names.contextEvidence.sorted()).joinToString("\n", postfix = "\n")
         val namedTypes = names.classNames()
         val namedMethods = names.methods.map { entry ->
             val method = entry.method
@@ -120,6 +123,7 @@ fun main(args: Array<String>) {
         Files.writeString(out.resolve("$version.tsv"), body.joinToString("\n", postfix = "\n"))
         Files.writeString(out.resolve("$version.tiny"), tiny.getValue(version))
         Files.writeString(out.resolve("$version.coverage.tsv"), coverage.getValue(version))
+        Files.writeString(out.resolve("$version.context.tsv"), context.getValue(version))
         val candidates = records.count { it.endsWith("\tfingerprint") }
         println("$version: ${records.size - candidates} named methods, $candidates fingerprint candidates")
     }

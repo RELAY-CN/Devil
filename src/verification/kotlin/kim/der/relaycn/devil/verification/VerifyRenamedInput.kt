@@ -64,7 +64,9 @@ internal fun verifyRenamedInput(input: Path, temp: Path) {
         }
     }
     val rule = temp.resolve("rules.tsv")
-    Files.writeString(rule, "@structure\t${Path.of("rules/structures.tsv").toAbsolutePath()}\n")
+    Files.writeString(rule, "@include\t${Path.of("rules/context-seeds.tsv").toAbsolutePath()}\n" +
+        "@structure\t${Path.of("rules/structures.tsv").toAbsolutePath()}\n" +
+        "@context\t${Path.of("rules/contexts.tsv").toAbsolutePath()}\n")
     fun run(jar: Path, directory: String) {
         generateMappings(arrayOf(rule.toString(), temp.resolve(directory).toString(), "sample=$jar"))
     }
@@ -87,6 +89,23 @@ internal fun verifyRenamedInput(input: Path, temp: Path) {
     }
     val expected = rows(temp.resolve("original/sample.tiny"), true)
     val actual = rows(temp.resolve("changed/sample.tiny"), false)
-    check(actual.containsAll(expected)) { "Structural rename lost ${expected.minus(actual).size} names: ${expected.minus(actual).take(5)}" }
-    println("Verified ${expected.size} structural names after replacing internal identifiers and reordering ${nodes.size} classes")
+    check(actual.containsAll(expected)) { "Rule rename lost ${expected.minus(actual).size} names: ${expected.minus(actual).take(5)}" }
+    fun contextEvidence(directory: String, transform: Boolean) = Files.readAllLines(temp.resolve("$directory/sample.context.tsv"))
+        .drop(1).map { line ->
+            val p = line.split('\t').toMutableList()
+            if (transform) {
+                p[1] = classes.getValue(p[1]); p[2] = identifiers.getValue(p[2]); p[3] = descriptor(p[3])
+                p[5] = classes.getValue(p[5]); p[6] = identifiers.getValue(p[6]); p[7] = descriptor(p[7])
+            }
+            p.joinToString("\t")
+        }.toSet()
+    val originalContext = contextEvidence("original", true)
+    val changedContext = contextEvidence("changed", false)
+    val chatPrefix = "com/corrodinggames/rts/game/units/custom/actions/outcomes/ChatMessages."
+    val chatFields = originalContext.map { it.substringBefore('\t') }.filter { it.startsWith(chatPrefix) }.toSet()
+    check(chatFields.containsAll(listOf("showMessageToPlayer", "showMessageToAllPlayers", "showQuickWarLogToPlayer",
+        "showQuickWarLogToAllPlayers").map { chatPrefix + it })) { "Renaming did not exercise chat context rules" }
+    check(originalContext == changedContext) { "Context evidence changed after renaming: ${originalContext - changedContext}" }
+    println("Verified ${expected.size} structural/context names after replacing internal identifiers and reordering ${nodes.size} classes")
+    println("Verified ${changedContext.size} context proofs after replacing internal identifiers")
 }

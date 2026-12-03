@@ -1,6 +1,91 @@
 tiny	2	0	official	named
 c	a/a/a/a	net/rudp/impl/ACKSegment
 	m	()Ljava/lang/String;	a	getType
+c	com/corrodinggames/rts/game/units/custom/a/a/f	com/corrodinggames/rts/game/units/custom/actions/outcomes/ChatMessages
+	f	Lcom/corrodinggames/rts/game/units/custom/aj;	f	debugMessage
+	f	Lcom/corrodinggames/rts/game/units/custom/aj;	c	showMessageToAllEnemyPlayers
+	f	Lcom/corrodinggames/rts/game/units/custom/aj;	b	showMessageToAllPlayers
+	f	Lcom/corrodinggames/rts/game/units/custom/aj;	a	showMessageToPlayer
+	f	Lcom/corrodinggames/rts/game/units/custom/aj;	e	showQuickWarLogToAllPlayers
+	f	Lcom/corrodinggames/rts/game/units/custom/aj;	d	showQuickWarLogToPlayer
+	f	Ljava/util/regex/Pattern;	g	variablePattern
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/game/units/a/s;Landroid/graphics/PointF;Lcom/corrodinggames/rts/game/units/am;I)Z	a	apply
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/a/d;Ljava/lang/String;Z)V	a	parse
+c	com/corrodinggames/rts/game/units/custom/ag	com/corrodinggames/rts/game/units/custom/CustomUnitMetadataLoader
+	f	I	d	changedUnitsCount
+	f	Lcom/corrodinggames/rts/gameFramework/i/b;	e	currentMod
+	f	Ljava/util/HashMap;	g	imageCache
+	f	I	j	imageCacheHits
+	f	I	i	imageCacheMisses
+	f	Ljava/util/HashMap;	n	iniCache
+	f	Ljava/lang/String;	s	lastErrorMessage
+	f	Lcom/corrodinggames/rts/gameFramework/i/b;	r	lastMod
+	f	Ljava/lang/Object;	o	lock
+	f	Z	k	logImageCacheMisses
+	f	F	q	maxBuildingRadius
+	f	F	p	maxUnitRadius
+	f	I	c	modUnitsLoadedCount
+	f	I	l	oomErrors
+	f	Ljava/util/HashMap;	h	soundCache
+	f	I	b	unitsLoadedCount
+	f	Z	a	verboseLogging
+	m	(I)V	a	addModMemoryUsed
+	m	(JLcom/corrodinggames/rts/game/units/custom/ah;)V	a	addTimingMillis
+	m	(Lcom/corrodinggames/rts/gameFramework/utility/m;)Z	a	applyChangedUnitTypes
+	m	()V	d	applyPendingNetworkUnits
+	m	(Ljava/lang/String;Lcom/corrodinggames/rts/gameFramework/m/e;)V	a	cacheImage
+	m	()V	c	checkWatchedFilesForChanges
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;I)V	a	copyFromIniFiles
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;I)V	a	copyFromSectionRecursive
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Z)V	a	copyFromTemplateFile
+	m	(Z)Ljava/lang/String;	b	enableNetworkSyncedUnits
+	m	()Ljava/lang/String;	k	getBuiltinModsFolderName
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/m/e;	c	getCachedImage
+	m	(Lcom/corrodinggames/rts/gameFramework/i/b;Ljava/lang/String;Z)Ljava/lang/String;	a	getDisplayPath
+	m	()Ljava/lang/String;	l	getEnabledBuiltinModsFolderName
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/ab;	a	getIniFile
+	m	(Ljava/util/ArrayList;)Ljava/lang/String;	a	getLoadedModsSummary
+	m	()Ljava/lang/String;	m	getModsUnitsDirectory
+	m	(Z)Ljava/util/ArrayList;	a	getNetworkSyncedUnits
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/gameFramework/i/b;)Z	a	isPathInsideMod
+	m	(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	a	joinPath
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;)V	b	linkLegNeighbours
+	m	()V	h	loadAllUnits
+	m	(Ljava/lang/String;Ljava/lang/String;ZLcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/gameFramework/m/e;	a	loadImage
+	m	(Ljava/lang/String;Ljava/lang/String;ZLcom/corrodinggames/rts/game/units/custom/l;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/m/e;	a	loadImage
+	m	(Ljava/lang/String;Ljava/lang/String;ZLcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/gameFramework/m/e;	b	loadImageFromDisk
+	m	(Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/gameFramework/a/i;	a	loadSound
+	m	(Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/gameFramework/a/i;	b	loadSoundFromDisk
+	m	(Ljava/lang/String;Lcom/corrodinggames/rts/gameFramework/i/b;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/l;	a	loadUnitMetadata
+	m	()V	a	logAndResetTimings
+	m	()V	i	logTimings
+	m	([Lcom/corrodinggames/rts/gameFramework/m/e;)V	a	markImageArrayMemoryUsed
+	m	(Lcom/corrodinggames/rts/gameFramework/m/e;)V	a	markImageMemoryUsed
+	m	(Lcom/corrodinggames/rts/gameFramework/a/i;)V	a	markSoundMemoryUsed
+	m	(Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/gameFramework/utility/j;	c	openAssetStream
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/j;	b	openFileStream
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V	a	parseActionConfig
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Z)V	b	parseCanBuildAction
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/aj;	a	parseDynamicLocaleText
+	m	(Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/bb;	a	parseLocaleString
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/ArrayList;	a	parseNamedValuesWithParams
+	m	(Ljava/lang/String;Ljava/io/InputStream;JLcom/corrodinggames/rts/gameFramework/i/b;Lcom/corrodinggames/rts/gameFramework/utility/j;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/l;	a	parseUnitConfig
+	m	(Ljava/lang/String;IZLcom/corrodinggames/rts/gameFramework/i/b;Ljava/lang/String;Ljava/lang/String;)V	a	readAllCustomUnitConfigs
+	m	()V	b	reapplyMetadataToNewUnits
+	m	()V	o	rebuildUnitTypeCaches
+	m	()V	n	rebuildUnitTypeList
+	m	()V	e	refreshUnitTypes
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/game/units/custom/l;	a	reloadUnitMetadata
+	m	(Lcom/corrodinggames/rts/game/units/as;Lcom/corrodinggames/rts/game/units/custom/l;Z)V	a	replaceMetadataOnExistingUnits
+	m	(Ljava/lang/String;Ljava/lang/Exception;Lcom/corrodinggames/rts/gameFramework/i/b;)V	a	reportLoadError
+	m	(Ljava/lang/String;Ljava/lang/Exception;Lcom/corrodinggames/rts/game/units/as;)V	a	reportUnitLoadError
+	m	()V	j	resetTimings
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	a	resolveResourcePath
+	m	(Lcom/corrodinggames/rts/game/units/as;)V	a	setupUnitType
+	m	()V	g	setupUnitTypes
+	m	(Ljava/util/ArrayList;)V	b	sortSpecialActions
+	m	(Z)Z	c	testLoadUnits
+	m	()V	f	updateMaxUnitRadii
 c	a/a/a/b	net/rudp/impl/DATSegment
 	m	()[B	d	getBytes
 	m	()Ljava/lang/String;	a	getType
@@ -3297,6 +3382,7 @@ c	com/corrodinggames/rts/game/a/o	com/corrodinggames/rts/game/ai/Zone
 	f	Ljava/util/ArrayList;	W	placementScratchList
 	f	F	U	radius
 	f	Z	V	removed
+	f	I	Q	zoneId
 	m	(FF)Z	c	containsPoint
 	m	(Lcom/corrodinggames/rts/game/units/am;)Z	b	containsUnit
 	m	(FF)F	d	distanceSquaredTo
@@ -6192,16 +6278,6 @@ c	com/corrodinggames/rts/game/units/custom/a/a/e	com/corrodinggames/rts/game/uni
 	f	Z	e	unload
 	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/game/units/a/s;Landroid/graphics/PointF;Lcom/corrodinggames/rts/game/units/am;I)Z	a	apply
 	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/a/d;Ljava/lang/String;Z)V	a	parse
-c	com/corrodinggames/rts/game/units/custom/a/a/f	com/corrodinggames/rts/game/units/custom/actions/outcomes/ChatMessages
-	f	Lcom/corrodinggames/rts/game/units/custom/aj;	f	debugMessage
-	f	Lcom/corrodinggames/rts/game/units/custom/aj;	c	showMessageToAllEnemyPlayers
-	f	Lcom/corrodinggames/rts/game/units/custom/aj;	b	showMessageToAllPlayers
-	f	Lcom/corrodinggames/rts/game/units/custom/aj;	a	showMessageToPlayer
-	f	Lcom/corrodinggames/rts/game/units/custom/aj;	e	showQuickWarLogToAllPlayers
-	f	Lcom/corrodinggames/rts/game/units/custom/aj;	d	showQuickWarLogToPlayer
-	f	Ljava/util/regex/Pattern;	g	variablePattern
-	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/game/units/a/s;Landroid/graphics/PointF;Lcom/corrodinggames/rts/game/units/am;I)Z	a	apply
-	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/a/d;Ljava/lang/String;Z)V	a	parse
 c	com/corrodinggames/rts/game/units/custom/a/a/g	com/corrodinggames/rts/game/units/custom/actions/outcomes/ConvertResource
 	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	a	convertFrom
 	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	b	convertTo
@@ -6542,81 +6618,6 @@ c	com/corrodinggames/rts/game/units/custom/af	com/corrodinggames/rts/game/units/
 	f	Lcom/corrodinggames/rts/game/units/custom/af;	l	transportingNewUnit
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/af;	valueOf	valueOf
 	m	()[Lcom/corrodinggames/rts/game/units/custom/af;	values	values
-c	com/corrodinggames/rts/game/units/custom/ag	com/corrodinggames/rts/game/units/custom/CustomUnitMetadataLoader
-	f	I	d	changedUnitsCount
-	f	Lcom/corrodinggames/rts/gameFramework/i/b;	e	currentMod
-	f	Ljava/util/HashMap;	g	imageCache
-	f	I	j	imageCacheHits
-	f	I	i	imageCacheMisses
-	f	Ljava/util/HashMap;	n	iniCache
-	f	Ljava/lang/String;	s	lastErrorMessage
-	f	Lcom/corrodinggames/rts/gameFramework/i/b;	r	lastMod
-	f	Ljava/lang/Object;	o	lock
-	f	Z	k	logImageCacheMisses
-	f	F	q	maxBuildingRadius
-	f	F	p	maxUnitRadius
-	f	I	c	modUnitsLoadedCount
-	f	I	l	oomErrors
-	f	Ljava/util/HashMap;	h	soundCache
-	f	I	b	unitsLoadedCount
-	f	Z	a	verboseLogging
-	m	(I)V	a	addModMemoryUsed
-	m	(JLcom/corrodinggames/rts/game/units/custom/ah;)V	a	addTimingMillis
-	m	(Lcom/corrodinggames/rts/gameFramework/utility/m;)Z	a	applyChangedUnitTypes
-	m	()V	d	applyPendingNetworkUnits
-	m	(Ljava/lang/String;Lcom/corrodinggames/rts/gameFramework/m/e;)V	a	cacheImage
-	m	()V	c	checkWatchedFilesForChanges
-	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;I)V	a	copyFromIniFiles
-	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;I)V	a	copyFromSectionRecursive
-	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Z)V	a	copyFromTemplateFile
-	m	(Z)Ljava/lang/String;	b	enableNetworkSyncedUnits
-	m	()Ljava/lang/String;	k	getBuiltinModsFolderName
-	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/m/e;	c	getCachedImage
-	m	(Lcom/corrodinggames/rts/gameFramework/i/b;Ljava/lang/String;Z)Ljava/lang/String;	a	getDisplayPath
-	m	()Ljava/lang/String;	l	getEnabledBuiltinModsFolderName
-	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/ab;	a	getIniFile
-	m	(Ljava/util/ArrayList;)Ljava/lang/String;	a	getLoadedModsSummary
-	m	()Ljava/lang/String;	m	getModsUnitsDirectory
-	m	(Z)Ljava/util/ArrayList;	a	getNetworkSyncedUnits
-	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/gameFramework/i/b;)Z	a	isPathInsideMod
-	m	(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	a	joinPath
-	m	(Lcom/corrodinggames/rts/game/units/custom/l;)V	b	linkLegNeighbours
-	m	()V	h	loadAllUnits
-	m	(Ljava/lang/String;Ljava/lang/String;ZLcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/gameFramework/m/e;	a	loadImage
-	m	(Ljava/lang/String;Ljava/lang/String;ZLcom/corrodinggames/rts/game/units/custom/l;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/m/e;	a	loadImage
-	m	(Ljava/lang/String;Ljava/lang/String;ZLcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/gameFramework/m/e;	b	loadImageFromDisk
-	m	(Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/gameFramework/a/i;	a	loadSound
-	m	(Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/gameFramework/a/i;	b	loadSoundFromDisk
-	m	(Ljava/lang/String;Lcom/corrodinggames/rts/gameFramework/i/b;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/l;	a	loadUnitMetadata
-	m	()V	a	logAndResetTimings
-	m	()V	i	logTimings
-	m	([Lcom/corrodinggames/rts/gameFramework/m/e;)V	a	markImageArrayMemoryUsed
-	m	(Lcom/corrodinggames/rts/gameFramework/m/e;)V	a	markImageMemoryUsed
-	m	(Lcom/corrodinggames/rts/gameFramework/a/i;)V	a	markSoundMemoryUsed
-	m	(Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/gameFramework/utility/j;	c	openAssetStream
-	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/j;	b	openFileStream
-	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V	a	parseActionConfig
-	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Z)V	b	parseCanBuildAction
-	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/aj;	a	parseDynamicLocaleText
-	m	(Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/bb;	a	parseLocaleString
-	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/util/ArrayList;	a	parseNamedValuesWithParams
-	m	(Ljava/lang/String;Ljava/io/InputStream;JLcom/corrodinggames/rts/gameFramework/i/b;Lcom/corrodinggames/rts/gameFramework/utility/j;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/l;	a	parseUnitConfig
-	m	(Ljava/lang/String;IZLcom/corrodinggames/rts/gameFramework/i/b;Ljava/lang/String;Ljava/lang/String;)V	a	readAllCustomUnitConfigs
-	m	()V	b	reapplyMetadataToNewUnits
-	m	()V	o	rebuildUnitTypeCaches
-	m	()V	n	rebuildUnitTypeList
-	m	()V	e	refreshUnitTypes
-	m	(Lcom/corrodinggames/rts/game/units/custom/l;)Lcom/corrodinggames/rts/game/units/custom/l;	a	reloadUnitMetadata
-	m	(Lcom/corrodinggames/rts/game/units/as;Lcom/corrodinggames/rts/game/units/custom/l;Z)V	a	replaceMetadataOnExistingUnits
-	m	(Ljava/lang/String;Ljava/lang/Exception;Lcom/corrodinggames/rts/gameFramework/i/b;)V	a	reportLoadError
-	m	(Ljava/lang/String;Ljava/lang/Exception;Lcom/corrodinggames/rts/game/units/as;)V	a	reportUnitLoadError
-	m	()V	j	resetTimings
-	m	(Lcom/corrodinggames/rts/game/units/custom/l;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	a	resolveResourcePath
-	m	(Lcom/corrodinggames/rts/game/units/as;)V	a	setupUnitType
-	m	()V	g	setupUnitTypes
-	m	(Ljava/util/ArrayList;)V	b	sortSpecialActions
-	m	(Z)Z	c	testLoadUnits
-	m	()V	f	updateMaxUnitRadii
 c	com/corrodinggames/rts/game/units/custom/ah	com/corrodinggames/rts/game/units/custom/CustomUnitMetadataLoaderDetailTiming
 	f	Lcom/corrodinggames/rts/game/units/custom/ah;	j	actionParse
 	f	Lcom/corrodinggames/rts/game/units/custom/ah;	a	imageLoad
@@ -10358,6 +10359,7 @@ c	com/corrodinggames/rts/game/units/d/d	com/corrodinggames/rts/game/units/buildi
 	f	Landroid/graphics/Rect;	o	constructionFootprint
 	f	Landroid/graphics/Rect;	n	footprint
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	m	overlayImage
+	f	I	r	techLevel
 	m	()Z	b_	canBeGivenBuildOrders
 	m	(Lcom/corrodinggames/rts/game/units/as;FFLcom/corrodinggames/rts/game/n;)Z	a	canPlaceBuildingAt
 	m	(Lcom/corrodinggames/rts/game/units/y;Lcom/corrodinggames/rts/game/units/as;Lcom/corrodinggames/rts/game/units/ao;III)Z	a	canPlaceBuildingAtTile

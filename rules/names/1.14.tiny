@@ -4169,6 +4169,7 @@ c	com/corrodinggames/rts/game/units/custom/ab	com/corrodinggames/rts/game/units/
 	f	Lcom/corrodinggames/rts/game/units/custom/ab;	m	transportUnloadedOrRemovedUnit
 	f	Lcom/corrodinggames/rts/game/units/custom/ab;	n	tookDamage
 c	com/corrodinggames/rts/game/units/custom/ac	com/corrodinggames/rts/game/units/custom/CustomUnitMetadataLoader
+	m	(Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/ag;	a	parseLocaleString
 	f	I	a	unitsLoadedCount
 	f	I	b	modUnitsLoadedCount
 	f	Lcom/corrodinggames/rts/gameFramework/f/b;	c	currentMod
@@ -12955,6 +12956,7 @@ c	com/corrodinggames/rts/gameFramework/utility/aa	com/corrodinggames/rts/gameFra
 	f	F	e	timeRemaining
 	f	Ljava/lang/String;	f	text
 c	com/corrodinggames/rts/gameFramework/utility/ab	com/corrodinggames/rts/gameFramework/utility/UnitConfig
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/ag;	c	getLocaleString
 	f	Ljava/lang/String;	a	fileName
 	f	Z	b	trackingReads
 	f	Ljava/util/LinkedHashSet;	c	readKeys
