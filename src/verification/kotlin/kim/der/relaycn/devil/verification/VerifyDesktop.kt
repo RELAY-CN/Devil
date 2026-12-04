@@ -48,6 +48,7 @@ fun main(args: Array<String>) {
     verifyRenamedInput(latest, temp.resolve("renamed-1.15"))
     verifyContextInput(old, "1.14", temp.resolve("context-1.14"))
     verifyContextInput(latest, "1.15", temp.resolve("context-1.15"))
+    verifyContextRelationInput(old, temp.resolve("context-relations-1.14"))
     verifyRudp(latest, temp.resolve("rudp"))
     val first = "1.14=$old"
     val second = "1.15=$latest"

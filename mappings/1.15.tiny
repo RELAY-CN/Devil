@@ -503,6 +503,7 @@ c	com/corrodinggames/rts/gameFramework/l	com/corrodinggames/rts/gameFramework/Ga
 c	com/corrodinggames/rts/gameFramework/y	com/corrodinggames/rts/gameFramework/GameSaver
 	f	I	c	autosaveStartTimeMillis
 	f	I	d	lastAutosaveTimeMillis
+	f	Z	a	plainTextDebugSave
 	m	()V	b	autoSaveIfDue
 	m	()V	c	autoSaveNow
 	m	(Ljava/lang/String;)Z	b	deleteSaveFile
@@ -7089,6 +7090,7 @@ c	com/corrodinggames/rts/game/units/custom/b/n	com/corrodinggames/rts/game/units
 	f	Z	l	canBeAttackedAndDamaged
 	f	Z	x	createIncompleteIfParentIs
 	f	Z	H	deattachIfWantingToMove
+	f	F	d	forwardOffset
 	f	Z	t	freezeLegMovement
 	f	F	e	height
 	f	Z	I	hidden
@@ -7100,6 +7102,7 @@ c	com/corrodinggames/rts/game/units/custom/b/n	com/corrodinggames/rts/game/units
 	f	Z	o	isVisible
 	f	Z	v	keepAliveWhenParentDies
 	f	Z	O	keepWaypointsNeedingMovement
+	f	F	c	lateralOffset
 	f	Z	i	lockDir
 	f	Z	s	lockLegMovement
 	f	Z	u	lockRotation
@@ -7161,6 +7164,8 @@ c	com/corrodinggames/rts/game/units/custom/ba	com/corrodinggames/rts/game/units/
 	f	Ljava/lang/String;	b	name
 	f	[I	S	neighbourLegIndexes
 	f	F	w	resetAngle
+	f	F	d	restOffsetX
+	f	F	e	restOffsetY
 	f	F	u	rotateSpeed
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	D	shadowImage
 	f	F	T	spinRate
@@ -16164,6 +16169,7 @@ c	com/corrodinggames/rts/gameFramework/j/c	com/corrodinggames/rts/gameFramework/
 	f	Z	T	commandLimitReached
 	f	J	S	commandRateTime
 	f	Z	p	connected
+	f	I	c	connectionId
 	f	I	y	desyncCount
 	f	Z	v	desyncDetected
 	f	Z	u	desyncSaveWritten
@@ -19187,6 +19193,7 @@ c	com/corrodinggames/rts/gameFramework/w	com/corrodinggames/rts/gameFramework/Ga
 	f	Lcom/corrodinggames/rts/gameFramework/utility/s;	er	fastGameObjectList
 	f	F	eq	height
 	f	Lcom/corrodinggames/rts/gameFramework/utility/o;	a	newObjects
+	f	J	eh	objectId
 	f	Z	ej	removed
 	f	I	em	renderOrder
 	f	Lcom/corrodinggames/rts/gameFramework/x;	ei	renderOrderComparator

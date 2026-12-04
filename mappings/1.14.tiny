@@ -440,6 +440,7 @@ c	com/corrodinggames/rts/gameFramework/l	com/corrodinggames/rts/gameFramework/Ga
 	m	()V	aa	updateKeyState
 	m	(Ljava/lang/String;Ljava/lang/String;)V	e	writeCrashToFile
 c	com/corrodinggames/rts/gameFramework/y	com/corrodinggames/rts/gameFramework/GameSaver
+	f	Z	b	plainTextDebugSave
 	m	(Ljava/lang/String;Z)Z	b	loadFromFile
 	m	(Lcom/corrodinggames/rts/gameFramework/g/k;ZZZ)Z	a	readSave
 	m	(Ljava/lang/String;)Ljava/lang/String;	b	remapDemoMapPath
@@ -5999,6 +6000,8 @@ c	com/corrodinggames/rts/game/units/custom/af	com/corrodinggames/rts/game/units/
 	f	Ljava/lang/String;	b	name
 	f	[I	O	neighbourLegIndexes
 	f	F	t	resetAngle
+	f	F	d	restOffsetX
+	f	F	e	restOffsetY
 	f	F	r	rotateSpeed
 	f	Lcom/corrodinggames/rts/gameFramework/j/e;	z	shadowImage
 	f	F	P	spinRate
@@ -6324,6 +6327,7 @@ c	com/corrodinggames/rts/game/units/custom/b/i	com/corrodinggames/rts/game/units
 	f	Z	l	canBeAttackedAndDamaged
 	f	Z	x	createIncompleteIfParentIs
 	f	Z	H	deattachIfWantingToMove
+	f	F	d	forwardOffset
 	f	Z	t	freezeLegMovement
 	f	F	e	height
 	f	Z	I	hidden
@@ -6335,6 +6339,7 @@ c	com/corrodinggames/rts/game/units/custom/b/i	com/corrodinggames/rts/game/units
 	f	Z	o	isVisible
 	f	Z	v	keepAliveWhenParentDies
 	f	Z	O	keepWaypointsNeedingMovement
+	f	F	c	lateralOffset
 	f	Z	i	lockDir
 	f	Z	s	lockLegMovement
 	f	Z	u	lockRotation
@@ -7170,6 +7175,7 @@ c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/c
 	f	Z	dN	moveIgnoringBody
 	f	I	dO	moveSlidingDir
 	f	Z	dM	moveSlidingMode
+	f	F	dz	moveSpeed
 	f	F	dY	moveYAxisScaling
 	f	F	dZ	moveYAxisScalingInverse
 	f	Lcom/corrodinggames/rts/game/units/custom/x;	bD	movementEffect
@@ -12621,6 +12627,7 @@ c	com/corrodinggames/rts/gameFramework/g/c	com/corrodinggames/rts/gameFramework/
 	f	Z	O	commandLimitReached
 	f	J	N	commandRateTime
 	f	Z	n	connected
+	f	I	c	connectionId
 	f	I	v	desyncCount
 	f	Z	t	desyncDetected
 	f	Z	s	desyncSaveWritten
@@ -14981,6 +14988,7 @@ c	com/corrodinggames/rts/gameFramework/w	com/corrodinggames/rts/gameFramework/Ga
 	f	Lcom/corrodinggames/rts/gameFramework/utility/s;	dK	fastGameObjectList
 	f	F	dJ	height
 	f	Lcom/corrodinggames/rts/gameFramework/utility/o;	a	newObjects
+	f	J	dA	objectId
 	f	Z	dC	removed
 	f	I	dF	renderOrder
 	f	Lcom/corrodinggames/rts/gameFramework/x;	dB	renderOrderComparator
