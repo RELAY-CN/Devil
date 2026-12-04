@@ -12,6 +12,7 @@ import java.util.jar.JarOutputStream
 /** 独立锚点提供种子，禁用结构规则后验证真实值流，而非指令相邻或字符串共现。 */
 internal fun verifyContexts(temp: Path) {
     Files.createDirectories(temp)
+    verifyContextRelations(temp.resolve("relations"))
     val prefix = "com/corrodinggames/context/"
     fun fixture(mode: String, renamed: Boolean = false): Path {
         val readable = mode == "readable-input"

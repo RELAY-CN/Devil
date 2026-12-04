@@ -105,6 +105,19 @@ internal fun verifyRenamedInput(input: Path, temp: Path) {
     val chatFields = originalContext.map { it.substringBefore('\t') }.filter { it.startsWith(chatPrefix) }.toSet()
     check(chatFields.containsAll(listOf("showMessageToPlayer", "showMessageToAllPlayers", "showQuickWarLogToPlayer",
         "showQuickWarLogToAllPlayers").map { chatPrefix + it })) { "Renaming did not exercise chat context rules" }
+    val relations = originalContext.map { it.split('\t') }
+    for (name in listOf("GameObject.objectId", "Connection.connectionId")) {
+        check(relations.any { it[0].endsWith("/$name") && it[4] == "argument-field" }) {
+            "Renaming did not exercise call argument rule: $name"
+        }
+    }
+    val hasDynamicMetadata = Files.readAllLines(temp.resolve("original/sample.tiny"))
+        .any { it.startsWith("c\t") && it.endsWith("/DynamicMetadata") }
+    if (!hasDynamicMetadata) {
+        check(relations.any { it[0].endsWith("/CustomUnitMetadata.moveSpeed") && it[4] == "return-product-field" }) {
+            "Renaming did not exercise the legacy speed product"
+        }
+    }
     check(originalContext == changedContext) { "Context evidence changed after renaming: ${originalContext - changedContext}" }
     println("Verified ${expected.size} structural/context names after replacing internal identifiers and reordering ${nodes.size} classes")
     println("Verified ${changedContext.size} context proofs after replacing internal identifiers")

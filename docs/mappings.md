@@ -17,9 +17,9 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 | 原版桌面样本 | 游戏类 | 游戏方法 | 游戏字段 |
 | --- | ---: | ---: | ---: |
-| 1.15 | 1,420 / 1,453（97.73%） | 10,294 / 10,602（97.09%） | 8,114 / 8,795（92.26%） |
-| 1.14 | 964 / 1,004（96.02%） | 8,071 / 8,515（94.79%） | 6,622 / 7,257（91.25%） |
-| 1.13.3 | 849 / 893（95.07%） | 7,061 / 7,603（92.87%） | 5,850 / 6,453（90.66%） |
+| 1.15 | 1,420 / 1,453（97.73%） | 10,294 / 10,602（97.09%） | 8,121 / 8,795（92.34%） |
+| 1.14 | 964 / 1,004（96.02%） | 8,071 / 8,515（94.79%） | 6,630 / 7,257（91.36%） |
+| 1.13.3 | 849 / 893（95.07%） | 7,061 / 7,603（92.87%） | 5,856 / 6,453（90.75%） |
 
 三个原版桌面样本运行默认规则后，三项整体可读率均超过 90%。这些比例只适用于表中的样本；其他版本或改动过方法体、继承关系的输入需要重新验证，无法确认的成员保留原名。
 
@@ -50,7 +50,17 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 - `GameEngine.loadingMessage`：`setLoadingMessage` 将第一个参数写入字段，随后按开关通知回调，补上 1.14／1.13.3 的名称。
 - 旧版多语言读取器：1.14 的 `parseLocaleString` 转发至 `UnitConfig.getLocaleString`，1.13.3 的 `parseLocaleString` 自身包含解析逻辑；据实际方法体补充三个结构名称。
 
-直接配置读取后立即赋值的候选在三版分别有 465／413／345 条，全部已有名称。本批收益来自局部槽与分支后的值流，以及已有访问器对字段的约束。算术缩放的 `moveSpeed` 和动态拼接键的旋转配置尚不足以用当前规则证明，继续保留原有结果。
+上一批扫描到的包装值配置直接赋值候选在三版分别有 465／413／345 条，全部已有名称。复核发现该扫描未覆盖返回基本类型的 `getFloatStrict`；本批将这类遗漏纳入规则，不能把原扫描结果解释为所有直接赋值都已命名。
+
+调用与乘法批次将上下文规则由 17 条增加到 25 条，结构规则仍为 37,165 条。相对 `392b6f8`，1.15／1.14／1.13.3 分别新增 7／8／6 个字段，合计 21 个，类名、方法名和既有字段名不变：
+
+- `LegTemplate.restOffsetX/restOffsetY`：`parse` 精确读取 `x/y`，腿部更新将这两个局部坐标叠加腿状态偏移后旋转为目标位置；与已有的连接点 `attachX/attachY` 区分。
+- `UnitAttachmentsAttachmentSlot.lateralOffset/forwardOffset`：`parseSlot` 读取 `x/y`；更新公式为 `worldX=parentX+cos(angle)*forwardOffset-sin(angle)*lateralOffset`、`worldY=parentY+sin(angle)*forwardOffset+cos(angle)*lateralOffset`，据此确认局部方向。
+- `GameSaver.plainTextDebugSave`：同名调试方法将布尔参数写入开关，存档方法据此选择二进制或文本输出流。
+- `GameObject.objectId`、`Connection.connectionId`：对应序列化方法的非空分支读取字段后，分别直接传给 `DataOutputStream.writeLong` 与 `writeInt`；空分支写入 `-1L`／`0`。1.15／1.14 新增这两个名称，1.13.3 仅补充独立证明。
+- 旧版 `CustomUnitMetadata.moveSpeed`：配置读取器将 `moveSpeed` 乘全局缩放写入此字段；`CustomUnit.getMoveSpeed` 再返回该字段乘已确认的 `speedMultiplier`。1.15 字段位于 `DynamicMetadata` 且已具名，本条旧版规则不命中它。
+
+动态拼接键的旋转配置仍缺少受支持的证明关系。规则不按候选数量凑覆盖，也不把已有名称的重复证明计入新增数。
 
 统计分母包含全部游戏类（含内部类），方法排除构造器、类初始化器、synthetic 和 bridge，字段排除 synthetic。覆盖数包含新增语义名与原本保留的可读名称；短混淆名（含 `a_` 等形式）、编号名、指纹名和 `PENDING` 名不计入。匿名类仅在所属类已具名时随外部类计入。重写方法沿真实继承关系同步名称，静态和私有方法不会因此计入。
 
@@ -60,7 +70,7 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 `mappings/<版本>.tsv` 记录原始签名与匹配方式，`structure` 表示命中结构规则。另有 `fingerprint` 标记的跨输入候选，它们不写入 Tiny，也不计入可读率。候选必须在至少两个输入中分别唯一；加入缺少指纹的输入会保留已有对应。单输入生成不会产生跨版本指纹候选。
 
-`mappings/<版本>.context.tsv` 记录上下文证明：目标语义字段、原始声明、关系种类、作用方法及调用／参数条件。返回值规则没有额外选择参数，末列以 `-` 表示不适用。同一字段可以由多个访问器独立证明；证据条数不等于新增名称数量。
+`mappings/<版本>.context.tsv` 记录上下文证明：目标语义字段、原始声明、关系种类、作用方法及调用／参数／倍率条件。直接 `return-field` 没有额外选择参数，末列以 `-` 表示不适用。同一字段可以由多个访问器独立证明；证据条数不等于新增名称数量。
 
 ## 规则文件
 
@@ -75,7 +85,7 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 | `f, Alias, fieldName, descriptor` | 在已确认的类内按字段类型唯一定位；`L@Alias;` 引用已确认类 |
 | `@rudp` | 用继承、协议类型常量、参数槽位与字段赋值恢复 RUDP 成员 |
 | `@structure, structures.tsv` | 按归一化字节码、类型、调用、字段读写和继承关系识别名称 |
-| `@context, contexts.tsv` | 在已确认的语义类和方法内，按调用结果、参数或返回值来源识别字段 |
+| `@context, contexts.tsv` | 在已确认的语义类和方法内，按调用结果、实参、参数或返回值来源识别字段 |
 | `@exact, classesSha256, names/版本.tiny` | 兼容旧的摘要绑定映射；默认桌面入口不使用 |
 
 表中的逗号表示列边界，不是 TSV 字面内容。方法签名把游戏对象归一为 `Lgame;`、RUDP 对象归一为 `Lrudp;`。已验证的签名变体用 `|` 分隔，例如 `GameSaver.saveToFile` 的 `(Ljava/lang/String;)V|(Ljava/lang/String;Z)V`；所有变体合计必须只匹配一个方法，禁止按顺序挑选命中项。
@@ -97,14 +107,20 @@ RUDP 的七种段按 `ACK/DAT/EAK/FIN/NUL/RST/SYN` 常量和 Segment 继承链�
 | `call-field, targetClass, fieldName, fieldDesc, scopeClass, scopeMethod, scopeDesc, calleeClass, calleeMethod, calleeDesc, keyArgumentIndex, key` | 指定调用的键参数等于字面字符串，且该调用结果流入目标字段 |
 | `parameter-field, targetClass, fieldName, fieldDesc, scopeClass, scopeMethod, scopeDesc, argumentIndex` | 指定方法参数的值流入目标字段 |
 | `return-field, targetClass, fieldName, fieldDesc, scopeClass, scopeMethod, scopeDesc` | 所有可达返回值均来自同一字段或字面常量哨兵，且至少有一次字段返回 |
+| `argument-field, targetClass, fieldName, fieldDesc, scopeClass, scopeMethod, scopeDesc, calleeClass, calleeMethod, calleeDesc, invocationKind, argumentIndex` | 每个可达的匹配调用，其指定实参均来自同一字段或字面哨兵，至少一次来自字段 |
+| `return-product-field, targetClass, fieldName, F, scopeClass, scopeMethod, scopeDesc, factorClass, factorField, F` | 所有可达返回均为单层 `FMUL` 或字面哨兵；乘法的一侧为已确认倍率字段，另一侧为同一目标字段 |
 
 类名使用完整语义内名，描述符沿用 `Lgame;`／`Lrudp;` 归一化。参数编号从 0 开始，不包含接收者；`long`／`double` 的 JVM 双槽由分析器处理。类与普通方法名必须存在于已确认的命名表，不能凭原始标识恰好可读而命中。仅 `calleeMethod` 支持显式 `*`，表示在指定语义类内按签名选择唯一方法；多个候选立即失败，不按次序挑选。
 
-ASM 分析栈、局部变量、分支、循环及异常边。复制、类型转换 `CHECKCAST` 和精确 JDK 包装类型拆箱保留来源；运算与未知调用产生新来源。不同来源合流时不猜测。`return-field` 会核对每个可达出口，未知来源使整条规则弃权；独立出口明确返回两个目标字段则报歧义。不可达指令不参与证明。
+`argument-field` 的 `invocationKind` 必须为 `virtual`、`static` 或 `interface`，与实际 opcode 精确一致。内部 callee 仍需语义种子；外部接口必须显式写为 `external:java/io/DataOutputStream` 这样的内名，同时精确匹配原始方法名和描述符，禁止 `*`、游戏/RUDP 内名与归一化占位类型。缺少内部种子时不会转为外部匹配。当前只接受调用指令上相同的 owner，不搜索方法继承或动态分派目标。
+
+`return-product-field` 只接受浮点字段和浮点返回值，倍率必须在本上下文文件开始前已经命名，不能由本文件前一行临时推导成种子。左右操作数可交换；重复乘同一倍率、常量倍率、加法、额外运算或未知调用均不构成证明。
+
+ASM 分析栈、局部变量、分支、循环及异常边。复制、类型转换 `CHECKCAST` 和精确 JDK 包装类型拆箱保留来源；运算与未知调用产生新来源。两个返回关系核对每个可达出口，实参关系核对每个可达匹配调用；任一非哨兵路径来源未知，整条规则弃权。同一栈值合流为多个源指令时也弃权，包括两个字段或两个乘积。不同调用或返回指令各自具有单一来源、却指向不同目标字段时，才报歧义；另一条未知路径不会隐藏这类冲突。不可达指令不参与证明。
 
 字段按 JVM 的本类、接口、父类顺序解析，只有真实声明属于目标类且类型相符时才接受。缺失的继承类型会使相关引用弃权。多个字段满足同一规则、多个方法满足同一选择器或已有名称冲突都会停止生成；重复证明同一名称保持幂等。
 
-上下文规则在锚点与结构命名后、继承名称补全与绑定检查前执行。缺少语义种子或数据流条件不成立时不新增名称；`context-seeds.tsv` 中的必选锚点仍遵循原有失败契约，缺失或歧义会阻止整次生成。当前只分析一个方法内的值流，不进行任意跨过程传播、算术等价推导或动态字符串求值。
+上下文规则在锚点与结构命名后、继承名称补全与绑定检查前执行。缺少语义种子或数据流条件不成立时不新增名称；`context-seeds.tsv` 中的必选锚点仍遵循原有失败契约，缺失或歧义会阻止整次生成。当前只分析一个方法内的值流，允许显式的单层具名倍率乘法，不进行任意跨过程传播、算术等价推导或动态字符串求值。
 
 ## 生成与验证
 
@@ -136,6 +152,8 @@ gradle verifyMappings -Pgame114=/games/1.14/game-lib.jar -Pgame115=/games/1.15/g
 
 `gradle verifyContexts` 可独立运行合成字节码验证，不需要游戏 JAR。它关闭结构规则，检查局部槽、宽参数、继承、错误键位置、错误调用、丢弃返回值、运算、未知来源、循环与异常合流、多出口、缺失种子、歧义及失败保留输出。真实扰动样本在 1.15／1.14／1.13.3 中分别恢复 6／5／4 个消息字段，关闭上下文规则时这组字段恢复数均为零。旧版 `debugMessage` 的普通读取器依赖结构种子，扰动后允许弃权。
 
+新增关系的合成验证还检查宽值之间的实参索引、调用种类、错误外部接口、具名倍率缺失、乘数交换、多字段歧义，以及同一写入接口同时出现明确字段与未知来源时整条弃权。两个字段在调用前合流、两个乘积在返回前合流、乘法操作数合流时，也检查名称与证明均不产生。真实 1.14 关系测试仅投影已确认的类、作用域方法与倍率种子，不包含三个目标字段；分别为原版、局部槽迁移、未知来源变体重建这些种子。前两组各恢复两个编号与移动速度共三个字段；后者保留原有编号写入，额外加入未知算术实参，并将速度 `FMUL` 改为 `FADD`，三个名称和证明均不产生，种子仍全部存在。这是关系层验证，不代表默认结构种子能抗任意方法体扰动；默认规则另由三版原版复现与全标识重命名、证据非空检查验证。
+
 TSV 首行记录输入 JAR 的 `sha256` 和类内容的 `classesSha256`；后者不受 ZIP 时间戳影响。
 
 使用 Tiny Remapper 0.14.1 在本地生成供阅读和编译参考的命名 JAR。部分类移到语义包名后涉及包级或 protected 访问，须使用访问检查及修复参数。原版启动器和运行时 hook 仍使用原版名字。
@@ -148,4 +166,4 @@ java src/verification/java/RudpSmoke.java game-1.15-named.jar
 
 更新映射后，对每个待支持的输入重新执行 Tiny Remapper 和 `RudpSmoke`。后者检查七种段的解析/序列化往返、类型分派、四个头字段、ACK 更新、短包失败和 Profile 的 11 个配置字段。测试不启动游戏或网络连接，不代表完整游戏运行兼容性。
 
-上下文批次的三个原版样本均通过 `verifyContexts`／`verifyMappings`、Tiny Remapper 和 `RudpSmoke`，37,165 条结构规则可由三样本重编译复现，新增名称没有候选外传播或既有可读名称回退。命名 JAR 还原名称后，比较全部游戏及 RUDP 声明的继承关系、字段、方法指令、操作数和异常处理表：1.15 检查 12,872 个方法体，1.14 检查 10,208 个，1.13.3 检查 9,149 个，共 32,229 个，差异均为零。此检查不覆盖反射字符串、游戏资源或完整启动流程。
+最新调用与乘法批次的三个原版样本均通过 `verifyContexts`／`verifyMappings`、Tiny Remapper 和 `RudpSmoke`，37,165 条结构规则可由三样本重编译复现，21 个新增字段没有候选外传播或既有可读名称回退。命名 JAR 还原名称后，比较全部游戏及 RUDP 声明的继承关系、字段、方法指令、操作数和异常处理表：1.15 检查 12,872 个方法体，1.14 检查 10,208 个，1.13.3 检查 9,149 个，共 32,229 个，差异均为零。此检查不覆盖反射字符串、游戏资源或完整启动流程。

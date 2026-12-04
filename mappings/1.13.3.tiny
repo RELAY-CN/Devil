@@ -422,6 +422,7 @@ c	com/corrodinggames/rts/gameFramework/k	com/corrodinggames/rts/gameFramework/Ga
 	m	()V	W	updateKeyState
 	m	(Ljava/lang/String;Ljava/lang/String;)V	d	writeCrashToFile
 c	com/corrodinggames/rts/gameFramework/x	com/corrodinggames/rts/gameFramework/GameSaver
+	f	Z	c	plainTextDebugSave
 	m	(Ljava/lang/String;Z)Z	b	loadFromFile
 	m	(Lcom/corrodinggames/rts/gameFramework/f/h;ZZZ)Z	a	readSave
 	m	(Ljava/lang/String;)Ljava/lang/String;	b	remapDemoMapPath
@@ -5279,6 +5280,8 @@ c	com/corrodinggames/rts/game/units/custom/ac	com/corrodinggames/rts/game/units/
 	f	Ljava/lang/String;	b	name
 	f	[I	L	neighbourLegIndexes
 	f	F	s	resetAngle
+	f	F	d	restOffsetX
+	f	F	e	restOffsetY
 	f	F	q	rotateSpeed
 	f	Lcom/corrodinggames/rts/gameFramework/h/e;	w	shadowImage
 	f	F	M	spinRate
@@ -5500,6 +5503,7 @@ c	com/corrodinggames/rts/game/units/custom/b/i	com/corrodinggames/rts/game/units
 	f	Z	j	canBeAttackedAndDamaged
 	f	Z	s	createIncompleteIfParentIs
 	f	Z	C	deattachIfWantingToMove
+	f	F	d	forwardOffset
 	f	Z	o	freezeLegMovement
 	f	F	e	height
 	f	Z	D	hidden
@@ -5508,6 +5512,7 @@ c	com/corrodinggames/rts/game/units/custom/b/i	com/corrodinggames/rts/game/units
 	f	Z	k	isUnselectable
 	f	Z	l	isVisible
 	f	Z	q	keepAliveWhenParentDies
+	f	F	c	lateralOffset
 	f	Z	i	lockDir
 	f	Z	n	lockLegMovement
 	f	Z	p	lockRotation
@@ -6254,6 +6259,7 @@ c	com/corrodinggames/rts/game/units/custom/k	com/corrodinggames/rts/game/units/c
 	f	Z	dv	moveIgnoringBody
 	f	I	dw	moveSlidingDir
 	f	Z	du	moveSlidingMode
+	f	F	dl	moveSpeed
 	f	F	dG	moveYAxisScaling
 	f	F	dH	moveYAxisScalingInverse
 	f	Lcom/corrodinggames/rts/game/units/custom/u;	bt	movementEffect

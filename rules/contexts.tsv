@@ -19,3 +19,14 @@ return-field	com/corrodinggames/rts/game/units/buildings/Building	techLevel	I	co
 return-field	com/corrodinggames/rts/game/units/buildings/Building	techLevel	I	com/corrodinggames/rts/game/units/buildings/Fabricator	getTechLevel	()I
 return-field	com/corrodinggames/rts/game/ai/Zone	zoneId	I	com/corrodinggames/rts/game/ai/AI	getZoneId	(Lgame;)I
 parameter-field	com/corrodinggames/rts/gameFramework/GameEngine	loadingMessage	Ljava/lang/String;	com/corrodinggames/rts/gameFramework/GameEngine	setLoadingMessage	(Ljava/lang/String;Z)V	0
+# 调试参数控制存档输出流；偏移同时由配置读取与腿部/挂载更新坐标公式核对。
+parameter-field	com/corrodinggames/rts/gameFramework/GameSaver	plainTextDebugSave	Z	com/corrodinggames/librocket/scripts/Debug	plainTextDebugSave	(Z)Z	0
+call-field	com/corrodinggames/rts/game/units/custom/LegTemplate	restOffsetX	F	com/corrodinggames/rts/game/units/custom/LegTemplate	parse	(Lgame;Lgame;Lgame;Ljava/lang/String;ZLjava/util/ArrayList;)V	com/corrodinggames/rts/gameFramework/utility/UnitConfig	getFloatStrict	(Ljava/lang/String;Ljava/lang/String;)F	1	x
+call-field	com/corrodinggames/rts/game/units/custom/LegTemplate	restOffsetY	F	com/corrodinggames/rts/game/units/custom/LegTemplate	parse	(Lgame;Lgame;Lgame;Ljava/lang/String;ZLjava/util/ArrayList;)V	com/corrodinggames/rts/gameFramework/utility/UnitConfig	getFloatStrict	(Ljava/lang/String;Ljava/lang/String;)F	1	y
+call-field	com/corrodinggames/rts/game/units/custom/components/UnitAttachmentsAttachmentSlot	lateralOffset	F	com/corrodinggames/rts/game/units/custom/components/UnitAttachments	parseSlot	(Lgame;Lgame;Lgame;Ljava/lang/String;Ljava/lang/String;)V	com/corrodinggames/rts/gameFramework/utility/UnitConfig	getFloatStrict	(Ljava/lang/String;Ljava/lang/String;)F	1	x
+call-field	com/corrodinggames/rts/game/units/custom/components/UnitAttachmentsAttachmentSlot	forwardOffset	F	com/corrodinggames/rts/game/units/custom/components/UnitAttachments	parseSlot	(Lgame;Lgame;Lgame;Ljava/lang/String;Ljava/lang/String;)V	com/corrodinggames/rts/gameFramework/utility/UnitConfig	getFloatStrict	(Ljava/lang/String;Ljava/lang/String;)F	1	y
+# 非空分支读取编号后交给精确的JDK写入接口；空值分支只有字面哨兵。
+argument-field	com/corrodinggames/rts/gameFramework/GameObject	objectId	J	com/corrodinggames/rts/gameFramework/net/OutputNetStream	writeGameObject	(Lgame;)V	external:java/io/DataOutputStream	writeLong	(J)V	virtual	0
+argument-field	com/corrodinggames/rts/gameFramework/network/Connection	connectionId	I	com/corrodinggames/rts/gameFramework/net/OutputNetStream	writeConnectionId	(Lgame;)V	external:java/io/DataOutputStream	writeInt	(I)V	virtual	0
+# 旧版访问器返回配置速度乘单位速度倍率；1.15的配置字段迁到DynamicMetadata且已有名称。
+return-product-field	com/corrodinggames/rts/game/units/custom/CustomUnitMetadata	moveSpeed	F	com/corrodinggames/rts/game/units/custom/CustomUnit	getMoveSpeed	()F	com/corrodinggames/rts/game/units/custom/CustomUnit	speedMultiplier	F
