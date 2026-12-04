@@ -13,6 +13,8 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 ## 覆盖范围
 
+下列覆盖数字和上下文批次验证记录对应已提交版本 `e8a129a`；重新生成后的结果以输入摘要与产物为准。
+
 映射包含游戏引擎、单位、AI、地图、配置、渲染、网络、存档和回放等模块。生成器检查 `com/corrodinggames/` 与 `a/a/` 下的 JVM 类，游戏与 RUDP 分开统计。
 
 | 原版桌面样本 | 游戏类 | 游戏方法 | 游戏字段 |
@@ -130,6 +132,7 @@ ASM 分析栈、局部变量、分支、循环及异常边。复制、类型转�
 gradle run --args="rules/desktop.tsv mappings 1.14=/games/1.14/game-lib.jar 1.15=/games/1.15/game-lib.jar"
 gradle verifyMappings -Pgame114=/games/1.14/game-lib.jar -Pgame115=/games/1.15/game-lib.jar
 gradle run --args="rules/desktop.tsv mappings 1.13.3=/games/1.13.3/game-lib.jar"
+gradle verifyMappings -Pgame114=/games/1.14/game-lib.jar -Pgame115=/games/1.15/game-lib.jar -Pgame113=/games/1.13.3/game-lib.jar
 ```
 
 修改已确认的参考名称后，用三个原版样本重编译结构规则，再重新生成映射：
@@ -145,8 +148,9 @@ APK 先使用 dex2jar 2.4 转为 JVM JAR，生成器不直接读取 DEX。以下
 ```shell
 java -cp "dex-tools-v2.4/lib/*" com.googlecode.dex2jar.tools.Dex2jarCmd -o android-1.15.jar RustedWarfare-1.15.apk
 gradle run --args="rules/android.tsv build/android-mappings android-1.15=android-1.15.jar"
-gradle verifyMappings -Pgame114=/games/1.14/game-lib.jar -Pgame115=/games/1.15/game-lib.jar -Pgame113=/games/1.13.3/game-lib.jar
 ```
+
+`run` 只生成映射；`verifyMappings` 验证传入的桌面样本与桌面提交产物，不验证上面生成的 Android 映射。Tiny Remapper 和 `RudpSmoke` 也是下面单独执行的验证入口，不会因运行生成器而自动执行。
 
 `game113` 是可选输入，提供时验证对应提交产物及三样本结构规则重编译。验证包含规则 include、单输入、缺失/歧义/重复命名、签名合法性、失败时保留输出、RUDP 类型与参数来源损坏、桌面产物复现、稀疏第三版本、重写传播、内部类迁移、成员引用改变和覆盖分母检查。每个桌面样本还会全部更换内部标识并重排声明，比较恢复名称及上下文证据；随后在真实聊天解析方法中插入无关指令、迁移局部槽，与关闭上下文规则的结果对照。三项可读率门禁直接比较声明数量，要求各自至少 90%，不使用四舍五入后的百分比判定。
 
