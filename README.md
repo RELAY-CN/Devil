@@ -43,6 +43,7 @@ gradle verifyMappings -Pgame114=/games/1.14/game-lib.jar -Pgame115=/games/1.15/g
 
 ## 阅读与扩展
 
+- 源码入口：[`Mappings.kt`](src/main/kotlin/kim/der/relaycn/devil/Mappings.kt) 解析命令并生成产物；[`Rules.kt`](src/main/kotlin/kim/der/relaycn/devil/Rules.kt) 加载与应用规则。验证任务在 [`build.gradle`](build.gradle) 声明，`gradle verifyContexts` 无需游戏 JAR 即可验证上下文规则。
 - [`rules/`](rules/)：桌面、Android 和 RUDP 的规则入口。新增名称时，同时保留能够复核的行为依据。
 - [`mappings/`](mappings/)：按版本保存的映射与证据。生成结果需要结合对应输入复现。
 - [映射规则与验证](docs/mappings.md)：规则约束、失败行为和重建命令。
