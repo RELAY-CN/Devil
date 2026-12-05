@@ -2,10 +2,15 @@ tiny	2	0	official	named
 c	a/a/a/a	net/rudp/impl/ACKSegment
 	m	()Ljava/lang/String;	a	getType
 c	a/a/a/b	net/rudp/impl/DATSegment
+	f	[B	a	data
+	m	()I	b	getLength
+	m	()[B	c	getData
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
 	m	()[B	d	getBytes
 c	a/a/a/c	net/rudp/impl/EAKSegment
+	f	[I	a	ackedSequences
+	m	()[I	c	getAckedSequences
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
 	m	()[B	d	getBytes
@@ -16,10 +21,35 @@ c	a/a/a/e	net/rudp/impl/NULSegment
 c	a/a/a/f	net/rudp/impl/RSTSegment
 	m	()Ljava/lang/String;	a	getType
 c	a/a/a/g	net/rudp/impl/SYNSegment
+	f	I	a	protocolVersion
+	f	I	b	maxOutstandingSegs
+	f	I	d	maxSegmentSize
+	f	I	e	retransmissionTimeout
+	f	I	f	cumulativeAckTimeout
+	f	I	g	nullSegmentTimeout
+	f	I	h	maxRetrans
+	f	I	i	maxCumulativeAcks
+	f	I	j	maxOutOfSequence
+	f	I	k	maxAutoReset
+	m	()I	c	getMaxOutstandingSegs
+	m	()I	e	getMaxSegmentSize
+	m	()I	f	getRetransmissionTimeout
+	m	()I	g	getCumulativeAckTimeout
+	m	()I	h	getNullSegmentTimeout
+	m	()I	i	getMaxRetrans
+	m	()I	j	getMaxCumulativeAcks
+	m	()I	k	getMaxOutOfSequence
+	m	()I	l	getMaxAutoReset
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
 	m	()[B	d	getBytes
 c	a/a/a/h	net/rudp/impl/Segment
+	f	I	e	retransmissionCount
+	m	()I	m	getSequenceNumber
+	m	()I	b	getLength
+	m	()I	n	getAck
+	m	()I	o	getRetransmissionCount
+	m	(I)V	b	setRetransmissionCount
 	f	I	a	flags
 	f	I	b	headerLength
 	f	I	c	sequenceNumber
@@ -33,6 +63,15 @@ c	a/a/a/h	net/rudp/impl/Segment
 c	a/a/h	net/rudp/ReliableSocket
 c	a/a/h$1	net/rudp/ReliableSocket$1
 c	a/a/s	net/rudp/ReliableSocketProfile
+	m	()I	a	getMaxSegmentSize
+	m	()I	b	getMaxOutstandingSegs
+	m	()I	c	getMaxRetrans
+	m	()I	d	getMaxCumulativeAcks
+	m	()I	e	getMaxOutOfSequence
+	m	()I	f	getMaxAutoReset
+	m	()I	g	getNullSegmentTimeout
+	m	()I	h	getRetransmissionTimeout
+	m	()I	i	getCumulativeAckTimeout
 	f	I	b	maxSendQueueSize
 	f	I	c	maxRecvQueueSize
 	f	I	d	maxSegmentSize
@@ -3427,6 +3466,7 @@ c	com/corrodinggames/rts/game/units/custom/a/a/g	com/corrodinggames/rts/game/uni
 	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/game/units/a/r;Landroid/graphics/PointF;Lcom/corrodinggames/rts/game/units/ad;I)Z	a	apply
 	m	(Lcom/corrodinggames/rts/game/units/custom/k;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/a/c;Ljava/lang/String;Z)V	a	parse
 c	com/corrodinggames/rts/game/units/custom/a/a/h	com/corrodinggames/rts/game/units/custom/actions/outcomes/MiscChanges
+	f	I	d	setBodyRotation
 	f	Z	a	deleteSelf
 	f	Z	b	switchToNeutralTeam
 	f	Z	c	switchToAggressiveTeam

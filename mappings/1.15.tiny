@@ -87,7 +87,10 @@ c	com/corrodinggames/rts/game/units/custom/ag	com/corrodinggames/rts/game/units/
 	m	(Z)Z	c	testLoadUnits
 	m	()V	f	updateMaxUnitRadii
 c	a/a/a/b	net/rudp/impl/DATSegment
+	f	[B	a	data
 	m	()[B	d	getBytes
+	m	()[B	c	getData
+	m	()I	b	getLength
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
 		p	1		buffer
@@ -134,6 +137,8 @@ c	com/corrodinggames/rts/java/Main	com/corrodinggames/rts/java/DesktopLauncher
 	m	()V	b	startGameEvent
 	m	()V	g	startMainLooperThread
 c	a/a/a/c	net/rudp/impl/EAKSegment
+	f	[I	a	ackedSequences
+	m	()[I	c	getAckedSequences
 	m	()[B	d	getBytes
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
@@ -1216,6 +1221,15 @@ c	a/a/r	net/rudp/ReliableSocketProfile
 		p	9		nullSegmentTimeout
 		p	10		retransmissionTimeout
 		p	11		cumulativeAckTimeout
+	m	()I	i	getCumulativeAckTimeout
+	m	()I	f	getMaxAutoReset
+	m	()I	d	getMaxCumulativeAcks
+	m	()I	e	getMaxOutOfSequence
+	m	()I	b	getMaxOutstandingSegs
+	m	()I	c	getMaxRetrans
+	m	()I	a	getMaxSegmentSize
+	m	()I	g	getNullSegmentTimeout
+	m	()I	h	getRetransmissionTimeout
 	m	()Ljava/lang/String;	toString	toString
 c	com/corrodinggames/rts/gameFramework/ba	com/corrodinggames/rts/gameFramework/ReplayEngine
 	f	Z	n	allowVersionMismatch
@@ -1289,7 +1303,26 @@ c	com/corrodinggames/rts/gameFramework/ba	com/corrodinggames/rts/gameFramework/R
 	m	(F)V	a	updateReplay
 	m	()Z	h	updateReplayPlayback
 c	a/a/a/g	net/rudp/impl/SYNSegment
+	f	I	f	cumulativeAckTimeout
+	f	I	k	maxAutoReset
+	f	I	i	maxCumulativeAcks
+	f	I	j	maxOutOfSequence
+	f	I	b	maxOutstandingSegs
+	f	I	h	maxRetrans
+	f	I	d	maxSegmentSize
+	f	I	g	nullSegmentTimeout
+	f	I	a	protocolVersion
+	f	I	e	retransmissionTimeout
 	m	()[B	d	getBytes
+	m	()I	g	getCumulativeAckTimeout
+	m	()I	l	getMaxAutoReset
+	m	()I	j	getMaxCumulativeAcks
+	m	()I	k	getMaxOutOfSequence
+	m	()I	c	getMaxOutstandingSegs
+	m	()I	i	getMaxRetrans
+	m	()I	e	getMaxSegmentSize
+	m	()I	h	getNullSegmentTimeout
+	m	()I	f	getRetransmissionTimeout
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
 		p	1		buffer
@@ -1299,8 +1332,13 @@ c	a/a/a/h	net/rudp/impl/Segment
 	f	I	d	ackNumber
 	f	I	a	flags
 	f	I	b	headerLength
+	f	I	e	retransmissionCount
 	f	I	c	sequenceNumber
+	m	()I	n	getAck
 	m	()[B	d	getBytes
+	m	()I	b	getLength
+	m	()I	o	getRetransmissionCount
+	m	()I	m	getSequenceNumber
 	m	()Ljava/lang/String;	a	getType
 	m	(III)V	a	initializeHeader
 		p	1		flags
@@ -1313,6 +1351,7 @@ c	a/a/a/h	net/rudp/impl/Segment
 		p	3		length
 	m	(I)V	a	setAck
 		p	1		ackNumber
+	m	(I)V	b	setRetransmissionCount
 	m	()Ljava/lang/String;	toString	toString
 c	com/corrodinggames/rts/java/e	com/corrodinggames/rts/java/SlickRenderer
 	f	F	Q	circleAngleStep
@@ -3381,6 +3420,8 @@ c	com/corrodinggames/rts/game/a/n	com/corrodinggames/rts/game/ai/TransporterGrou
 	m	(Lcom/corrodinggames/rts/gameFramework/j/as;)V	a	write
 c	com/corrodinggames/rts/game/a/o	com/corrodinggames/rts/game/ai/Zone
 	f	Ljava/util/ArrayList;	W	placementScratchList
+	f	F	S	positionX
+	f	F	T	positionY
 	f	F	U	radius
 	f	Z	V	removed
 	f	I	Q	zoneId
@@ -19194,6 +19235,8 @@ c	com/corrodinggames/rts/gameFramework/w	com/corrodinggames/rts/gameFramework/Ga
 	f	F	eq	height
 	f	Lcom/corrodinggames/rts/gameFramework/utility/o;	a	newObjects
 	f	J	eh	objectId
+	f	F	eo	positionX
+	f	F	ep	positionY
 	f	Z	ej	removed
 	f	I	em	renderOrder
 	f	Lcom/corrodinggames/rts/gameFramework/x;	ei	renderOrderComparator
