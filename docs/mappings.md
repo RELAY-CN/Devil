@@ -13,15 +13,15 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 ## 覆盖范围
 
-下列覆盖数字和上下文批次验证记录对应已提交版本 `e8a129a`；重新生成后的结果以输入摘要与产物为准。
+下列覆盖数字对应当前提交的三版映射；各批次的语义依据单独记录，重新生成后的结果以输入摘要与产物为准。
 
 映射包含游戏引擎、单位、AI、地图、配置、渲染、网络、存档和回放等模块。生成器检查 `com/corrodinggames/` 与 `a/a/` 下的 JVM 类，游戏与 RUDP 分开统计。
 
 | 原版桌面样本 | 游戏类 | 游戏方法 | 游戏字段 |
 | --- | ---: | ---: | ---: |
-| 1.15 | 1,420 / 1,453（97.73%） | 10,294 / 10,602（97.09%） | 8,121 / 8,795（92.34%） |
-| 1.14 | 964 / 1,004（96.02%） | 8,071 / 8,515（94.79%） | 6,630 / 7,257（91.36%） |
-| 1.13.3 | 849 / 893（95.07%） | 7,061 / 7,603（92.87%） | 5,856 / 6,453（90.75%） |
+| 1.15 | 1,420 / 1,453（97.73%） | 10,294 / 10,602（97.09%） | 8,125 / 8,795（92.38%） |
+| 1.14 | 964 / 1,004（96.02%） | 8,071 / 8,515（94.79%） | 6,635 / 7,257（91.43%） |
+| 1.13.3 | 849 / 893（95.07%） | 7,061 / 7,603（92.87%） | 5,857 / 6,453（90.76%） |
 
 三个原版桌面样本运行默认规则后，三项整体可读率均超过 90%。这些比例只适用于表中的样本；其他版本或改动过方法体、继承关系的输入需要重新验证，无法确认的成员保留原名。
 
@@ -62,7 +62,17 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 - `GameObject.objectId`、`Connection.connectionId`：对应序列化方法的非空分支读取字段后，分别直接传给 `DataOutputStream.writeLong` 与 `writeInt`；空分支写入 `-1L`／`0`。1.15／1.14 新增这两个名称，1.13.3 仅补充独立证明。
 - 旧版 `CustomUnitMetadata.moveSpeed`：配置读取器将 `moveSpeed` 乘全局缩放写入此字段；`CustomUnit.getMoveSpeed` 再返回该字段乘已确认的 `speedMultiplier`。1.15 字段位于 `DynamicMetadata` 且已具名，本条旧版规则不命中它。
 
-动态拼接键的旋转配置仍缺少受支持的证明关系。规则不按候选数量凑覆盖，也不把已有名称的重复证明计入新增数。
+上下文关系尚不支持动态拼接键。规则不按候选数量凑覆盖，也不把已有名称的重复证明计入新增数。
+
+协议与状态批次复用结构编写器，把结构规则从 37,165 条补到 37,217 条。三版各新增 13 个 RUDP 字段与 26 个方法，游戏侧分别新增 4／5／1 个字段，共 127 个成员；类名与既有成员名保持。证据包括：
+
+- `Segment.getSequenceNumber/getLength/getAck` 分别对应序号、实际发送长度和带 ACK 标志的确认号；`DatagramPacket` 使用 `getLength`，DAT 的 override 加上载荷长度。`retransmissionCount` 由重传路径加一并与 Profile 的 `maxRetrans` 比较，访问器与 setter 操作同一字段。
+- `DATSegment.data/getData` 在构造时复制发送缓冲区切片，收发均使用头部偏移 6。`EAKSegment.ackedSequences/getAckedSequences` 从偏移 4 编解码无符号序号，接收方逐项移除对应的发送队列成员。
+- `ReliableSocketProfile` 的九个参数 getter 读取已有具名字段；`ReliableSocket.connect` 依次将它们传入 SYN 构造器，接收路径再用 SYN getter 重建 Profile。SYN 的 `maxOutstandingSegs` 位于偏移 5，`maxSegmentSize/retransmissionTimeout/cumulativeAckTimeout/nullSegmentTimeout` 位于偏移 8／10／12／14 的双字节值，四个最大计数位于偏移 16–19；`protocolVersion` 对应偏移 4 的高四位并受版本错误检查约束。
+- `GameObject.positionX/positionY` 由 `Debug.createUnit` 与 `createCustomUnitFromTypeId` 的两个浮点实参写入，路径判断将它们作为起点；`Zone.positionX/positionY` 由构造参数写入，`containsPoint` 和 `distanceSquaredToUnit` 使用它们计算距离。沿继承链解析字段声明后，补全 1.15／1.14 并沿用 1.13.3 的既有名称。
+- 1.14／1.13.3 的 `MiscChanges.setBodyRotation` 读取前缀拼接的同名配置键，以 `Integer.MIN_VALUE` 表示未设置，执行动作时转为浮点数并传给继承的 `setAngle`。本批通过已核对的结构种子识别它，不增加动态字符串求值能力；1.15 的表达式字段已有名称。
+
+这些新增名称由 `desktop.tsv` 加载的结构规则提供；独立 `rudp.tsv` 和 `android.tsv` 不包含这批结构种子。SYN 偏移 6 的字段、仅有写入而缺少业务读取的 Connection 布尔标志、未闭合消费链的炮塔标签继续保留原名。其他剩余名称仍需逐模块核实：1.15 游戏部分尚有 33 个类、308 个方法、670 个字段未达到可读命名标准；RUDP 尚有 19 个类、84 个方法、75 个字段。以上统计不是对已具名成员语义准确性的保证。
 
 统计分母包含全部游戏类（含内部类），方法排除构造器、类初始化器、synthetic 和 bridge，字段排除 synthetic。覆盖数包含新增语义名与原本保留的可读名称；短混淆名（含 `a_` 等形式）、编号名、指纹名和 `PENDING` 名不计入。匿名类仅在所属类已具名时随外部类计入。重写方法沿真实继承关系同步名称，静态和私有方法不会因此计入。
 
@@ -168,6 +178,6 @@ javap -p -classpath game-1.15-named.jar com.corrodinggames.rts.gameFramework.Gam
 java src/verification/java/RudpSmoke.java game-1.15-named.jar
 ```
 
-更新映射后，对每个待支持的输入重新执行 Tiny Remapper 和 `RudpSmoke`。后者检查七种段的解析/序列化往返、类型分派、四个头字段、ACK 更新、短包失败和 Profile 的 11 个配置字段。测试不启动游戏或网络连接，不代表完整游戏运行兼容性。
+更新桌面映射后，对每个待支持的输入重新执行 Tiny Remapper 和 `RudpSmoke`。后者检查七种段的解析/序列化往返、类型分派、头字段与访问器、ACK 哨兵及更新、短包失败、仅在本地保存的重传计数、DAT 切片复制和 EAK 无符号序号。Profile 的 11 个字段、九个 getter 和 SYN 参数通过独立的预期字节布局核验，并检查非法协议版本失败。测试不启动游戏或网络连接，不代表完整游戏运行兼容性。
 
-最新调用与乘法批次的三个原版样本均通过 `verifyContexts`／`verifyMappings`、Tiny Remapper 和 `RudpSmoke`，37,165 条结构规则可由三样本重编译复现，21 个新增字段没有候选外传播或既有可读名称回退。命名 JAR 还原名称后，比较全部游戏及 RUDP 声明的继承关系、字段、方法指令、操作数和异常处理表：1.15 检查 12,872 个方法体，1.14 检查 10,208 个，1.13.3 检查 9,149 个，共 32,229 个，差异均为零。此检查不覆盖反射字符串、游戏资源或完整启动流程。
+协议与状态批次的三个原版样本均通过 `verifyContexts`／`verifyMappings`、Tiny Remapper 和扩展后的 `RudpSmoke`，37,217 条结构规则可由三样本重编译复现，127 个新增成员没有候选外传播或既有名称回退。命名 JAR 还原名称后，比较全部游戏及 RUDP 声明的继承关系、字段、方法指令、操作数和异常处理表：1.15 检查 12,872 个方法体，1.14 检查 10,208 个，1.13.3 检查 9,149 个，共 32,229 个，差异均为零。此检查不覆盖反射字符串、游戏资源或完整启动流程。

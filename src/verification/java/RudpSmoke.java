@@ -35,6 +35,28 @@ public class RudpSmoke {
                 require(parsed.getClass().getName().equals("net.rudp.impl." + tag + "Segment"), tag + " class");
                 require(tag.equals(getType.invoke(parsed)), tag + " getType dispatch");
                 require(Arrays.equals(wire, (byte[]) getBytes.invoke(parsed)), tag + " roundtrip");
+                require((int) segment.getMethod("getSequenceNumber").invoke(parsed) == 42, tag + " sequence");
+                require((int) segment.getMethod("getLength").invoke(parsed) == length, tag + " length dispatch");
+                int expectedAck = (flags[index] & 0x40) == 0 ? -1 : 17;
+                require((int) segment.getMethod("getAck").invoke(parsed) == expectedAck, tag + " optional ACK");
+                require((int) segment.getMethod("getRetransmissionCount").invoke(parsed) == 0,
+                        tag + " initial retries");
+                segment.getMethod("setRetransmissionCount", int.class).invoke(parsed, 3);
+                require((int) segment.getMethod("getRetransmissionCount").invoke(parsed) == 3, tag + " retries");
+                var retries = segment.getDeclaredField("retransmissionCount");
+                retries.setAccessible(true);
+                require(retries.getInt(parsed) == 3, tag + " retry field");
+                require(Arrays.equals(wire, (byte[]) getBytes.invoke(parsed)), tag + " retries stay off wire");
+                if (tag.equals("DAT") || tag.equals("EAK")) {
+                    String fieldName = tag.equals("DAT") ? "data" : "ackedSequences";
+                    String getter = tag.equals("DAT") ? "getData" : "getAckedSequences";
+                    var payload = parsed.getClass().getMethod(getter).invoke(parsed);
+                    var field = parsed.getClass().getDeclaredField(fieldName);
+                    field.setAccessible(true);
+                    require(field.get(parsed) == payload, tag + " payload field");
+                    require(tag.equals("DAT") ? Arrays.equals(new byte[]{11, 12}, (byte[]) payload)
+                            : Arrays.equals(new int[]{18, 19}, (int[]) payload), tag + " payload");
+                }
                 for (var expected : new Object[][]{{"flags", flags[index]}, {"sequenceNumber", 42},
                         {"headerLength", (int) wire[1]}, {"ackNumber", 17}}) {
                     var field = segment.getDeclaredField((String) expected[0]);
@@ -44,6 +66,7 @@ public class RudpSmoke {
                 segment.getMethod("setAck", int.class).invoke(parsed, 99);
                 var acknowledged = (byte[]) getBytes.invoke(parsed);
                 require(acknowledged[3] == 99 && (acknowledged[0] & 0x40) != 0, tag + " setAck");
+                require((int) segment.getMethod("getAck").invoke(parsed) == 99, tag + " updated ACK");
             }
             try {
                 parse(parse, new byte[5]);
@@ -63,8 +86,56 @@ public class RudpSmoke {
                 var field = profile.getDeclaredField(names[index]);
                 field.setAccessible(true);
                 require(field.getInt(configured) == (int) values[index], "Profile " + names[index]);
+                if (index >= 2) {
+                    String getter = "get" + Character.toUpperCase(names[index].charAt(0)) + names[index].substring(1);
+                    require(values[index].equals(profile.getMethod(getter).invoke(configured)), "Profile " + getter);
+                }
             }
-            System.out.println("Verified seven RUDP segment roundtrips, header fields, setAck, invalid input and 11 profile fields: " + args[0]);
+            // 构造端与解析端使用不同断言，避免对称的字段错位仅靠往返检查漏过。
+            var syn = loader.loadClass("net.rudp.impl.SYNSegment");
+            Class<?>[] synSignature = new Class<?>[10];
+            Arrays.fill(synSignature, int.class);
+            var handshake = syn.getConstructor(synSignature).newInstance(42, 18, 300, 700, 400, 1000, 5, 4, 3, 2);
+            byte[] expectedSyn = {(byte) 0x80, 22, 42, (byte) 0xff, 0x10, 18, 1, 0,
+                    1, 44, 2, (byte) 188, 1, (byte) 144, 3, (byte) 232, 5, 4, 3, 2, 0, 0};
+            require(Arrays.equals(expectedSyn, (byte[]) getBytes.invoke(handshake)), "SYN constructor wire layout");
+            var receivedSyn = expectedSyn.clone();
+            // 偏移6的未命名字段与版本取不同值，防止protocolVersion误绑仍通过。
+            receivedSyn[6] = 7;
+            var decoded = parse(parse, receivedSyn);
+            var protocolVersion = syn.getDeclaredField("protocolVersion");
+            protocolVersion.setAccessible(true);
+            require(protocolVersion.getInt(decoded) == 1, "SYN protocol version");
+            for (int index = 2; index < names.length; index++) {
+                String getter = "get" + Character.toUpperCase(names[index].charAt(0)) + names[index].substring(1);
+                var field = syn.getDeclaredField(names[index]);
+                field.setAccessible(true);
+                require(field.getInt(decoded) == (int) values[index], "SYN " + names[index]);
+                require(values[index].equals(syn.getMethod(getter).invoke(decoded)), "SYN " + getter);
+            }
+            var invalidVersion = expectedSyn.clone();
+            invalidVersion[4] = 0x20;
+            try {
+                parse(parse, invalidVersion);
+                throw new AssertionError("Invalid protocol version accepted");
+            } catch (InvocationTargetException error) {
+                require(error.getCause().getMessage().contains("Invalid RUDP version"), "SYN version validation");
+            }
+            var dat = loader.loadClass("net.rudp.impl.DATSegment");
+            byte[] source = {1, 2, 3, 4};
+            var packet = dat.getConstructor(int.class, int.class, byte[].class, int.class, int.class)
+                    .newInstance(42, 17, source, 1, 2);
+            source[1] = 99;
+            require(Arrays.equals(new byte[]{2, 3}, (byte[]) dat.getMethod("getData").invoke(packet)),
+                    "DAT slice copy");
+            var eak = loader.loadClass("net.rudp.impl.EAKSegment");
+            var acknowledgments = eak.getConstructor(int.class, int.class, int[].class)
+                    .newInstance(42, 17, new int[]{128, 254});
+            var decodedEak = parse(parse, (byte[]) getBytes.invoke(acknowledgments));
+            require(Arrays.equals(new int[]{128, 254}, (int[]) eak.getMethod("getAckedSequences").invoke(decodedEak)),
+                    "EAK unsigned sequences");
+            System.out.println("Verified seven RUDP segments, accessors, retransmission state, DAT/EAK payloads, "
+                    + "profile fields/getters and SYN wire parameters/version validation: " + args[0]);
         }
     }
 

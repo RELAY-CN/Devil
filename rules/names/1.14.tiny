@@ -2,10 +2,15 @@ tiny	2	0	official	named
 c	a/a/a/a	net/rudp/impl/ACKSegment
 	m	()Ljava/lang/String;	a	getType
 c	a/a/a/b	net/rudp/impl/DATSegment
+	f	[B	a	data
+	m	()I	b	getLength
+	m	()[B	c	getData
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
 	m	()[B	d	getBytes
 c	a/a/a/c	net/rudp/impl/EAKSegment
+	f	[I	a	ackedSequences
+	m	()[I	c	getAckedSequences
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
 	m	()[B	d	getBytes
@@ -16,10 +21,35 @@ c	a/a/a/e	net/rudp/impl/NULSegment
 c	a/a/a/f	net/rudp/impl/RSTSegment
 	m	()Ljava/lang/String;	a	getType
 c	a/a/a/g	net/rudp/impl/SYNSegment
+	f	I	a	protocolVersion
+	f	I	b	maxOutstandingSegs
+	f	I	d	maxSegmentSize
+	f	I	e	retransmissionTimeout
+	f	I	f	cumulativeAckTimeout
+	f	I	g	nullSegmentTimeout
+	f	I	h	maxRetrans
+	f	I	i	maxCumulativeAcks
+	f	I	j	maxOutOfSequence
+	f	I	k	maxAutoReset
+	m	()I	c	getMaxOutstandingSegs
+	m	()I	e	getMaxSegmentSize
+	m	()I	f	getRetransmissionTimeout
+	m	()I	g	getCumulativeAckTimeout
+	m	()I	h	getNullSegmentTimeout
+	m	()I	i	getMaxRetrans
+	m	()I	j	getMaxCumulativeAcks
+	m	()I	k	getMaxOutOfSequence
+	m	()I	l	getMaxAutoReset
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
 	m	()[B	d	getBytes
 c	a/a/a/h	net/rudp/impl/Segment
+	f	I	e	retransmissionCount
+	m	()I	m	getSequenceNumber
+	m	()I	b	getLength
+	m	()I	n	getAck
+	m	()I	o	getRetransmissionCount
+	m	(I)V	b	setRetransmissionCount
 	f	I	a	flags
 	f	I	b	headerLength
 	f	I	c	sequenceNumber
@@ -33,6 +63,15 @@ c	a/a/a/h	net/rudp/impl/Segment
 c	a/a/h	net/rudp/ReliableSocket
 c	a/a/h$1	net/rudp/ReliableSocket$1
 c	a/a/r	net/rudp/ReliableSocketProfile
+	m	()I	a	getMaxSegmentSize
+	m	()I	b	getMaxOutstandingSegs
+	m	()I	c	getMaxRetrans
+	m	()I	d	getMaxCumulativeAcks
+	m	()I	e	getMaxOutOfSequence
+	m	()I	f	getMaxAutoReset
+	m	()I	g	getNullSegmentTimeout
+	m	()I	h	getRetransmissionTimeout
+	m	()I	i	getCumulativeAckTimeout
 	f	I	b	maxSendQueueSize
 	f	I	c	maxRecvQueueSize
 	f	I	d	maxSegmentSize
@@ -1215,6 +1254,8 @@ c	com/corrodinggames/rts/game/a/n	com/corrodinggames/rts/game/ai/TransporterGrou
 	m	()V	e	resetMission
 	m	()V	f	pickDestination
 c	com/corrodinggames/rts/game/a/o	com/corrodinggames/rts/game/ai/Zone
+	f	F	S	positionX
+	f	F	T	positionY
 	f	F	U	radius
 	f	Z	V	removed
 	f	Ljava/util/ArrayList;	W	placementScratchList
@@ -3938,6 +3979,7 @@ c	com/corrodinggames/rts/game/units/custom/a/a/g	com/corrodinggames/rts/game/uni
 	m	(Lcom/corrodinggames/rts/game/units/custom/k;Lcom/corrodinggames/rts/game/units/a/s;Landroid/graphics/PointF;Lcom/corrodinggames/rts/game/units/af;I)Z	a	apply
 	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ab;Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/a/c;Ljava/lang/String;Z)V	a	parse
 c	com/corrodinggames/rts/game/units/custom/a/a/h	com/corrodinggames/rts/game/units/custom/actions/outcomes/MiscChanges
+	f	I	d	setBodyRotation
 	f	Z	a	deleteSelf
 	f	Z	b	switchToNeutralTeam
 	f	Z	c	switchToAggressiveTeam
@@ -13407,6 +13449,8 @@ c	com/corrodinggames/rts/gameFramework/utility/z	com/corrodinggames/rts/gameFram
 	f	Lcom/corrodinggames/rts/gameFramework/j/q;	c	paint
 c	com/corrodinggames/rts/gameFramework/v	com/corrodinggames/rts/gameFramework/GameEngineRWGameEngineFactory
 c	com/corrodinggames/rts/gameFramework/w	com/corrodinggames/rts/gameFramework/GameObject
+	f	F	dH	positionX
+	f	F	dI	positionY
 	f	Lcom/corrodinggames/rts/gameFramework/utility/o;	a	newObjects
 	f	Lcom/corrodinggames/rts/gameFramework/x;	dB	renderOrderComparator
 	f	Z	dC	removed
