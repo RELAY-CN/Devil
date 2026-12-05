@@ -139,11 +139,13 @@ ASM 分析栈、局部变量、分支、循环及异常边。复制、类型转�
 使用 JDK 25、Gradle 9.2.1，输入原版 JAR 的路径可自行指定。
 
 ```shell
-gradle run --args="rules/desktop.tsv mappings 1.14=/games/1.14/game-lib.jar 1.15=/games/1.15/game-lib.jar"
+gradle run --args="rules/desktop.tsv build/mappings 1.14=/games/1.14/game-lib.jar 1.15=/games/1.15/game-lib.jar"
 gradle verifyMappings -Pgame114=/games/1.14/game-lib.jar -Pgame115=/games/1.15/game-lib.jar
-gradle run --args="rules/desktop.tsv mappings 1.13.3=/games/1.13.3/game-lib.jar"
+gradle run --args="rules/desktop.tsv build/mappings 1.13.3=/games/1.13.3/game-lib.jar"
 gradle verifyMappings -Pgame114=/games/1.14/game-lib.jar -Pgame115=/games/1.15/game-lib.jar -Pgame113=/games/1.13.3/game-lib.jar
 ```
+
+上面的普通试用将结果写到 `build/mappings/`；`verifyMappings` 仍核对仓库提交的 `mappings/`。维护者确认需要更新提交产物时，再把生成命令的输出参数改为 `mappings`，检查 Tiny 与证据差异并重新验证。
 
 修改已确认的参考名称后，用三个原版样本重编译结构规则，再重新生成映射：
 
@@ -173,10 +175,12 @@ TSV 首行记录输入 JAR 的 `sha256` 和类内容的 `classesSha256`；后者
 使用 Tiny Remapper 0.14.1 在本地生成供阅读和编译参考的命名 JAR。部分类移到语义包名后涉及包级或 protected 访问，须使用访问检查及修复参数。原版启动器和运行时 hook 仍使用原版名字。
 
 ```shell
-java -jar tiny-remapper-0.14.1-fat.jar /games/1.15/game-lib.jar game-1.15-named.jar mappings/1.15.tiny official named --checkPackageAccess --fixPackageAccess
+java -jar tiny-remapper-0.14.1-fat.jar /games/1.15/game-lib.jar game-1.15-named.jar build/mappings/1.15.tiny official named --checkPackageAccess --fixPackageAccess
 javap -p -classpath game-1.15-named.jar com.corrodinggames.rts.gameFramework.GameTiming
 java src/verification/java/RudpSmoke.java game-1.15-named.jar
 ```
+
+上面的重建命令读取普通试用的 `build/mappings/1.15.tiny`。维护者若已更新提交产物，需将该参数改为本次更新的 `mappings/<版本>.tiny`，并使用匹配版本的原版 JAR；不要误读先前的试用结果。
 
 更新桌面映射后，对每个待支持的输入重新执行 Tiny Remapper 和 `RudpSmoke`。后者检查七种段的解析/序列化往返、类型分派、头字段与访问器、ACK 哨兵及更新、短包失败、仅在本地保存的重传计数、DAT 切片复制和 EAK 无符号序号。Profile 的 11 个字段、九个 getter 和 SYN 参数通过独立的预期字节布局核验，并检查非法协议版本失败。测试不启动游戏或网络连接，不代表完整游戏运行兼容性。
 
