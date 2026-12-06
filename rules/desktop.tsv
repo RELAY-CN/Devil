@@ -5,6 +5,10 @@
 @include	context-seeds.tsv
 @structure	structures.tsv
 @context	contexts.tsv
+# Android 的取值器不保留类型标签；桌面三个版本仍以这些标签区分数值解析。
+m	UnitConfig	getShort	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Short;)Ljava/lang/Short;	short
+m	UnitConfig	getInt	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/lang/Integer;	int
+m	UnitConfig	getFloat	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Float;)Ljava/lang/Float;	float
 DesktopLauncher	initializePlatform	displayModes	loading libRocket
 DesktopLauncher	startDesktop	Reading args	-debugscript requires parameters
 DesktopLauncher	readConsoleCommands	ADMIN	Too many stdin errors, ignoring

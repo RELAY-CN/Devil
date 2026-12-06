@@ -1,7 +1,7 @@
 scope	kind	total	renamed	preserved	covered	percent
-game	class	893	784	65	849	95.07
-game	method	7603	5865	1196	7061	92.87
-game	field	6453	4383	1474	5857	90.76
-rudp	class	31	11	0	11	35.48
-rudp	method	191	47	62	109	57.07
-rudp	field	104	28	0	28	26.92
+game	class	893	795	65	860	96.30
+game	method	7603	6219	1196	7415	97.53
+game	field	6453	4532	1474	6006	93.07
+rudp	class	31	30	0	30	96.77
+rudp	method	191	128	62	190	99.48
+rudp	field	104	102	0	102	98.08
