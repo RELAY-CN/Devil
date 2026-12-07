@@ -1688,7 +1688,7 @@ c	com/corrodinggames/rts/game/b/j	com/corrodinggames/rts/game/map/TileSetCachedB
 	f	Ljava/lang/String;	c	basePath
 	f	Ljava/lang/String;	d	imageKey
 	f	Ljava/lang/String;	f	embeddedBase64
-c	com/corrodinggames/rts/game/c	com/corrodinggames/rts/game/c
+c	com/corrodinggames/rts/game/c	com/corrodinggames/rts/game/NetworkedPlayer
 	m	(F)V	a	updateResourceTimers
 c	com/corrodinggames/rts/game/d	com/corrodinggames/rts/game/TeamPlayer
 	m	(F)V	a	updateResourceTimers
@@ -2959,8 +2959,13 @@ c	com/corrodinggames/rts/game/units/an	com/corrodinggames/rts/game/units/search/
 	f	F	e	maxY
 	m	(FFFF)V	a	setBounds
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	matches
-c	com/corrodinggames/rts/game/units/ao	com/corrodinggames/rts/game/units/ao
+c	com/corrodinggames/rts/game/units/ao	com/corrodinggames/rts/game/units/search/UnitGeoFilterRectWithRadius
 	m	(Lcom/corrodinggames/rts/game/units/ad;)Z	a	matches
+	f	Landroid/graphics/RectF;	a	bounds
+	f	F	b	minX
+	f	F	c	maxX
+	f	F	d	minY
+	f	F	e	maxY
 c	com/corrodinggames/rts/game/units/ap	com/corrodinggames/rts/game/units/search/UnitSearchRequest
 	m	(Lcom/corrodinggames/rts/game/units/q;)I	excludeTeam	excludeTeam
 	m	(Lcom/corrodinggames/rts/game/units/q;)Lcom/corrodinggames/rts/game/m;	onlyEnemiesOfTeam	onlyEnemiesOfTeam
@@ -8069,6 +8074,9 @@ c	com/corrodinggames/rts/game/units/q$1	com/corrodinggames/rts/game/units/Ordera
 c	com/corrodinggames/rts/game/units/r	com/corrodinggames/rts/game/units/BuildResult
 	f	Lcom/corrodinggames/rts/game/units/a/r;	d	specialAction
 	m	()Lcom/corrodinggames/rts/game/units/r;	a	reset
+	f	Lcom/corrodinggames/rts/game/units/ad;	a	createdUnit
+	f	Lcom/corrodinggames/rts/game/units/ad;	b	existingUnit
+	f	Z	c	retryWhenUnaffordable
 c	com/corrodinggames/rts/game/units/s	com/corrodinggames/rts/game/units/TurretStats
 	f	F	a	damage
 	f	F	b	shootDelayTicks

@@ -1712,6 +1712,7 @@ c	com/corrodinggames/librocket/c	com/corrodinggames/librocket/CommonLibRocketCom
 	f	Z	d	ignoreVertexColor
 	f	Z	b	lazyLoad
 	f	Ljava/lang/String;	a	texturePath
+	f	Z	c	thumbnail
 	f	Lcom/corrodinggames/rts/game/units/al;	f	unitTypeInterface
 	m	()Z	a	load
 c	com/corrodinggames/librocket/d	com/corrodinggames/librocket/CommonLibRocketPopup
@@ -3621,7 +3622,7 @@ c	com/corrodinggames/rts/game/b/k	com/corrodinggames/rts/game/map/TileSetCachedB
 	f	Ljava/lang/String;	d	imageKey
 	f	Z	b	inUse
 	f	I	a	nextEmbeddedImageId
-c	com/corrodinggames/rts/game/c	com/corrodinggames/rts/game/c
+c	com/corrodinggames/rts/game/c	com/corrodinggames/rts/game/NetworkedPlayer
 	m	(F)V	a	updateResourceTimers
 c	com/corrodinggames/rts/game/d	com/corrodinggames/rts/game/TeamPlayer
 	m	(F)V	a	updateResourceTimers
@@ -10948,6 +10949,9 @@ c	com/corrodinggames/rts/game/units/r	com/corrodinggames/rts/game/units/Orderabl
 c	com/corrodinggames/rts/game/units/r$1	com/corrodinggames/rts/game/units/OrderableUnit$1
 	m	(Lcom/corrodinggames/rts/game/units/r;FLcom/corrodinggames/rts/game/units/af;)V	callback	callback
 c	com/corrodinggames/rts/game/units/s	com/corrodinggames/rts/game/units/BuildResult
+	f	Lcom/corrodinggames/rts/game/units/af;	a	createdUnit
+	f	Lcom/corrodinggames/rts/game/units/af;	b	existingUnit
+	f	Z	c	retryWhenUnaffordable
 	f	Lcom/corrodinggames/rts/game/units/a/s;	d	specialAction
 	m	()Lcom/corrodinggames/rts/game/units/s;	a	reset
 c	com/corrodinggames/rts/game/units/t	com/corrodinggames/rts/game/units/TurretStats
@@ -16407,6 +16411,7 @@ c	com/corrodinggames/rts/java/d/a	com/corrodinggames/rts/java/SlickLibRocket
 c	com/corrodinggames/rts/java/d/b	com/corrodinggames/rts/java/SlickTextureHolder
 	f	Lorg/newdawn/slick/Image;	h	image
 	f	Lorg/newdawn/slick/ImageBuffer;	j	imageBuffer
+	f	Z	i	usesSharedPlaceholderImage
 	m	()Z	a	load
 	m	()V	remove	remove
 c	com/corrodinggames/rts/java/g	com/corrodinggames/rts/java/InGameActivityJava

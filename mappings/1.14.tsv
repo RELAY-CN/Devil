@@ -1280,6 +1280,7 @@ com/corrodinggames/rts/appFramework/TouchEvent.setTouchEvent	com/corrodinggames/
 com/corrodinggames/rts/appFramework/TouchEvent.updateTouchState	com/corrodinggames/rts/a/k	c	()V	structure
 com/corrodinggames/rts/appFramework/UnevenMapCheck.addValue	com/corrodinggames/rts/a/m	a	(Lcom/corrodinggames/rts/game/m;I)V	structure
 com/corrodinggames/rts/appFramework/UnevenMapCheck.warnIfUneven	com/corrodinggames/rts/a/m	a	()Z	structure
+com/corrodinggames/rts/game/NetworkedPlayer.updateResourceTimers	com/corrodinggames/rts/game/c	a	(F)V	structure
 com/corrodinggames/rts/game/NullPlayer.updateResourceTimers	com/corrodinggames/rts/game/s	a	(F)V	structure
 com/corrodinggames/rts/game/Player.updateResourceTimers	com/corrodinggames/rts/game/e	a	(F)V	structure
 com/corrodinggames/rts/game/Projectile.applyAreaDamage	com/corrodinggames/rts/game/f	b	(F)V	structure
@@ -1662,7 +1663,6 @@ com/corrodinggames/rts/game/ai/Zone.isUnitWithinZone	com/corrodinggames/rts/game
 com/corrodinggames/rts/game/ai/Zone.read	com/corrodinggames/rts/game/a/o	a	(Lcom/corrodinggames/rts/gameFramework/g/k;)V	structure
 com/corrodinggames/rts/game/ai/Zone.removeFromAI	com/corrodinggames/rts/game/a/o	k	()V	structure
 com/corrodinggames/rts/game/ai/Zone.write	com/corrodinggames/rts/game/a/o	a	(Lcom/corrodinggames/rts/gameFramework/g/ap;)V	structure
-com/corrodinggames/rts/game/c.updateResourceTimers	com/corrodinggames/rts/game/c	a	(F)V	structure
 com/corrodinggames/rts/game/map/GroupObject.addConsumedPropertyName	com/corrodinggames/rts/game/b/a	a	(Ljava/lang/String;)V	structure
 com/corrodinggames/rts/game/map/GroupObject.containsUnit	com/corrodinggames/rts/game/b/a	a	(Lcom/corrodinggames/rts/game/units/af;)Z	structure
 com/corrodinggames/rts/game/map/GroupObject.createLocaleStringFromProperty	com/corrodinggames/rts/game/b/a	a	(Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/ag;)Lcom/corrodinggames/rts/game/units/custom/ag;	structure

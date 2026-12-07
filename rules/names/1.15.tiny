@@ -341,6 +341,7 @@ c	com/corrodinggames/librocket/c	com/corrodinggames/librocket/CommonLibRocketCom
 	f	Lcom/corrodinggames/rts/game/units/as;	f	unitTypeInterface
 	m	()Z	a	load
 	f	Ljava/lang/String;	a	texturePath
+	f	Z	c	thumbnail
 c	com/corrodinggames/librocket/d	com/corrodinggames/librocket/CommonLibRocketPopup
 	f	Lcom/ElementDocument;	a	elementDocument
 	f	Ljava/lang/String;	b	title
@@ -11187,6 +11188,7 @@ c	com/corrodinggames/rts/game/units/s	com/corrodinggames/rts/game/units/TilePosi
 c	com/corrodinggames/rts/game/units/t	com/corrodinggames/rts/game/units/DummyNonUnitWithTeam
 	m	()Ljava/lang/String;	c	getDebugString
 	m	()Lcom/corrodinggames/rts/game/units/as;	r	getUnitTypeInterface
+	m	(Lcom/corrodinggames/rts/game/n;)Lcom/corrodinggames/rts/game/units/t;	a	createForTeam
 c	com/corrodinggames/rts/game/units/u	com/corrodinggames/rts/game/units/FogRevealer
 	f	I	a	fogRadius
 	f	F	b	timeRemaining
@@ -11606,6 +11608,9 @@ c	com/corrodinggames/rts/game/units/y$1	com/corrodinggames/rts/game/units/Ordera
 c	com/corrodinggames/rts/game/units/z	com/corrodinggames/rts/game/units/BuildResult
 	f	Lcom/corrodinggames/rts/game/units/a/s;	d	specialAction
 	m	()Lcom/corrodinggames/rts/game/units/z;	a	reset
+	f	Lcom/corrodinggames/rts/game/units/am;	a	createdUnit
+	f	Lcom/corrodinggames/rts/game/units/am;	b	existingUnit
+	f	Z	c	retryWhenUnaffordable
 c	com/corrodinggames/rts/gameFramework/SettingsEngine	com/corrodinggames/rts/gameFramework/SettingsEngine
 	f	I	aiDifficulty	aiDifficulty
 	f	Z	allowGameRecording	allowGameRecording
@@ -20004,6 +20009,7 @@ c	com/corrodinggames/rts/java/d/b	com/corrodinggames/rts/java/SlickTextureHolder
 	f	Lorg/newdawn/slick/Image;	h	image
 	f	Lorg/newdawn/slick/ImageBuffer;	j	imageBuffer
 	m	()Z	a	load
+	f	Z	i	usesSharedPlaceholderImage
 c	com/corrodinggames/rts/java/e	com/corrodinggames/rts/java/SlickRenderer
 	f	Lorg/newdawn/slick/Color;	A	tempColorFromInt
 	f	F	B	currentLineWidth

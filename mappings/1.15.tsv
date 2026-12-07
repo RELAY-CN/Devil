@@ -2172,6 +2172,7 @@ com/corrodinggames/rts/game/units/DebugDesyncDetector.shouldRenderShadow	com/cor
 com/corrodinggames/rts/game/units/DebugDesyncDetector.spawnRandomTestUnit	com/corrodinggames/rts/game/units/g	w	()V	structure
 com/corrodinggames/rts/game/units/DebugDesyncDetector.update	com/corrodinggames/rts/game/units/g	a	(F)V	structure
 com/corrodinggames/rts/game/units/DebugDesyncDetector.updateWorkBeamPoints	com/corrodinggames/rts/game/units/g	a	(FLcom/corrodinggames/rts/game/units/d;)V	structure
+com/corrodinggames/rts/game/units/DummyNonUnitWithTeam.createForTeam	com/corrodinggames/rts/game/units/t	a	(Lcom/corrodinggames/rts/game/n;)Lcom/corrodinggames/rts/game/units/t;	structure
 com/corrodinggames/rts/game/units/DummyNonUnitWithTeam.getDebugString	com/corrodinggames/rts/game/units/t	c	()Ljava/lang/String;	structure
 com/corrodinggames/rts/game/units/DummyNonUnitWithTeam.getUnitTypeInterface	com/corrodinggames/rts/game/units/t	r	()Lcom/corrodinggames/rts/game/units/as;	structure
 com/corrodinggames/rts/game/units/EditorActionButtonAddCredits.getDisplayDescription	com/corrodinggames/rts/game/units/i	a	()Ljava/lang/String;	structure

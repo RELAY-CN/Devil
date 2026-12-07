@@ -1101,6 +1101,7 @@ com/corrodinggames/rts/appFramework/TouchEvent.setTouchEvent	com/corrodinggames/
 com/corrodinggames/rts/appFramework/TouchEvent.updateTouchState	com/corrodinggames/rts/a/k	c	()V	structure
 com/corrodinggames/rts/appFramework/UnevenMapCheck.addValue	com/corrodinggames/rts/a/m	a	(Lcom/corrodinggames/rts/game/m;I)V	structure
 com/corrodinggames/rts/appFramework/UnevenMapCheck.warnIfUneven	com/corrodinggames/rts/a/m	a	()Z	structure
+com/corrodinggames/rts/game/NetworkedPlayer.updateResourceTimers	com/corrodinggames/rts/game/c	a	(F)V	structure
 com/corrodinggames/rts/game/NullPlayer.updateResourceTimers	com/corrodinggames/rts/game/r	a	(F)V	structure
 com/corrodinggames/rts/game/Player.updateResourceTimers	com/corrodinggames/rts/game/e	a	(F)V	structure
 com/corrodinggames/rts/game/Projectile.applyAreaDamage	com/corrodinggames/rts/game/f	b	(F)V	structure
@@ -1449,7 +1450,6 @@ com/corrodinggames/rts/game/ai/Zone.isUnitWithinZone	com/corrodinggames/rts/game
 com/corrodinggames/rts/game/ai/Zone.read	com/corrodinggames/rts/game/a/o	a	(Lcom/corrodinggames/rts/gameFramework/f/h;)V	structure
 com/corrodinggames/rts/game/ai/Zone.removeFromAI	com/corrodinggames/rts/game/a/o	k	()V	structure
 com/corrodinggames/rts/game/ai/Zone.write	com/corrodinggames/rts/game/a/o	a	(Lcom/corrodinggames/rts/gameFramework/f/al;)V	structure
-com/corrodinggames/rts/game/c.updateResourceTimers	com/corrodinggames/rts/game/c	a	(F)V	structure
 com/corrodinggames/rts/game/map/GroupObject.containsUnit	com/corrodinggames/rts/game/b/a	a	(Lcom/corrodinggames/rts/game/units/ad;)Z	structure
 com/corrodinggames/rts/game/map/GroupObject.getBooleanPropertyOrDefault	com/corrodinggames/rts/game/b/a	a	(Ljava/lang/String;Z)Z	structure
 com/corrodinggames/rts/game/map/GroupObject.getIntProperty	com/corrodinggames/rts/game/b/a	b	(Ljava/lang/String;)Ljava/lang/Integer;	structure
@@ -3203,7 +3203,6 @@ com/corrodinggames/rts/game/units/alien/LadyBug.isBug	com/corrodinggames/rts/gam
 com/corrodinggames/rts/game/units/alien/LadyBug.isFixedFiring	com/corrodinggames/rts/game/units/c/a	z	()Z	structure
 com/corrodinggames/rts/game/units/alien/LadyBug.loadImages	com/corrodinggames/rts/game/units/c/a	c	()V	structure
 com/corrodinggames/rts/game/units/alien/LadyBug.update	com/corrodinggames/rts/game/units/c/a	a	(F)V	structure
-com/corrodinggames/rts/game/units/ao.matches	com/corrodinggames/rts/game/units/ao	a	(Lcom/corrodinggames/rts/game/units/ad;)Z	structure
 com/corrodinggames/rts/game/units/buildings/AirFactory$1.canAffordForUnit	com/corrodinggames/rts/game/units/d/a$1	b	(Lcom/corrodinggames/rts/game/units/ad;Z)Z	structure
 com/corrodinggames/rts/game/units/buildings/AirFactory$1.canQueueMultiple	com/corrodinggames/rts/game/units/d/a$1	g	()Z	structure
 com/corrodinggames/rts/game/units/buildings/AirFactory$1.getActionCategory	com/corrodinggames/rts/game/units/d/a$1	f	()Lcom/corrodinggames/rts/game/units/a/s;	structure
@@ -5133,6 +5132,7 @@ com/corrodinggames/rts/game/units/search/UnitGeoFilter.matches	com/corrodinggame
 com/corrodinggames/rts/game/units/search/UnitGeoFilterCircle.matches	com/corrodinggames/rts/game/units/al	a	(Lcom/corrodinggames/rts/game/units/ad;)Z	structure
 com/corrodinggames/rts/game/units/search/UnitGeoFilterRect.matches	com/corrodinggames/rts/game/units/an	a	(Lcom/corrodinggames/rts/game/units/ad;)Z	structure
 com/corrodinggames/rts/game/units/search/UnitGeoFilterRect.setBounds	com/corrodinggames/rts/game/units/an	a	(FFFF)V	structure
+com/corrodinggames/rts/game/units/search/UnitGeoFilterRectWithRadius.matches	com/corrodinggames/rts/game/units/ao	a	(Lcom/corrodinggames/rts/game/units/ad;)Z	structure
 com/corrodinggames/rts/game/units/search/UnitGeoIndex.cellIndexForX	com/corrodinggames/rts/game/units/ai	a	(F)I	structure
 com/corrodinggames/rts/game/units/search/UnitGeoIndex.cellIndexForY	com/corrodinggames/rts/game/units/ai	b	(F)I	structure
 com/corrodinggames/rts/game/units/search/UnitGeoIndex.initializeGridForMap	com/corrodinggames/rts/game/units/ai	a	(Lcom/corrodinggames/rts/game/b/b;)V	structure
