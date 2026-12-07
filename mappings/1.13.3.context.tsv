@@ -16,3 +16,5 @@ com/corrodinggames/rts/gameFramework/GameEngine.loadingMessage	com/corrodinggame
 com/corrodinggames/rts/gameFramework/GameObject.objectId	com/corrodinggames/rts/gameFramework/v	dz	J	argument-field	com/corrodinggames/rts/gameFramework/f/al	a	(Lcom/corrodinggames/rts/gameFramework/v;)V	external:java/io/DataOutputStream writeLong (J)V virtual 0
 com/corrodinggames/rts/gameFramework/GameSaver.plainTextDebugSave	com/corrodinggames/rts/gameFramework/x	c	Z	parameter-field	com/corrodinggames/librocket/scripts/Debug	plainTextDebugSave	(Z)Z	0
 com/corrodinggames/rts/gameFramework/network/Connection.connectionId	com/corrodinggames/rts/gameFramework/f/c	c	I	argument-field	com/corrodinggames/rts/gameFramework/f/al	a	(Lcom/corrodinggames/rts/gameFramework/f/c;)V	external:java/io/DataOutputStream writeInt (I)V virtual 0
+com/corrodinggames/rts/gameFramework/render/BitmapOrTexture.height	com/corrodinggames/rts/gameFramework/h/e	j	I	return-field	com/corrodinggames/rts/gameFramework/h/e	j	()I	-
+com/corrodinggames/rts/gameFramework/render/BitmapOrTexture.width	com/corrodinggames/rts/gameFramework/h/e	i	I	return-field	com/corrodinggames/rts/gameFramework/h/e	k	()I	-

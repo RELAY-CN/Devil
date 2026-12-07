@@ -18,6 +18,9 @@ call-field	com/corrodinggames/rts/game/units/custom/actions/outcomes/ChatMessage
 return-field	com/corrodinggames/rts/game/units/buildings/Building	techLevel	I	com/corrodinggames/rts/game/units/buildings/SeaFactory	getTechLevel	()I
 return-field	com/corrodinggames/rts/game/units/buildings/Building	techLevel	I	com/corrodinggames/rts/game/units/buildings/Fabricator	getTechLevel	()I
 return-field	com/corrodinggames/rts/game/ai/Zone	zoneId	I	com/corrodinggames/rts/game/ai/AI	getZoneId	(Lgame;)I
+# 宿主图像适配使用宽高访问器，按真实返回字段验证尺寸绑定，避免互换宽高。
+return-field	com/corrodinggames/rts/gameFramework/render/BitmapOrTexture	height	I	com/corrodinggames/rts/gameFramework/render/BitmapOrTexture	getHeight	()I
+return-field	com/corrodinggames/rts/gameFramework/render/BitmapOrTexture	width	I	com/corrodinggames/rts/gameFramework/render/BitmapOrTexture	getWidth	()I
 parameter-field	com/corrodinggames/rts/gameFramework/GameEngine	loadingMessage	Ljava/lang/String;	com/corrodinggames/rts/gameFramework/GameEngine	setLoadingMessage	(Ljava/lang/String;Z)V	0
 # 调试参数控制存档输出流；偏移同时由配置读取与腿部/挂载更新坐标公式核对。
 parameter-field	com/corrodinggames/rts/gameFramework/GameSaver	plainTextDebugSave	Z	com/corrodinggames/librocket/scripts/Debug	plainTextDebugSave	(Z)Z	0
