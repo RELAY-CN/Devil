@@ -66,7 +66,7 @@ internal class StructureRules(path: Path) {
 }
 
 /** 编写阶段读取原版和确认过的名字；运行规则只需结构规则文件与待识别 JAR。 */
-internal fun compileStructureRules(output: Path, samples: List<Pair<Path, Path>>) {
+internal fun compileStructureRules(output: Path, samples: List<Pair<Path, Path>>, onlyMapped: Boolean = false) {
     val targets = linkedMapOf<StructureSelector, MutableSet<String>>()
     val entries = mutableListOf<Pair<List<StructureSelector>, String>>()
     for ((jar, mapping) in samples) {
@@ -97,7 +97,8 @@ internal fun compileStructureRules(output: Path, samples: List<Pair<Path, Path>>
             val target = mapped[key] ?: original
             // 已确认的 AI、pendingWork 等名称应保留；覆盖统计的保守筛选不决定是否编写规则。
             val confirmed = key in mapped && target != original
-            val semantic = !key.name.startsWith('<') && (confirmed ||
+            // 独立平台只接受显式核实的种子；其余声明仍参与歧义阻断。
+            val semantic = !key.name.startsWith('<') && (!onlyMapped || key in mapped) && (confirmed ||
                 if (key.kind == "c") readableClass(target) else readableName(target))
             val name = if (semantic) target else ""
             val selectors = graph.rounds.mapIndexed { round, labels -> StructureSelector(key.kind, round, labels.getValue(key)) }

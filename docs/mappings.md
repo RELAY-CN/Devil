@@ -76,13 +76,15 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 后续逐模块补全批次把结构规则增至 38,516 条，核对 1,879 项名称变更，其中新增映射条目 1,834 条。新增名称覆盖协议定时器与收发状态、AI 分组、地图寻路、单位与编辑器、配置和资源消费链。1.15 的 `FileLoader` 两个已有错误名称分别纠正为 `getBackendName` 与 `addPrimaryPathTag`；使用旧名称的调用方需要更新。
 
-当前 1.15 游戏部分仍有 32 个类、104 个方法、527 个字段未达到可读命名标准；RUDP 还有 1 个类、1 个方法、2 个字段。空实现、仅序列化或写入而没有可区分消费的状态、缺少来源的碰撞类型和反射依赖的名称继续保留。以上统计不是对已具名成员语义准确性的保证。
+当前 1.15 游戏部分仍有 32 个类、104 个方法、527 个字段未达到可读命名标准。桌面三版 RUDP 的统计范围内声明均已有映射；覆盖表仍排除 `PendingClientSocket`、`pendingClients`、`sendPendingAcks` 和 `in`，因为保守筛选会剔除含 `pending` 或过短的名称。空实现、仅序列化或写入而没有可区分消费的状态、缺少来源的碰撞类型和反射依赖的名称继续保留。以上统计不是对已具名成员语义准确性的保证。
 
 原版 Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 262 / 1,609（16.28%）、2,075 / 9,355（22.18%）、3,526 / 10,787（32.69%）。输入 APK 的 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e`，由 dex2jar 2.4 转换后生成 `mappings/android-1.15.*`。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别；时间读取使用两个平台共有的错误消息。
 
 Android 不加载桌面结构规则：优化后的空方法可能同构，例如 `showLeaderboardSettingsWindow()` 会被桌面规则误认为 `pong`。跨平台候选也可能受内联或职责合并影响，统计历史类与统计管理器已有实际误匹配，未将这些候选直接写入规则。Android 覆盖率尚未达到桌面门槛，不能把桌面验证结果推广到 APK。
 
 协议补全批次在共享 `RudpNames.kt` 中补充 Android 的 18 个名称（15 个字段、3 个方法），包括 SYN 协商参数、协议版本与选项字节、DAT/EAK 载荷、重传计数、长度与 ACK 读取及默认 Profile。SYN 参数核对了 Profile 构造实参和线上偏移，版本取偏移 4 的高四位，`optionFlags` 沿用上游 RUDP 对偏移 6 的命名。Android 的 23 个相关访问器已被优化删除，只给实际存在的声明命名。RUDP 方法可读率增至 85 / 149（57.05%），字段增至 30 / 112（26.79%）；游戏侧覆盖率与三版桌面既有语义名称不变。
+
+Android 定时器与流批次另增 46 个名称（7 类、12 方法、27 字段），由完整 Android 样本校准的 189 条独立结构规则识别。Timer 按调度状态和线程生命周期确认，流按缓存填充、消费和刷新行为确认；四个定时任务沿 Socket 构造绑定到各自用途。RUDP 可读类、方法、字段分别为 17 / 28、97 / 149、56 / 112；`in` 虽有名称但不计入覆盖数。独立编写入口只接受显式种子，未命名声明仍参与歧义阻断，桌面结构表保持独立。
 
 统计分母包含全部游戏类（含内部类），方法排除构造器、类初始化器、synthetic 和 bridge，字段排除 synthetic。覆盖数包含新增语义名与原本保留的可读名称；短混淆名（含 `a_` 等形式）、编号名、指纹名和 `PENDING` 名不计入。匿名类仅在所属类已具名时随外部类计入。重写方法沿真实继承关系同步名称，静态和私有方法不会因此计入。
 
@@ -97,7 +99,7 @@ Android 不加载桌面结构规则：优化后的空方法可能同构，例如
 ## 规则文件
 
 - `desktop.tsv` 包含 `common.tsv`、`rudp.tsv`、`desktop-network.tsv`、`context-seeds.tsv`，加载桌面启动器、渲染规则、`structures.tsv` 与 `contexts.tsv`。
-- `android.tsv` 包含 `common.tsv` 与 `rudp.tsv`；`rudp.tsv` 也可单独作为入口使用。
+- `android.tsv` 包含 `common.tsv`、`rudp.tsv` 与独立的 `android-structures.tsv`；`rudp.tsv` 也可单独作为入口使用。
 - `@include` 相对所在规则文件解析；检测 include 循环。列以真实 Tab 分隔，字符串锚点精确匹配。锚点中的 `\u0020` 表示一个空格，用于显式保留有意义的行尾空格；其他内容按字面匹配。
 
 | 行格式 | 匹配约束 |
@@ -165,6 +167,12 @@ gradle run --args="--compile-structures rules/structures.tsv /games/1.15/game-li
 
 `rules/names/` 用于编写规则，不是运行时的映射来源。提交的 `structures.tsv` 可由上述命令复现。
 
+Android 使用完整转换样本校准独立种子。`--compile-seeded-structures` 仅为 Tiny 中显式列出的已确认声明编写规则，避免把样本里保留的其他名称一并纳入：
+
+```shell
+gradle run --args="--compile-seeded-structures rules/android-structures.tsv android-1.15.jar rules/names/android-1.15.tiny"
+```
+
 APK 先使用 dex2jar 2.4 转为 JVM JAR，生成器不直接读取 DEX。以下假定 dex-tools 已解压到本地；输入与产物路径可自行替换。
 
 ```shell
@@ -194,7 +202,16 @@ Android 重建后使用显式字段模式。此模式检查被优化删除的访
 
 ```shell
 java src/verification/java/RudpSmoke.java android-1.15-named.jar --android-fields
+java src/verification/java/RudpRuntimeSmoke.java android-1.15-named.jar
 ```
+
+`RudpRuntimeSmoke` 验证 Timer 的调度状态、守护线程回调与终止，以及输入/输出流的缓存和失败路径；仅打开并关闭本地未连接 UDP socket。Android 规则复现和全标识改名检查入口为 `VerifyAndroidKt`，先运行 `gradle verificationClasses installDist`，再执行（Windows classpath 分隔符为 `;`，其他平台改为 `:`）：
+
+```shell
+java -cp "build/classes/kotlin/verification;build/install/Devil/lib/*" kim.der.relaycn.devil.verification.VerifyAndroidKt android-1.15.jar build/tmp/verifyAndroid
+```
+
+本批执行了上述 Android 检查、三版桌面完整回归、四版协议 smoke 和逆映射。1,637 个 Android 类全部改名并重排后恢复 190 个具名声明；四版合计 44,377 个方法体逆映射差异为零。
 
 上面的重建命令读取普通试用的 `build/mappings/1.15.tiny`。维护者若已更新提交产物，需将该参数改为本次更新的 `mappings/<版本>.tiny`，并使用匹配版本的原版 JAR；不要误读先前的试用结果。
 

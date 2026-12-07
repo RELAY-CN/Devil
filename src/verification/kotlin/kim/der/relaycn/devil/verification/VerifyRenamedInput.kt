@@ -12,7 +12,7 @@ import java.util.jar.JarFile
 import java.util.jar.JarOutputStream
 
 /** 不执行测试 JAR；整体更换内部标识并重排声明，检查已编写规则独立于混淆标识。 */
-internal fun verifyRenamedInput(input: Path, temp: Path) {
+internal fun verifyRenamedInput(input: Path, temp: Path, sourceRules: Path? = null) {
     Files.createDirectories(temp)
     val nodes = JarFile(input.toFile()).use { jar ->
         jar.entries().asSequence().filter { it.name.endsWith(".class") &&
@@ -64,7 +64,8 @@ internal fun verifyRenamedInput(input: Path, temp: Path) {
         }
     }
     val rule = temp.resolve("rules.tsv")
-    Files.writeString(rule, "@include\t${Path.of("rules/context-seeds.tsv").toAbsolutePath()}\n" +
+    Files.writeString(rule, if (sourceRules != null) "@include\t${sourceRules.toAbsolutePath()}\n" else
+        "@include\t${Path.of("rules/context-seeds.tsv").toAbsolutePath()}\n" +
         "@structure\t${Path.of("rules/structures.tsv").toAbsolutePath()}\n" +
         "@context\t${Path.of("rules/contexts.tsv").toAbsolutePath()}\n")
     fun run(jar: Path, directory: String) {
@@ -101,6 +102,11 @@ internal fun verifyRenamedInput(input: Path, temp: Path) {
         }.toSet()
     val originalContext = contextEvidence("original", true)
     val changedContext = contextEvidence("changed", false)
+    check(originalContext == changedContext) { "Context evidence changed after renaming: ${originalContext - changedContext}" }
+    println("Verified ${expected.size} structural/context names after replacing internal identifiers and reordering ${nodes.size} classes")
+    println("Verified ${changedContext.size} context proofs after replacing internal identifiers")
+    // 桌面关系测试还要求覆盖聊天和速度来源；独立 Android 入口按自身种子验证。
+    if (sourceRules != null) return
     val chatPrefix = "com/corrodinggames/rts/game/units/custom/actions/outcomes/ChatMessages."
     val chatFields = originalContext.map { it.substringBefore('\t') }.filter { it.startsWith(chatPrefix) }.toSet()
     check(chatFields.containsAll(listOf("showMessageToPlayer", "showMessageToAllPlayers", "showQuickWarLogToPlayer",
@@ -118,7 +124,4 @@ internal fun verifyRenamedInput(input: Path, temp: Path) {
             "Renaming did not exercise the legacy speed product"
         }
     }
-    check(originalContext == changedContext) { "Context evidence changed after renaming: ${originalContext - changedContext}" }
-    println("Verified ${expected.size} structural/context names after replacing internal identifiers and reordering ${nodes.size} classes")
-    println("Verified ${changedContext.size} context proofs after replacing internal identifiers")
 }

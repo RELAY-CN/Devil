@@ -8,6 +8,11 @@ import java.nio.file.Path
 import java.util.jar.JarEntry
 import java.util.jar.JarOutputStream
 
+fun main(args: Array<String>) {
+    require(args.size == 1) { "Usage: VerifyStructures output-directory" }
+    verifyStructures(Path.of(args[0]))
+}
+
 /** 参考名字只参与编写规则；输入改名、声明重排和无关类新增不应破坏识别。 */
 internal fun verifyStructures(temp: Path) {
     Files.createDirectories(temp)
@@ -54,6 +59,12 @@ internal fun verifyStructures(temp: Path) {
     check(original !in Files.readString(catalog)) { "Source class name leaked into structural selectors" }
     val reference = Files.readString(tiny)
     val compiled = Files.readString(catalog)
+    val seeded = temp.resolve("seeded.tsv")
+    generateMappings(arrayOf("--compile-seeded-structures", seeded.toString(), sample.toString(), tiny.toString()))
+    check(Files.readAllLines(seeded).drop(1).map { it.substringAfterLast('\t') }.toSet() ==
+        setOf("com/corrodinggames/fixture/Counter", "value", "readCount")) {
+        "Seeded compilation must exclude unconfirmed preserved names"
+    }
     Files.writeString(tiny, reference + "\tm\t()I\tb\totherCount\n")
     val duplicateReference = runCatching {
         generateMappings(arrayOf("--compile-structures", catalog.toString(), sample.toString(), tiny.toString()))

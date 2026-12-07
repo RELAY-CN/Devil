@@ -59,9 +59,10 @@ private fun fingerprints(classes: List<ClassNode>) = classes.flatMap { node ->
 }
 
 fun main(args: Array<String>) {
-    if (args.firstOrNull() == "--compile-structures") {
-        require(args.size >= 4 && args.size % 2 == 0) { "Usage: Devil --compile-structures output.tsv jar names.tiny [...]" }
-        compileStructureRules(Path.of(args[1]), args.drop(2).chunked(2).map { Path.of(it[0]) to Path.of(it[1]) })
+    if (args.firstOrNull() in setOf("--compile-structures", "--compile-seeded-structures")) {
+        require(args.size >= 4 && args.size % 2 == 0) { "Usage: Devil ${args[0]} output.tsv jar names.tiny [...]" }
+        compileStructureRules(Path.of(args[1]), args.drop(2).chunked(2).map { Path.of(it[0]) to Path.of(it[1]) },
+            onlyMapped = args[0] == "--compile-seeded-structures")
         return
     }
     require(args.size >= 3) { "Usage: Devil rules.tsv output-directory version=jar [...]" }

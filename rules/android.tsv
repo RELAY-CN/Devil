@@ -2,6 +2,7 @@
 # Android 空实现可能与无关桌面方法同构，因此不加载桌面结构规则。
 @include	common.tsv
 @include	rudp.tsv
+@structure	android-structures.tsv
 # 原版 Android 缺少 short/int/float 类型标签，以解析失败消息和精确签名确认。
 m	UnitConfig	getShort	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Short;)Ljava/lang/Short;	: Not a static integer:\u0020
 m	UnitConfig	getInt	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Integer;)Ljava/lang/Integer;	: Not a static integer:\u0020

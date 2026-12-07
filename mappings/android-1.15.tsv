@@ -2,7 +2,7 @@
 stable	owner	method	descriptor	evidence
 ACKSegment.getType	a/a/a/a	a	()Ljava/lang/String;	bytecode
 DATSegment.getBytes	a/a/a/b	c	()[B	bytecode
-DATSegment.getLength	a/a/a/b	b	()I	override
+DATSegment.getLength	a/a/a/b	b	()I	structure
 DATSegment.getType	a/a/a/b	a	()Ljava/lang/String;	bytecode
 DATSegment.parseBytes	a/a/a/b	a	([BII)V	bytecode
 EAKSegment.getBytes	a/a/a/c	c	()[B	bytecode
@@ -10,7 +10,7 @@ EAKSegment.getType	a/a/a/c	a	()Ljava/lang/String;	bytecode
 EAKSegment.parseBytes	a/a/a/c	a	([BII)V	bytecode
 FINSegment.getType	a/a/a/d	a	()Ljava/lang/String;	bytecode
 GameEngine.getMapLevel	com/corrodinggames/rts/gameFramework/k	j	(Ljava/lang/String;)Ljava/lang/Integer;	anchor
-GameEngine.initialize	com/corrodinggames/rts/gameFramework/k	a	(Landroid/content/Context;)V	override
+GameEngine.initialize	com/corrodinggames/rts/gameFramework/k	a	(Landroid/content/Context;)V	structure
 GameEngine.printMemoryUsage	com/corrodinggames/rts/gameFramework/k	ag	()V	anchor
 GameEngine.reportProblem	com/corrodinggames/rts/gameFramework/k	l	(Ljava/lang/String;)V	anchor
 GameEngine.setRunning	com/corrodinggames/rts/gameFramework/k	A	()V	anchor
@@ -58,6 +58,9 @@ NetworkEngine.updateNamesOfAI	com/corrodinggames/rts/gameFramework/j/ae	B	()Z	an
 OutputNetStream.endBlock	com/corrodinggames/rts/gameFramework/j/bg	e	(Ljava/lang/String;)V	anchor
 RSTSegment.getType	a/a/a/f	a	()Ljava/lang/String;	bytecode
 RWGameEngine.initialize	com/corrodinggames/rts/game/i	a	(Landroid/content/Context;)V	anchor
+ReliableSocket.receiveData	a/a/h	b	([BI)I	structure
+ReliableSocket.sendData([BI)V	a/a/h	a	([BI)V	structure
+ReliableSocket.sendData([BIZ)V	a/a/h	a	([BIZ)V	structure
 ReliableSocketProfile.checkValue	a/a/r	a	(Ljava/lang/String;III)V	anchor
 ReliableSocketProfile.configure	a/a/r	a	(IIIIIIIIIII)V	bytecode
 ReplayEngine.startRecording	com/corrodinggames/rts/gameFramework/bp	c	(Ljava/lang/String;)V	anchor
@@ -86,4 +89,13 @@ UnitConfig.getTimeValue	com/corrodinggames/rts/gameFramework/utility/ae	a	(Ljava
 UnitConfig.parseTime	com/corrodinggames/rts/gameFramework/utility/ae	a	(Ljava/lang/String;ZLjava/lang/String;Ljava/lang/String;)F	anchor
 UnitConfig.readConfig	com/corrodinggames/rts/gameFramework/utility/ae	a	(Ljava/io/BufferedReader;)V	anchor
 UnitConfig.validateUsedKeys	com/corrodinggames/rts/gameFramework/utility/ae	a	()V	anchor
-com/corrodinggames/rts/gameFramework/j/bk.endBlock	com/corrodinggames/rts/gameFramework/j/bk	e	(Ljava/lang/String;)V	override
+com/corrodinggames/rts/gameFramework/j/bk.endBlock	com/corrodinggames/rts/gameFramework/j/bk	e	(Ljava/lang/String;)V	structure
+net/rudp/ReliableSocketInputStream.fillBuffer	a/a/p	a	()I	structure
+net/rudp/impl/Timer.cancel	a/a/a/i	d	()V	structure
+net/rudp/impl/Timer.isIdle	a/a/a/i	b	()Z	structure
+net/rudp/impl/Timer.isScheduled	a/a/a/i	f	()Z	structure
+net/rudp/impl/Timer.reset	a/a/a/i	c	()V	structure
+net/rudp/impl/Timer.schedule(J)V	a/a/a/i	a	(J)V	structure
+net/rudp/impl/Timer.schedule(JJ)V	a/a/a/i	a	(JJ)V	structure
+net/rudp/impl/Timer.start	a/a/a/i	a	()V	structure
+net/rudp/impl/Timer.terminate	a/a/a/i	e	()V	structure
