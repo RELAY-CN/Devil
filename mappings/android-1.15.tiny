@@ -2,13 +2,16 @@ tiny	2	0	official	named
 c	a/a/a/a	net/rudp/impl/ACKSegment
 	m	()Ljava/lang/String;	a	getType
 c	a/a/a/b	net/rudp/impl/DATSegment
+	f	[B	a	data
 	m	()[B	c	getBytes
+	m	()I	b	getLength
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
 		p	1		buffer
 		p	2		offset
 		p	3		length
 c	a/a/a/c	net/rudp/impl/EAKSegment
+	f	[I	a	ackedSequences
 	m	()[B	c	getBytes
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
@@ -86,6 +89,7 @@ c	com/corrodinggames/rts/game/i	com/corrodinggames/rts/game/RWGameEngine
 c	a/a/h	net/rudp/ReliableSocket
 c	a/a/r	net/rudp/ReliableSocketProfile
 	f	I	j	cumulativeAckTimeout
+	f	La/a/r;	a	defaultProfile
 	f	I	g	maxAutoReset
 	f	I	e	maxCumulativeAcks
 	f	I	f	maxOutOfSequence
@@ -114,6 +118,17 @@ c	com/corrodinggames/rts/gameFramework/bp	com/corrodinggames/rts/gameFramework/R
 	m	(Ljava/lang/String;Ljava/io/File;)Z	a	startReplayingFile
 	m	()V	f	updateReplay
 c	a/a/a/g	net/rudp/impl/SYNSegment
+	f	I	d	cumulativeAckTimeout
+	f	I	i	maxAutoReset
+	f	I	g	maxCumulativeAcks
+	f	I	h	maxOutOfSequence
+	f	I	a	maxOutstandingSegs
+	f	I	f	maxRetrans
+	f	I	b	maxSegmentSize
+	f	I	e	nullSegmentTimeout
+	f	I	m	optionFlags
+	f	I	l	protocolVersion
+	f	I	c	retransmissionTimeout
 	m	()[B	c	getBytes
 	m	()Ljava/lang/String;	a	getType
 	m	([BII)V	a	parseBytes
@@ -124,8 +139,11 @@ c	a/a/a/h	net/rudp/impl/Segment
 	f	I	c	ackNumber
 	f	I	a	flags
 	f	I	b	headerLength
+	f	I	k	retransmissionCount
 	f	I	j	sequenceNumber
+	m	()I	d	getAck
 	m	()[B	c	getBytes
+	m	()I	b	getLength
 	m	()Ljava/lang/String;	a	getType
 	m	(III)V	a	initializeHeader
 		p	1		flags

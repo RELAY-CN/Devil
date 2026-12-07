@@ -1308,6 +1308,7 @@ c	a/a/a/h	net/rudp/impl/Segment
 	m	(I)V	a	setAck
 		p	1		ackNumber
 	m	(I)V	b	setRetransmissionCount
+		p	1		retransmissionCount
 	m	()Ljava/lang/String;	toString	toString
 c	com/corrodinggames/rts/java/e	com/corrodinggames/rts/java/SlickRenderer
 	f	Lorg/newdawn/slick/Color;	d	clearColorTemp

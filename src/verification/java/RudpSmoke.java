@@ -11,6 +11,10 @@ public class RudpSmoke {
     }
 
     public static void main(String[] args) throws Exception {
+        require(args.length == 1 || args.length == 2 && args[1].equals("--android-fields"),
+                "Usage: RudpSmoke named.jar [--android-fields]");
+        // Android 原包已删除这些访问器；显式验证其实际字段接口，缺名仍会失败。
+        boolean androidFields = args.length == 2;
         try (var loader = new URLClassLoader(new java.net.URL[]{Path.of(args[0]).toUri().toURL()},
                 ClassLoader.getPlatformClassLoader())) {
             var segment = loader.loadClass("net.rudp.impl.Segment");
@@ -35,22 +39,25 @@ public class RudpSmoke {
                 require(parsed.getClass().getName().equals("net.rudp.impl." + tag + "Segment"), tag + " class");
                 require(tag.equals(getType.invoke(parsed)), tag + " getType dispatch");
                 require(Arrays.equals(wire, (byte[]) getBytes.invoke(parsed)), tag + " roundtrip");
-                require((int) segment.getMethod("getSequenceNumber").invoke(parsed) == 42, tag + " sequence");
+                require((int) read(segment, parsed, "sequenceNumber", "getSequenceNumber", androidFields) == 42,
+                        tag + " sequence");
                 require((int) segment.getMethod("getLength").invoke(parsed) == length, tag + " length dispatch");
                 int expectedAck = (flags[index] & 0x40) == 0 ? -1 : 17;
                 require((int) segment.getMethod("getAck").invoke(parsed) == expectedAck, tag + " optional ACK");
-                require((int) segment.getMethod("getRetransmissionCount").invoke(parsed) == 0,
+                require((int) read(segment, parsed, "retransmissionCount", "getRetransmissionCount", androidFields) == 0,
                         tag + " initial retries");
-                segment.getMethod("setRetransmissionCount", int.class).invoke(parsed, 3);
-                require((int) segment.getMethod("getRetransmissionCount").invoke(parsed) == 3, tag + " retries");
                 var retries = segment.getDeclaredField("retransmissionCount");
                 retries.setAccessible(true);
+                if (androidFields) retries.setInt(parsed, 3);
+                else segment.getMethod("setRetransmissionCount", int.class).invoke(parsed, 3);
+                require((int) read(segment, parsed, "retransmissionCount", "getRetransmissionCount", androidFields) == 3,
+                        tag + " retries");
                 require(retries.getInt(parsed) == 3, tag + " retry field");
                 require(Arrays.equals(wire, (byte[]) getBytes.invoke(parsed)), tag + " retries stay off wire");
                 if (tag.equals("DAT") || tag.equals("EAK")) {
                     String fieldName = tag.equals("DAT") ? "data" : "ackedSequences";
                     String getter = tag.equals("DAT") ? "getData" : "getAckedSequences";
-                    var payload = parsed.getClass().getMethod(getter).invoke(parsed);
+                    var payload = read(parsed.getClass(), parsed, fieldName, getter, androidFields);
                     var field = parsed.getClass().getDeclaredField(fieldName);
                     field.setAccessible(true);
                     require(field.get(parsed) == payload, tag + " payload field");
@@ -75,6 +82,11 @@ public class RudpSmoke {
                 require(error.getCause().getMessage().contains("Invalid segment"), "Invalid packet error");
             }
             var profile = loader.loadClass("net.rudp.ReliableSocketProfile");
+            var defaultProfile = profile.getDeclaredField("defaultProfile").get(null);
+            require(profile.isInstance(defaultProfile), "Default profile instance");
+            // 各版本默认协议参数不同，静态默认配置应与该版本无参构造一致。
+            require(profile.getConstructor().newInstance().toString().equals(defaultProfile.toString()),
+                    "Default profile matches default constructor");
             Class<?>[] signature = new Class<?>[11];
             Arrays.fill(signature, int.class);
             Object[] values = {16, 17, 300, 18, 5, 4, 3, 2, 1000, 700, 400};
@@ -88,7 +100,8 @@ public class RudpSmoke {
                 require(field.getInt(configured) == (int) values[index], "Profile " + names[index]);
                 if (index >= 2) {
                     String getter = "get" + Character.toUpperCase(names[index].charAt(0)) + names[index].substring(1);
-                    require(values[index].equals(profile.getMethod(getter).invoke(configured)), "Profile " + getter);
+                    require(values[index].equals(read(profile, configured, names[index], getter, androidFields)),
+                            "Profile " + getter);
                 }
             }
             // 构造端与解析端使用不同断言，避免对称的字段错位仅靠往返检查漏过。
@@ -100,18 +113,21 @@ public class RudpSmoke {
                     1, 44, 2, (byte) 188, 1, (byte) 144, 3, (byte) 232, 5, 4, 3, 2, 0, 0};
             require(Arrays.equals(expectedSyn, (byte[]) getBytes.invoke(handshake)), "SYN constructor wire layout");
             var receivedSyn = expectedSyn.clone();
-            // 偏移6的未命名字段与版本取不同值，防止protocolVersion误绑仍通过。
+            // 选项与版本取不同值，防止 protocolVersion 和 optionFlags 对调仍通过。
             receivedSyn[6] = 7;
             var decoded = parse(parse, receivedSyn);
             var protocolVersion = syn.getDeclaredField("protocolVersion");
             protocolVersion.setAccessible(true);
             require(protocolVersion.getInt(decoded) == 1, "SYN protocol version");
+            var optionFlags = syn.getDeclaredField("optionFlags");
+            optionFlags.setAccessible(true);
+            require(optionFlags.getInt(decoded) == 7, "SYN option flags at byte 6");
             for (int index = 2; index < names.length; index++) {
                 String getter = "get" + Character.toUpperCase(names[index].charAt(0)) + names[index].substring(1);
                 var field = syn.getDeclaredField(names[index]);
                 field.setAccessible(true);
                 require(field.getInt(decoded) == (int) values[index], "SYN " + names[index]);
-                require(values[index].equals(syn.getMethod(getter).invoke(decoded)), "SYN " + getter);
+                require(values[index].equals(read(syn, decoded, names[index], getter, androidFields)), "SYN " + getter);
             }
             var invalidVersion = expectedSyn.clone();
             invalidVersion[4] = 0x20;
@@ -126,17 +142,29 @@ public class RudpSmoke {
             var packet = dat.getConstructor(int.class, int.class, byte[].class, int.class, int.class)
                     .newInstance(42, 17, source, 1, 2);
             source[1] = 99;
-            require(Arrays.equals(new byte[]{2, 3}, (byte[]) dat.getMethod("getData").invoke(packet)),
+            require(Arrays.equals(new byte[]{2, 3}, (byte[]) read(dat, packet, "data", "getData", androidFields)),
                     "DAT slice copy");
             var eak = loader.loadClass("net.rudp.impl.EAKSegment");
             var acknowledgments = eak.getConstructor(int.class, int.class, int[].class)
                     .newInstance(42, 17, new int[]{128, 254});
             var decodedEak = parse(parse, (byte[]) getBytes.invoke(acknowledgments));
-            require(Arrays.equals(new int[]{128, 254}, (int[]) eak.getMethod("getAckedSequences").invoke(decodedEak)),
+            require(Arrays.equals(new int[]{128, 254},
+                    (int[]) read(eak, decodedEak, "ackedSequences", "getAckedSequences", androidFields)),
                     "EAK unsigned sequences");
             System.out.println("Verified seven RUDP segments, accessors, retransmission state, DAT/EAK payloads, "
-                    + "profile fields/getters and SYN wire parameters/version validation: " + args[0]);
+                    + "profile fields/getters and SYN wire parameters/version validation ("
+                    + (androidFields ? "Android fields" : "desktop accessors") + "): " + args[0]);
         }
+    }
+
+    private static Object read(Class<?> type, Object instance, String fieldName, String getter, boolean androidFields)
+            throws Exception {
+        if (!androidFields) return type.getMethod(getter).invoke(instance);
+        require(Arrays.stream(type.getMethods()).noneMatch(method -> method.getName().equals(getter)),
+                "Android accessor unexpectedly present: " + getter);
+        var field = type.getDeclaredField(fieldName);
+        field.setAccessible(true);
+        return field.get(instance);
     }
 
     private static Object parse(Method method, byte[] bytes) throws Exception {

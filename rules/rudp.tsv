@@ -4,4 +4,5 @@ c	ReliableSocket	net/rudp/ReliableSocket	ReliableSocket-Closing	Socket input is 
 c	ReliableSocketProfile	net/rudp/ReliableSocketProfile	IOException on ReliableSocketProfile default:	maxSendQueueSize	maxRecvQueueSize
 m	Segment	parse	([BII)Lrudp;|([BI)Lrudp;	Invalid segment	Invalid segment:
 m	ReliableSocketProfile	checkValue	(Ljava/lang/String;III)V	 out of range
+f	ReliableSocketProfile	defaultProfile	L@ReliableSocketProfile;
 @rudp

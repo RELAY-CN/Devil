@@ -2,6 +2,7 @@
 stable	owner	method	descriptor	evidence
 ACKSegment.getType	a/a/a/a	a	()Ljava/lang/String;	bytecode
 DATSegment.getBytes	a/a/a/b	c	()[B	bytecode
+DATSegment.getLength	a/a/a/b	b	()I	override
 DATSegment.getType	a/a/a/b	a	()Ljava/lang/String;	bytecode
 DATSegment.parseBytes	a/a/a/b	a	([BII)V	bytecode
 EAKSegment.getBytes	a/a/a/c	c	()[B	bytecode
@@ -65,7 +66,9 @@ ReplayEngine.updateReplay	com/corrodinggames/rts/gameFramework/bp	f	()V	anchor
 SYNSegment.getBytes	a/a/a/g	c	()[B	bytecode
 SYNSegment.getType	a/a/a/g	a	()Ljava/lang/String;	bytecode
 SYNSegment.parseBytes	a/a/a/g	a	([BII)V	bytecode
+Segment.getAck	a/a/a/h	d	()I	bytecode
 Segment.getBytes	a/a/a/h	c	()[B	bytecode
+Segment.getLength	a/a/a/h	b	()I	bytecode
 Segment.getType	a/a/a/h	a	()Ljava/lang/String;	bytecode
 Segment.initializeHeader	a/a/a/h	a	(III)V	bytecode
 Segment.parse	a/a/a/h	a	([BI)La/a/a/h;	anchor

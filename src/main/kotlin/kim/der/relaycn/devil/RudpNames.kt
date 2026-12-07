@@ -86,4 +86,82 @@ internal fun addRudpNames(classes: List<ClassNode>, names: NamedMappings) {
     }
     assignFields("ReliableSocketProfile", configure, slots)
     names.method("ReliableSocketProfile", "configure", configure, "bytecode", slots)
+
+    fun namedField(alias: String, name: String): FieldNode {
+        val type = names.owner(alias)
+        val key = names.fieldNames().entries.single { it.key.owner == type.name && it.value == name }.key
+        return type.fields.single { it.name == key.name && it.desc == key.desc }
+    }
+    fun getter(alias: String, fieldName: String, methodName: String) {
+        val type = names.owner(alias)
+        val field = namedField(alias, fieldName)
+        // Android 会内联访问器；仅给仍存在的直接字段读取命名，不创造声明。
+        val matches = type.methods.filter { method ->
+            val code = method.instructions.filter { it.opcode >= 0 }
+            method.desc == "()${field.desc}" && code.size == 3 &&
+                (code[0] as? VarInsnNode)?.let { it.opcode == ALOAD && it.`var` == 0 } == true &&
+                (code[1] as? FieldInsnNode)?.let {
+                    it.opcode == GETFIELD && it.owner == type.name && it.name == field.name && it.desc == field.desc
+                } == true && code[2].opcode == if (field.desc == "I") IRETURN else ARETURN
+        }
+        check(matches.size <= 1) { "$alias.$methodName: ambiguous field getter" }
+        matches.singleOrNull()?.let { names.method(alias, methodName, it, "bytecode") }
+    }
+    getter("Segment", "headerLength", "getLength")
+    getter("Segment", "sequenceNumber", "getSequenceNumber")
+    val flags = namedField("Segment", "flags")
+    val ackNumber = namedField("Segment", "ackNumber")
+    val getAck = segment.methods.one("Segment.getAck") { method ->
+        val code = method.instructions.filter { it.opcode >= 0 }
+        val reads = code.filterIsInstance<FieldInsnNode>()
+        method.desc == "()I" && reads.size == 2 && reads.all { it.opcode == GETFIELD && it.owner == segment.name } &&
+            reads.map { it.name }.toSet() == setOf(flags.name, ackNumber.name) &&
+            code.any { it.opcode == IAND } && code.any { it.opcode == ICONST_M1 } &&
+            code.any { it is IntInsnNode && it.operand == 0x40 }
+    }
+    names.method("Segment", "getAck", getAck, "bytecode")
+    // 四个线上头字段之外的唯一整数是重传计数；socket 重传路径递增它，序列化不读取它。
+    val headerFields = names.fieldNames().keys.filter { it.owner == segment.name }.map { it.name }.toSet()
+    val retries = segment.fields.one("Segment.retransmissionCount") { it.desc == "I" && it.name !in headerFields }
+    names.field("Segment", "retransmissionCount", retries)
+    getter("Segment", "retransmissionCount", "getRetransmissionCount")
+    segment.methods.filter { method ->
+        val code = method.instructions.filter { it.opcode >= 0 }
+        method.desc == "(I)V" && code.size == 4 &&
+            (code[0] as? VarInsnNode)?.let { it.opcode == ALOAD && it.`var` == 0 } == true &&
+            (code[1] as? VarInsnNode)?.let { it.opcode == ILOAD && it.`var` == 1 } == true &&
+            (code[2] as? FieldInsnNode)?.let {
+                it.opcode == PUTFIELD && it.owner == segment.name && it.name == retries.name && it.desc == "I"
+            } == true && code[3].opcode == RETURN
+    }.also { check(it.size <= 1) { "Segment.setRetransmissionCount: ambiguous setter" } }.singleOrNull()?.let {
+        names.method("Segment", "setRetransmissionCount", it, "bytecode", mapOf(1 to "retransmissionCount"))
+    }
+
+    val syn = names.owner("SYNSegment")
+    val synInit = syn.methods.one("SYNSegment constructor") { it.name == "<init>" && it.desc == "(IIIIIIIIII)V" }
+    val synParameters = listOf("maxOutstandingSegs", "maxSegmentSize", "retransmissionTimeout", "cumulativeAckTimeout",
+        "nullSegmentTimeout", "maxRetrans", "maxCumulativeAcks", "maxOutOfSequence", "maxAutoReset")
+    assignFields("SYNSegment", synInit, synParameters.mapIndexed { index, name -> index + 2 to name }.toMap())
+    val synParse = syn.methods.single { it.name == parse.name && it.desc == parse.desc }
+    val versionWrite = synParse.instructions.filter { it.opcode >= 0 }.windowed(3).one("SYN version high nibble") {
+        it[0].opcode == ICONST_4 && it[1].opcode == IUSHR &&
+            (it[2] as? FieldInsnNode)?.let { field ->
+                field.opcode == PUTFIELD && field.owner == syn.name && field.desc == "I"
+            } == true
+    }.last() as FieldInsnNode
+    names.field("SYNSegment", "protocolVersion", syn.fields.single { it.name == versionWrite.name })
+    val synFields = names.fieldNames().keys.filter { it.owner == syn.name }.map { it.name }.toSet()
+    names.field("SYNSegment", "optionFlags", syn.fields.one("SYN option flags at byte 6") {
+        it.desc == "I" && it.name !in synFields
+    })
+    for (alias in listOf("SYNSegment", "ReliableSocketProfile")) {
+        for (parameter in parameters) {
+            if (alias == "SYNSegment" && parameter !in synParameters) continue
+            getter(alias, parameter, "get" + parameter.replaceFirstChar { it.uppercase() })
+        }
+    }
+    for ((alias, fieldName, desc) in listOf(Triple("DATSegment", "data", "[B"), Triple("EAKSegment", "ackedSequences", "[I"))) {
+        names.field(alias, fieldName, names.owner(alias).fields.one("$alias.$fieldName") { it.desc == desc })
+        getter(alias, fieldName, "get" + fieldName.replaceFirstChar { it.uppercase() })
+    }
 }
