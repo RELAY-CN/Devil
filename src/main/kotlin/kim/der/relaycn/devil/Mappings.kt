@@ -16,6 +16,16 @@ private val descriptorType = Regex("Lcom/corrodinggames/[^;]+;")
 
 private fun hash(bytes: ByteArray) = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes))
 
+/**
+ * 读取游戏与 RUDP 类，并计算不依赖 ZIP 时间戳的内容身份。
+ *
+ * 仅选择 com/corrodinggames/ 和 a/a/ 下的 class，按条目名排序；函数负责关闭 JAR 和条目流。
+ * 解析失败直接传播，不返回不完整类集合。
+ *
+ * @param jar 包含 JVM class 的 JAR，APK/DEX 须先转换
+ * @return 类节点与由类路径、类内容摘要组成的 SHA-256
+ * @throws java.io.IOException JAR 打开或读取失败
+ */
 internal fun readGameClasses(jar: Path): GameClasses = JarFile(jar.toFile()).use { input ->
     val digest = MessageDigest.getInstance("SHA-256")
     val nodes = input.entries().asSequence()
@@ -58,6 +68,19 @@ private fun fingerprints(classes: List<ClassNode>) = classes.flatMap { node ->
     }
 }
 
+/**
+ * 生成跨版本映射，或从 JAR/Tiny 样本编译结构规则。
+ *
+ * 映射模式先校验所有版本及稳定名冲突，再逐个写 TSV、Tiny、coverage 和 context 文件。
+ * 文件写入不是整批事务，I/O 失败时可能已写出部分产物。结构模式由首个选项选择，
+ * --compile-seeded-structures 仅输出已命名声明的规则，但未命名声明仍参与歧义判断。
+ *
+ * @param args 映射模式为 rules.tsv、输出目录、一个或多个 version=jar；
+ * 结构模式为 --compile-structures 或 --compile-seeded-structures、输出 TSV、成对的 JAR 与 Tiny 路径
+ * @throws IllegalArgumentException 参数、规则或输入类集合不符合要求
+ * @throws IllegalStateException 规则不能唯一匹配，或稳定名称冲突
+ * @throws java.io.IOException 输入读取或产物写入失败
+ */
 fun main(args: Array<String>) {
     if (args.firstOrNull() in setOf("--compile-structures", "--compile-seeded-structures")) {
         require(args.size >= 4 && args.size % 2 == 0) { "Usage: Devil ${args[0]} output.tsv jar names.tiny [...]" }
