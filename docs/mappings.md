@@ -80,7 +80,7 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 当前 1.15 游戏部分仍有 32 个类、103 个方法、522 个字段未达到可读命名标准。桌面三版 RUDP 的统计范围内声明均已有映射；覆盖表仍排除 `PendingClientSocket`、`pendingClients`、`sendPendingAcks` 和 `in`，因为保守筛选会剔除含 `pending` 或过短的名称。空实现、仅序列化或写入而没有可区分消费的状态、缺少来源的碰撞类型和反射依赖的名称继续保留。以上统计不是对已具名成员语义准确性的保证。
 
-原版 Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 324 / 1,609（20.14%）、2,595 / 9,355（27.74%）、4,360 / 10,787（40.42%）。输入 APK 的 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e`，由 dex2jar 2.4 转换后生成 `mappings/android-1.15.*`。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别；时间读取使用两个平台共有的错误消息。
+原版 Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 351 / 1,609（21.81%）、2,776 / 9,355（29.67%）、4,456 / 10,787（41.31%）。输入 APK 的 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e`，由 dex2jar 2.4 转换后生成 `mappings/android-1.15.*`。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别；时间读取使用两个平台共有的错误消息。
 
 Android 不加载桌面结构规则：优化后的空方法可能同构，例如 `showLeaderboardSettingsWindow()` 会被桌面规则误认为 `pong`。跨平台候选也可能受内联或职责合并影响，统计历史类与统计管理器已有实际误匹配，未将这些候选直接写入规则。Android 覆盖率尚未达到桌面门槛，不能把桌面验证结果推广到 APK。
 
@@ -95,6 +95,12 @@ Android 后续批次新增 1,535 个名称（72 类、576 方法、887 字段）
 - 网络与单位：流按原始读写布局、压缩块及版本分支确认；`Packet.sendDelayMillis` 直接传给 `Thread.sleep`，`sendTwice` 控制 RUDP 额外发送。单位和地图名称核对配置及实际消费，图块步长为 `tileStrideX/tileStrideY`。
 - 对象引用：原始日志分别标明 `dead` 与 `deleted`，对象移除后设置后者；`writeAliveUnit` 同时过滤两种状态，`writeExistingUnit` 只过滤已删除对象，二进制与调试输出的真实 override 同步命名。`GameObject` 和 `writeExistingGameObject` 另有原始日志直接支持。
 - RUDP：Socket 状态、收发队列、ACK、重传与监听器按生产消费链确认。当前可读类、方法、字段分别为 26 / 28、148 / 149、107 / 112；其中保守覆盖筛选仍会排除已命名的 `PendingClientSocket`、`pendingClients` 和 `in`。
+
+对象与回放批次再补充 308 个名称（27 类、181 方法、100 字段），独立结构规则增至 2,028 条；相对 `327feee` 的既有名称保持，候选外新增、缺失和旧名变化均为零：
+
+- 对象：`Unit`、`OrderableUnit`、`Team` 由原始日志、读写入口及实际队伍、路径和生命值消费确认；`read/write` 沿真实继承关系同步到声明，避免拆分虚方法名称。
+- 配置：补全逻辑表达式、标签集合、普通与动态多语言文本、动作列表和配置异常。`getRequiredRawString` 允许动态表达式；`isSubsetOf(first, second)` 检查第一个集合是否为第二个集合的子集。标签归一化、去重、集合方向、增删、非法单标签及网络序列化均有真实运行断言。
+- 连接与回放：收发线程分别设置 `receiveEnded/sendEnded`，两者都结束才关闭 socket；队列按生产和消费路径命名。回放 writer 的 `lastWrittenCommandFrame` 只在命令块写完后更新，校验块不更新；回放模式、命令计数与存档入口也核对实际调用。
 
 本批已纳入调查所得且证据充分的候选；尚未逐项核验全部剩余 Android 声明，不能把本批收口解释为已证明没有更多可补名称。无消费状态、缺失访问器、空实现和跨平台职责合并继续保留。
 
@@ -215,6 +221,7 @@ Android 重建后使用显式字段模式。此模式检查被优化删除的访
 ```shell
 java src/verification/java/RudpSmoke.java android-1.15-named.jar --android-fields
 java src/verification/java/RudpRuntimeSmoke.java android-1.15-named.jar
+java src/verification/java/AndroidTagsSmoke.java android-1.15-named.jar
 ```
 
 `RudpRuntimeSmoke` 验证 Timer 的调度状态、守护线程回调与终止，以及输入/输出流的缓存和失败路径；仅打开并关闭本地未连接 UDP socket。Android 规则复现和全标识改名检查入口为 `VerifyAndroidKt`，先运行 `gradle verificationClasses installDist`，再执行（Windows classpath 分隔符为 `;`，其他平台改为 `:`）：
@@ -223,7 +230,7 @@ java src/verification/java/RudpRuntimeSmoke.java android-1.15-named.jar
 java -cp "build/classes/kotlin/verification;build/install/Devil/lib/*" kim.der.relaycn.devil.verification.VerifyAndroidKt android-1.15.jar build/tmp/verifyAndroid
 ```
 
-本批执行了上述 Android 检查、三版桌面完整回归、四版协议 smoke 和逆映射。1,637 个 Android 类全部改名并重排后恢复 1,725 个具名声明；四版合计 44,377 个方法体逆映射差异为零。另实际调用具名网络流验证可空字符串与整数、长度前缀字节数组、嵌套 GZIP 块、包类型及发送延迟；Timer 与缓存流行为测试也再次通过。
+此前批次执行了三版桌面完整回归。本次对象与回放批次重新执行 Android 独立检查、四版协议 smoke 和逆映射；1,637 个 Android 类全部改名并重排后恢复 2,033 个具名声明，四版合计 44,377 个方法体逆映射差异为零。另实际调用具名网络流验证可空字符串与整数、长度前缀字节数组、嵌套 GZIP 块、包类型及发送延迟；Timer、缓存流与标签行为测试也通过。
 
 配置运行测试在构造 `UnitConfig` 时因缺少 `android.graphics.PointF` 失败，未计为通过；配置名称由静态数据流及映射回归核验。Canvas、音频和 GLES 未在 Android 设备运行，独立审查仅覆盖定向抽查，完整游戏与所有新增名称的逐项语义验收未执行。
 
