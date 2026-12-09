@@ -730,6 +730,65 @@ c	com/corrodinggames/rts/game/units/custom/cg	com/corrodinggames/rts/game/units/
 c	com/corrodinggames/rts/game/units/custom/ch	com/corrodinggames/rts/game/units/custom/UnitConfigException
 	f	Ljava/lang/String;	c	section
 	f	Ljava/lang/String;	d	key
+c	com/corrodinggames/rts/game/units/custom/d/a	com/corrodinggames/rts/game/units/custom/price/AbstractPrice
+	m	(Lcom/corrodinggames/rts/game/units/ce;)V	a	pay
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	pay
+	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	b	canAfford
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)Z	b	canAfford
+	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	c	payIfCanAfford
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)Z	c	payIfCanAfford
+c	com/corrodinggames/rts/game/units/custom/d/b	com/corrodinggames/rts/game/units/custom/price/CustomPrice
+	f	I	b	credits
+	f	F	c	energy
+	f	F	d	hp
+	f	F	e	shield
+	f	I	f	ammo
+	f	Lcom/corrodinggames/rts/game/units/custom/e/f;	k	customResources
+	m	(Lcom/corrodinggames/rts/game/units/ce;)V	a	pay
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	pay
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/d/b;	a	parse
+	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	b	canAfford
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)Z	b	canAfford
+c	com/corrodinggames/rts/game/units/custom/d/c	com/corrodinggames/rts/game/units/custom/price/DynamicResourcePrice
+	m	(Lcom/corrodinggames/rts/game/units/ce;)V	a	pay
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	pay
+	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	b	canAfford
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)Z	b	canAfford
+c	com/corrodinggames/rts/game/units/custom/e/a	com/corrodinggames/rts/game/units/custom/resources/CustomResource
+	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	D	CREDITS
+	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	E	ENERGY
+	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	F	AMMO
+	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	G	HEALTH
+	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	H	SHIELD
+	f	Ljava/lang/String;	b	name
+	f	Z	t	isGlobal
+	f	Z	u	isBuiltIn
+	m	()Z	a	isBuiltIn
+	m	(Lcom/corrodinggames/rts/game/units/ce;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	setAmount
+	m	()Z	b	isGlobal
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	b	addAmount
+c	com/corrodinggames/rts/game/units/custom/e/a/a	com/corrodinggames/rts/game/units/custom/resources/builtIn/BuiltInResource
+c	com/corrodinggames/rts/game/units/custom/e/a/b	com/corrodinggames/rts/game/units/custom/resources/builtIn/BuiltInResourceAmmo
+	m	(Lcom/corrodinggames/rts/game/units/ce;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	setAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	b	addAmount
+c	com/corrodinggames/rts/game/units/custom/e/a/c	com/corrodinggames/rts/game/units/custom/resources/builtIn/BuiltInResourceCredits
+	m	(Lcom/corrodinggames/rts/game/units/ce;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	setAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	b	addAmount
+c	com/corrodinggames/rts/game/units/custom/e/a/d	com/corrodinggames/rts/game/units/custom/resources/builtIn/BuiltInResourceEnergy
+	m	(Lcom/corrodinggames/rts/game/units/ce;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	setAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	b	addAmount
+c	com/corrodinggames/rts/game/units/custom/e/a/e	com/corrodinggames/rts/game/units/custom/resources/builtIn/BuiltInResourceHp
+	m	(Lcom/corrodinggames/rts/game/units/ce;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	setAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	b	addAmount
+c	com/corrodinggames/rts/game/units/custom/e/a/f	com/corrodinggames/rts/game/units/custom/resources/builtIn/BuiltInResourceShield
+	m	(Lcom/corrodinggames/rts/game/units/ce;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	setAmount
+	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	b	addAmount
 c	com/corrodinggames/rts/game/units/custom/e/d	com/corrodinggames/rts/game/units/custom/resources/ResourceReference
 	f	Z	C	iconImageUseInText
 	f	F	c	priority
@@ -748,6 +807,16 @@ c	com/corrodinggames/rts/game/units/custom/e/d	com/corrodinggames/rts/game/units
 	f	Z	x	displayTextAppendResourceWithGap
 	f	Z	y	appendResourceInHUD_whenThisZero
 	f	Ljava/lang/String;	z	equivalentGlobalResourceForAI
+c	com/corrodinggames/rts/game/units/custom/e/e	com/corrodinggames/rts/game/units/custom/resources/StoredResource
+	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	a	resource
+	f	D	b	amount
+c	com/corrodinggames/rts/game/units/custom/e/f	com/corrodinggames/rts/game/units/custom/resources/StoredResources
+	f	Lcom/corrodinggames/rts/game/units/custom/e/f;	a	EMPTY
+	f	Lcom/corrodinggames/rts/gameFramework/utility/p;	b	values
+	f	Z	c	locked
+	m	(Lcom/corrodinggames/rts/game/units/custom/e/a;)D	a	getAmount
+	m	(Lcom/corrodinggames/rts/game/units/custom/e/a;D)V	a	setAmount
+	m	(Lcom/corrodinggames/rts/game/units/custom/e/a;D)V	b	addAmount
 c	com/corrodinggames/rts/game/units/custom/f	com/corrodinggames/rts/game/units/custom/AnimationSet
 c	com/corrodinggames/rts/game/units/custom/g	com/corrodinggames/rts/game/units/custom/CustomTag
 	f	Ljava/lang/String;	a	name
@@ -1338,6 +1407,17 @@ c	com/corrodinggames/rts/gameFramework/e/c	com/corrodinggames/rts/gameFramework/
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	h	openAsset
 c	com/corrodinggames/rts/gameFramework/e/e	com/corrodinggames/rts/gameFramework/e/e
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	h	openAsset
+c	com/corrodinggames/rts/gameFramework/f	com/corrodinggames/rts/gameFramework/f
+	m	(F)F	a	sqrt
+	m	(FFFF)F	a	distanceSquared
+	m	(F)F	d	abs
+	m	(F)F	e	ceil
+	m	(FFF)F	e	lerp
+	m	(Ljava/lang/String;)I	k	countNewlines
+	m	(Ljava/lang/String;)Ljava/lang/String;	m	removeTrailingNewline
+	m	(Ljava/lang/String;)Ljava/lang/String;	s	unescapeXmlEntities
+	m	(Ljava/lang/String;)Ljava/lang/String;	t	parseQuotedString
+	m	(Ljava/lang/String;)Ljava/lang/String;	u	unescapeBackslashes
 c	com/corrodinggames/rts/gameFramework/f/a	com/corrodinggames/rts/gameFramework/f/a
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/gameFramework/f/a/p	com/corrodinggames/rts/gameFramework/f/a/p
@@ -2255,6 +2335,40 @@ c	com/corrodinggames/rts/gameFramework/utility/ag	com/corrodinggames/rts/gameFra
 	f	[Ljava/lang/Object;	a	items
 	f	I	b	size
 	m	(Ljava/lang/Object;)Z	a	free
+c	com/corrodinggames/rts/gameFramework/utility/ah	com/corrodinggames/rts/gameFramework/utility/FileReaderManager
+	f	Ljava/lang/Object;	a	lock
+	f	Lcom/corrodinggames/rts/gameFramework/utility/aj;	b	rwmodFileReader
+	f	Lcom/corrodinggames/rts/gameFramework/utility/ai;	c	mountFileReader
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/ai;	a	getFileReader
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/ai;	b	getMountFileReader
+	m	(Ljava/lang/String;)V	c	closeFileReader
+c	com/corrodinggames/rts/gameFramework/utility/ai	com/corrodinggames/rts/gameFramework/utility/FileReader
+c	com/corrodinggames/rts/gameFramework/utility/aj	com/corrodinggames/rts/gameFramework/utility/RwmodFileReader
+	f	Ljava/util/HashMap;	a	openZipReaders
+	m	(Ljava/lang/String;Z)Lcom/corrodinggames/rts/gameFramework/utility/al;	b	getZipFileReader
+	m	(Ljava/lang/String;)V	k	log
+	m	(Ljava/lang/String;)Z	l	isRwmodPath
+	m	(Ljava/lang/String;)V	m	closeZipFileReader
+	m	(Ljava/lang/String;)Ljava/lang/String;	n	getRwmodPath
+	m	(Ljava/lang/String;)Ljava/lang/String;	o	getPathInZip
+c	com/corrodinggames/rts/gameFramework/utility/ak	com/corrodinggames/rts/gameFramework/utility/RwmodFileReader$DelayedClose
+	f	Ljava/lang/String;	a	filePath
+	f	Lcom/corrodinggames/rts/gameFramework/utility/al;	b	zipReader
+c	com/corrodinggames/rts/gameFramework/utility/al	com/corrodinggames/rts/gameFramework/utility/ZipFileReader
+	f	Ljava/lang/String;	a	rootFolder
+	f	Ljava/lang/String;	b	zipPath
+	f	Ljava/util/zip/ZipFile;	c	zipFile
+	f	[Ljava/lang/String;	d	fileNames
+	f	Z	e	closed
+	m	()V	a	buildCache
+	m	(Ljava/io/InputStream;Ljava/nio/charset/Charset;)Ljava/util/zip/ZipFile;	a	openZipFileFromStream
+	m	(Ljava/lang/String;)V	a	log
+	m	(Ljava/lang/String;Ljava/nio/charset/Charset;)Ljava/util/zip/ZipFile;	a	openZipFileWithCharset
+	m	(Ljava/lang/String;)Z	b	isDirectory
+	m	(Ljava/lang/String;)[Ljava/lang/String;	c	listFiles
+	m	(Ljava/lang/String;)Ljava/util/zip/ZipEntry;	d	getEntry
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	e	openAssetStream
+	m	(Ljava/lang/String;)Z	f	fileExistsExact
 c	com/corrodinggames/rts/gameFramework/utility/am	com/corrodinggames/rts/gameFramework/utility/Point3F
 	f	F	a	x
 	f	F	b	y

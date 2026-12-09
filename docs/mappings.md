@@ -13,7 +13,7 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 ## 覆盖范围
 
-下列覆盖数字对应当前提交的三版映射；各批次的语义依据单独记录，重新生成后的结果以输入摘要与产物为准。
+下列覆盖数字对应当前提交的三版桌面及 Android 映射；各批次的语义依据单独记录，重新生成后的结果以输入摘要与产物为准。
 
 映射包含游戏引擎、单位、AI、地图、配置、渲染、网络、存档和回放等模块。生成器检查 `com/corrodinggames/` 与 `a/a/` 下的 JVM 类，游戏与 RUDP 分开统计。
 
@@ -80,9 +80,9 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 当前 1.15 游戏部分仍有 32 个类、103 个方法、522 个字段未达到可读命名标准。桌面三版 RUDP 的统计范围内声明均已有映射；覆盖表仍排除 `PendingClientSocket`、`pendingClients`、`sendPendingAcks` 和 `in`，因为保守筛选会剔除含 `pending` 或过短的名称。空实现、仅序列化或写入而没有可区分消费的状态、缺少来源的碰撞类型和反射依赖的名称继续保留。以上统计不是对已具名成员语义准确性的保证。
 
-Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 383 / 1,609（23.80%）、2,850 / 9,355（30.46%）、4,560 / 10,787（42.27%）。基线输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别；时间读取使用两个平台共有的错误消息。
+Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 400 / 1,609（24.86%）、2,916 / 9,355（31.17%）、4,589 / 10,787（42.54%）。本批输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 重新转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别；时间读取使用两个平台共有的错误消息。
 
-本批生成时原 APK 已不在本机，使用此前命名 JAR 逆映射后，按独立保存的原始 ASM 记录恢复访问标志和七个残留符号。恢复件全部 2,136 类、13,811 字段、15,292 方法的 ASM 转储与原始记录逐字节相同，原有 2,028 条结构规则也逐字节复现。当前 JAR SHA-256 为 `d98862dc24007f789fd2299db8f848c892d34c66b6c163ee816ed9b42bf1a968`，类内容摘要为 `701a2ae216cafe92d39480bc5f8bcef673f6a6d6724016755916d26ce7dd54c8`，已如实写入产物首行。该核验确认 ASM 记录所覆盖的字节码结构，不代表找回原 APK，也不代表恢复 JAR 与旧 JAR 的完整字节或资源相同；本批未重新执行原 APK 转换。
+上一批航点、统计与集合生成时原 APK 缺失，曾使用经独立原始 ASM 核验的逆映射恢复 JAR。本批已重新取得摘要完全相同的原 APK，并直接转换为当前输入；全部 2,136 类、13,811 字段、15,292 方法的 ASM 转储与独立原始记录逐字节相同，上一批 2,241 条结构规则也逐字节复现。当前转换 JAR SHA-256 为 `a2c8a5068df960f6be2c36eacc92bfcb68b76110447875f9e4086ea9bd1cce04`，类内容摘要为 `cad919dabc5bd99f4dc9e3ba51ea7a96db118ebfb1ece0f1986f01a889b37406`，已写入产物首行。ASM 比较覆盖声明、指令与异常表，不代表完整 APK 资源或游戏运行验收。
 
 Android 不加载桌面结构规则：优化后的空方法可能同构，例如 `showLeaderboardSettingsWindow()` 会被桌面规则误认为 `pong`。跨平台候选也可能受内联或职责合并影响，统计历史类与统计管理器已有实际误匹配，未将这些候选直接写入规则。Android 覆盖率尚未达到桌面门槛，不能把桌面验证结果推广到 APK。
 
@@ -110,7 +110,13 @@ Android 后续批次新增 1,535 个名称（72 类、576 方法、887 字段）
 - 统计与排行榜：六类击杀／损失计数与界面标签及递增路径对应，历史采样保存时间和值。`getValueAtTime` 空列表返回零，早于首项时返回首值；排行榜组编号 `allyTeamId` 来自 `Team.allyTeam`，抽象行方法沿实际继承关系同步。
 - 集合：数组、游标、修改计数、延迟操作及回收字段按真实读写确认。`UnitList.addWithoutModCount` 仍会扩容，只省略修改计数更新；列表、环形队列、字节缓冲区、对象池和统计历史已通过运行断言。
 
-本批已纳入调查所得且证据充分的候选；统计中仅写入或序列化、没有明确用途消费的状态继续保留。尚未逐项核验全部剩余 Android 声明，不能把本批收口解释为已证明没有更多可补名称。无消费状态、缺失访问器、空实现和跨平台职责合并继续保留。
+文件、资源与文本批次在原 APK 转换件上新增 113 个名称（17 类、66 方法、30 字段），其中 19 个方法来自实际重写关系。独立结构规则增至 2,349 条；相对 `b67ed77`，旧名变化、候选缺失和候选外新增均为零：
+
+- 文件与 ZIP：`FileReaderManager` 按 rwmod／SAF 路径选择后端；`RwmodFileReader` 缓存归档读取器并延迟关闭。`ZipFileReader` 的归档路径、单根目录、条目缓存、字符集打开与输入流名称由 JDK 调用和消费链确认。尚未命名的公共文件访问重写族保留原名。
+- 资源与价格：五种内置资源按构造字符串、单位／玩家余额读写确认；`StoredResources` 按资源身份保存数量，`setAmount` 覆盖、`addAmount` 累加，并拒绝锁定后的写入。静态及动态价格的 `canAfford`、`pay` 和 `payIfCanAfford` 沿真实继承关系同步；Android 的 `isBuiltIn`、`isGlobal` 分别返回不同标志，未照搬桌面混淆名对应关系。
+- 文本与数学：平方根、距离平方、绝对值、向上取整和插值按公式及调用方确认；换行计数、单个尾部换行移除、五种 XML 实体还原、引号解析和反斜杠处理按实际状态机确认。负整数时仍减一的方法未命名为 `floor`。
+
+本批已纳入调查所得且证据充分的候选；统计中仅写入或序列化、没有明确用途消费的状态继续保留。SAF 文件访问族、资源预测分支和数字文本边界仍需继续核对。尚未逐项核验全部剩余 Android 声明，不能把本批收口解释为已证明没有更多可补名称。无消费状态、缺失访问器、空实现和跨平台职责合并继续保留。
 
 统计分母包含全部游戏类（含内部类），方法排除构造器、类初始化器、synthetic 和 bridge，字段排除 synthetic。覆盖数包含新增语义名与原本保留的可读名称；短混淆名（含 `a_` 等形式）、编号名、指纹名和 `PENDING` 名不计入。匿名类仅在所属类已具名时随外部类计入。重写方法沿真实继承关系同步名称，静态和私有方法不会因此计入。
 
@@ -231,9 +237,10 @@ java src/verification/java/RudpSmoke.java android-1.15-named.jar --android-field
 java src/verification/java/RudpRuntimeSmoke.java android-1.15-named.jar
 java src/verification/java/AndroidTagsSmoke.java android-1.15-named.jar
 java src/verification/java/AndroidCollectionsSmoke.java android-1.15-named.jar
+java src/verification/java/AndroidArchiveSmoke.java android-1.15-named.jar
 ```
 
-`RudpRuntimeSmoke` 验证 Timer 的调度状态、守护线程回调与终止，以及输入/输出流的缓存和失败路径；仅打开并关闭本地未连接 UDP socket。`AndroidCollectionsSmoke` 验证列表扩容与迭代器修改、延迟操作回收、队列环绕、字节切片与缓冲区复用、对象池容量和历史查询边界。Android 规则复现和全标识改名检查入口为 `VerifyAndroidKt`，先运行 `gradle verificationClasses installDist`，再执行（Windows classpath 分隔符为 `;`，其他平台改为 `:`）：
+`RudpRuntimeSmoke` 验证 Timer 的调度状态、守护线程回调与终止，以及输入/输出流的缓存和失败路径；仅打开并关闭本地未连接 UDP socket。`AndroidCollectionsSmoke` 验证列表扩容与迭代器修改、延迟操作回收、队列环绕、字节切片与缓冲区复用、对象池容量和历史查询边界。`AndroidArchiveSmoke` 检查 rwmod 路径边界、归档内分隔符、实际 ZIP 字符集读取和缺失归档失败，并清理自己创建的临时文件。Android 规则复现和全标识改名检查入口为 `VerifyAndroidKt`，先运行 `gradle verificationClasses installDist`，再执行（Windows classpath 分隔符为 `;`，其他平台改为 `:`）：
 
 ```shell
 java -cp "build/classes/kotlin/verification;build/install/Devil/lib/*" kim.der.relaycn.devil.verification.VerifyAndroidKt android-1.15.jar build/tmp/verifyAndroid
@@ -241,9 +248,11 @@ java -cp "build/classes/kotlin/verification;build/install/Devil/lib/*" kim.der.r
 
 此前批次执行了三版桌面完整回归。对象与回放批次执行 Android 独立检查、四版协议 smoke 和逆映射；1,637 个 Android 类全部改名并重排后恢复 2,033 个具名声明，四版合计 44,377 个方法体逆映射差异为零。另实际调用具名网络流验证可空字符串与整数、长度前缀字节数组、嵌套 GZIP 块、包类型及发送延迟；Timer、缓存流与标签行为测试也通过。
 
-本批航点、统计与集合变更通过 `verificationClasses`、Android 独立规则与提交产物复现、歧义及证据损坏门禁；1,637 个类全部更换标识并重排后恢复 2,246 个名称。Android Tiny Remapper、七种 RUDP 段的显式字段模式协议测试和 11,738 个方法体逆映射比较通过，方法体差异为零；集合与统计历史、标签、Timer 和缓存流行为测试均通过。本批未修改桌面规则及产物，也未重新执行三版桌面完整回归。
+航点、统计与集合批次通过 `verificationClasses`、Android 独立规则与提交产物复现、歧义及证据损坏门禁；1,637 个类全部更换标识并重排后恢复 2,246 个名称。Android Tiny Remapper、七种 RUDP 段的显式字段模式协议测试和 11,738 个方法体逆映射比较通过，方法体差异为零；集合与统计历史、标签、Timer 和缓存流行为测试均通过。
 
-配置运行测试在构造 `UnitConfig` 时因缺少 `android.graphics.PointF` 失败，未计为通过；配置名称由静态数据流及映射回归核验。Canvas、音频和 GLES 未在 Android 设备运行，独立审查仅覆盖定向抽查，完整游戏与所有新增名称的逐项语义验收未执行。
+本批文件、资源与文本变更使用重新转换的原 APK 输入，2,349 条规则及提交产物复现；1,637 类全部更换标识并重排后恢复 2,359 个名称，结构歧义及 RUDP 证据损坏门禁通过。Tiny Remapper、协议测试和 11,738 方法体逆映射通过，差异为零；新增 ZIP 读取测试及集合、标签、Timer 和缓存流回归通过。本批未修改桌面规则及产物，也未重跑三版桌面完整回归。
+
+配置运行测试在构造 `UnitConfig` 时因缺少 `android.graphics.PointF` 失败，未计为通过。本批资源测试在内置资源初始化触发语言环境解析时因缺少 `android.content.Context` 失败，也未计为通过；文本数学类静态初始化直接创建 `PointF`，未执行其运行测试。这些名称由静态数据流和映射回归核验。ZIP 的 SAF／完整后端路径、Canvas、音频和 GLES 未在 Android 设备运行；独立审查只覆盖定向抽查，完整游戏与所有新增名称的逐项运行验收未执行。
 
 上面的重建命令读取普通试用的 `build/mappings/1.15.tiny`。维护者若已更新提交产物，需将该参数改为本次更新的 `mappings/<版本>.tiny`，并使用匹配版本的原版 JAR；不要误读先前的试用结果。
 
