@@ -743,12 +743,23 @@ c	com/corrodinggames/rts/game/units/custom/d/b	com/corrodinggames/rts/game/units
 	f	F	d	hp
 	f	F	e	shield
 	f	I	f	ammo
+	f	I	g	setFlag
+	f	I	h	unsetFlag
+	f	I	i	hasFlag
+	f	I	j	hasMissingFlag
 	f	Lcom/corrodinggames/rts/game/units/custom/e/f;	k	customResources
 	m	(Lcom/corrodinggames/rts/game/units/ce;)V	a	pay
 	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	pay
+	m	(Lcom/corrodinggames/rts/game/units/ce;Z)Z	a	recordPurchaseIfCanAfford
 	m	(Lcom/corrodinggames/rts/game/units/custom/l;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/d/b;	a	parse
+	m	(I)I	b	applyFlagChangesToValue
 	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	b	canAfford
 	m	(Lcom/corrodinggames/rts/game/units/ce;D)Z	b	canAfford
+	m	(Lcom/corrodinggames/rts/game/units/ce;Z)Z	b	canAffordWithLagHiding
+	m	(Lcom/corrodinggames/rts/game/units/ce;Z)V	c	recordPurchase
+	m	(Lcom/corrodinggames/rts/game/units/ce;Z)V	d	recordRefund
+	m	(Lcom/corrodinggames/rts/game/units/ce;)V	e	applyFlagChanges
+	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	f	checkFlagRequirements
 c	com/corrodinggames/rts/game/units/custom/d/c	com/corrodinggames/rts/game/units/custom/price/DynamicResourcePrice
 	m	(Lcom/corrodinggames/rts/game/units/ce;)V	a	pay
 	m	(Lcom/corrodinggames/rts/game/units/ce;D)V	a	pay
@@ -1403,10 +1414,109 @@ c	com/corrodinggames/rts/gameFramework/d/h	com/corrodinggames/rts/gameFramework/
 	f	Lcom/corrodinggames/rts/gameFramework/d/h;	d	veryhigh
 	f	Lcom/corrodinggames/rts/gameFramework/d/h;	e	critical
 	f	[Lcom/corrodinggames/rts/gameFramework/d/h;	f	$VALUES
-c	com/corrodinggames/rts/gameFramework/e/c	com/corrodinggames/rts/gameFramework/e/c
+c	com/corrodinggames/rts/gameFramework/e/a	com/corrodinggames/rts/gameFramework/files/FileLoader
+	f	Lcom/corrodinggames/rts/gameFramework/e/c;	a	defaultBackend
+	f	Lcom/corrodinggames/rts/gameFramework/e/c;	b	backend
+	f	Ljava/lang/Boolean;	c	externalStoragePermission
+	f	Ljava/lang/String;	d	overriddenExternalPath
+	f	Ljava/lang/String;	e	loadError
+	m	(Ljava/lang/String;)Z	c	isAssetPath
+	m	()Ljava/lang/String;	d	takeErrorMessage
+	m	(Ljava/lang/String;)Ljava/lang/String;	d	convertAbstractPathForDisplay
+	m	()Ljava/lang/String;	e	getStorageRootPath
+	m	(Ljava/lang/String;)Ljava/lang/String;	e	convertAbstractPath
+	m	()Ljava/lang/String;	f	getCachePath
+	m	(Ljava/lang/String;)Z	f	isDirectory
+	m	()Z	g	requiresWriteStoragePermission
+	m	(Ljava/lang/String;)Z	g	isDirectoryPreferMount
+	m	(Ljava/lang/String;)[Ljava/lang/String;	h	listDir
+	m	()Ljava/lang/String;	i	getInternalAppPath
+	m	(Ljava/lang/String;)Z	i	fileExists
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	j	openAsset
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	k	openByPath
+	m	(Ljava/lang/String;)Ljava/io/OutputStream;	l	openOutput
+	m	(Ljava/lang/String;)Z	m	createDirectory
+	m	(Ljava/lang/String;)J	n	lastModified
+c	com/corrodinggames/rts/gameFramework/e/b	com/corrodinggames/rts/gameFramework/files/FileAccessConfig
+	f	Z	a	useOverriddenExternalPath
+	f	Z	b	useSafExternalAccess
+	f	Z	c	useDirectExternalAccess
+c	com/corrodinggames/rts/gameFramework/e/c	com/corrodinggames/rts/gameFramework/files/FileLoaderBackend
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	h	openAsset
-c	com/corrodinggames/rts/gameFramework/e/e	com/corrodinggames/rts/gameFramework/e/e
+	f	Ljava/lang/String;	a	logPrefix
+	f	Z	b	verboseLogging
+	f	Z	c	debugLogging
+	f	Z	d	disableAssets
+	f	Ljava/lang/String;	e	errorMessage
+	f	Ljava/lang/String;	f	externalStoragePath
+	m	()Ljava/lang/String;	a	takeErrorMessage
+	m	(Ljava/io/File;Ljava/io/File;)Z	a	renameFile
+	m	(Ljava/lang/String;)V	a	setErrorMessage
+	m	(Ljava/lang/String;Ljava/lang/String;Z)Ljava/io/File;	a	getRWFile
+	m	(Ljava/lang/String;Z)Z	a	isDirectory
+	m	()Ljava/lang/String;	b	getStorageRootPath
+	m	(Ljava/lang/String;)Z	b	isAbsolutePath
+	m	(Ljava/lang/String;Z)[Ljava/lang/String;	b	listDir
+	m	()Ljava/lang/String;	c	getDisplayName
+	m	(Ljava/lang/String;)Z	c	isAssetPath
+	m	(Ljava/lang/String;Z)Ljava/io/OutputStream;	c	openOutput
+	m	()Z	d	requiresWriteStoragePermission
+	m	(Ljava/lang/String;)Ljava/lang/String;	d	resolveVirtualPathPrefixes
+	m	(Ljava/lang/String;)Ljava/lang/String;	e	convertAbstractPathForDisplay
+	m	(Ljava/lang/String;)Ljava/lang/String;	f	convertAbstractPath
+	m	(Ljava/lang/String;)Z	g	fileExists
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	i	openByAbstractPath
+	m	(Ljava/lang/String;)Z	j	createDirectory
+	m	(Ljava/lang/String;)Ljava/io/File;	n	findFileCaseInsensitive
+c	com/corrodinggames/rts/gameFramework/e/d	com/corrodinggames/rts/gameFramework/files/DirectoryBackend
+	f	Ljava/lang/String;	g	path
+	f	Ljava/lang/String;	h	name
+	f	Ljava/lang/String;	i	displayPrefix
+	m	()Ljava/lang/String;	b	getStorageRootPath
+	m	()Ljava/lang/String;	c	getDisplayName
+	m	()Z	d	requiresWriteStoragePermission
+	m	(Ljava/lang/String;)Ljava/lang/String;	e	convertAbstractPathForDisplay
+c	com/corrodinggames/rts/gameFramework/e/e	com/corrodinggames/rts/gameFramework/files/DualPathBackend
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	h	openAsset
+	f	Lcom/corrodinggames/rts/gameFramework/e/c;	g	primaryBackend
+	f	Lcom/corrodinggames/rts/gameFramework/e/c;	h	secondaryBackend
+	f	Ljava/lang/String;	i	primaryPathTag
+	f	Ljava/lang/String;	j	secondaryPathTag
+	m	()Ljava/lang/String;	a	takeErrorMessage
+	m	(Ljava/lang/String;)V	a	setErrorMessage
+	m	(Ljava/lang/String;Ljava/lang/String;Z)Ljava/io/File;	a	getRWFile
+	m	(Ljava/lang/String;Z)Z	a	isDirectory
+	m	()Ljava/lang/String;	b	getStorageRootPath
+	m	(Ljava/lang/String;)Z	b	isAbsolutePath
+	m	(Ljava/lang/String;Z)[Ljava/lang/String;	b	listDir
+	m	()Ljava/lang/String;	c	getDisplayName
+	m	(Ljava/lang/String;)Z	c	isAssetPath
+	m	()Z	d	requiresWriteStoragePermission
+	m	(Ljava/lang/String;)Ljava/lang/String;	d	resolveVirtualPathPrefixes
+	m	(Ljava/lang/String;)Ljava/lang/String;	e	convertAbstractPathForDisplay
+	m	(Ljava/lang/String;)Ljava/lang/String;	f	convertAbstractPath
+	m	(Ljava/lang/String;)Z	g	fileExists
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	i	openByAbstractPath
+c	com/corrodinggames/rts/gameFramework/e/f	com/corrodinggames/rts/gameFramework/files/NullBackend
+	m	()Ljava/lang/String;	b	getStorageRootPath
+	m	(Ljava/lang/String;Z)[Ljava/lang/String;	b	listDir
+	m	()Ljava/lang/String;	c	getDisplayName
+	m	()Z	d	requiresWriteStoragePermission
+c	com/corrodinggames/rts/gameFramework/e/g	com/corrodinggames/rts/gameFramework/files/AssetCache
+	f	Z	a	logDebug
+	m	(Ljava/lang/String;)Ljava/lang/String;	a	escapeFileName
+	m	(Ljava/lang/String;C)Ljava/lang/String;	a	escapeCharInName
+	m	(Ljava/lang/String;Ljava/lang/String;)V	a	deleteCachedFile
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/io/InputStream;)Z	a	writeToCache
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z	a	writeStringToCache
+	m	(Ljava/lang/String;Ljava/lang/String;Z)Ljava/lang/String;	a	getCacheFilePath
+	m	(Ljava/lang/String;Ljava/lang/String;)[Ljava/lang/String;	b	listDirCached
+	m	(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/e/h;	b	openCachedEntry
+	m	(Ljava/lang/String;Ljava/lang/String;)Ljava/io/InputStream;	c	openAssetCached
+	m	(Ljava/lang/String;Ljava/lang/String;)Z	d	hasCachedAsset
+	m	(Ljava/lang/String;Ljava/lang/String;)Ljava/io/FileInputStream;	e	openCachedFile
+c	com/corrodinggames/rts/gameFramework/e/h	com/corrodinggames/rts/gameFramework/files/InputStreamHolder
+	f	Ljava/io/InputStream;	a	stream
 c	com/corrodinggames/rts/gameFramework/f	com/corrodinggames/rts/gameFramework/f
 	m	(F)F	a	sqrt
 	m	(FFFF)F	a	distanceSquared
@@ -1425,6 +1535,10 @@ c	com/corrodinggames/rts/gameFramework/f/a/p	com/corrodinggames/rts/gameFramewor
 	f	Lcom/corrodinggames/rts/gameFramework/f/a/p;	b	vertical
 	f	Lcom/corrodinggames/rts/gameFramework/f/a/p;	c	horizontal
 	f	[Lcom/corrodinggames/rts/gameFramework/f/a/p;	d	$VALUES
+c	com/corrodinggames/rts/gameFramework/f/aa	com/corrodinggames/rts/gameFramework/gui/PlaceholderUnit
+	f	Lcom/corrodinggames/rts/game/units/custom/e/f;	a	resources
+	m	(F)V	a	update
+	m	()Lcom/corrodinggames/rts/game/units/custom/e/f;	cH	getStoredResources
 c	com/corrodinggames/rts/gameFramework/f/af	com/corrodinggames/rts/gameFramework/f/af
 	f	Lcom/corrodinggames/rts/gameFramework/f/af;	a	overallStats
 	f	Lcom/corrodinggames/rts/gameFramework/f/af;	b	incomeChart
@@ -1434,6 +1548,23 @@ c	com/corrodinggames/rts/gameFramework/f/af	com/corrodinggames/rts/gameFramework
 	f	[Lcom/corrodinggames/rts/gameFramework/f/af;	h	$VALUES
 c	com/corrodinggames/rts/gameFramework/f/av	com/corrodinggames/rts/gameFramework/f/av
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
+c	com/corrodinggames/rts/gameFramework/f/aw	com/corrodinggames/rts/gameFramework/gui/UnitResourceLagHiding
+	f	Lcom/corrodinggames/rts/gameFramework/utility/p;	a	fakeResources
+	f	Lcom/corrodinggames/rts/gameFramework/f/aa;	b	placeholderUnit
+	m	()V	a	clearFakeResources
+	m	(J)Lcom/corrodinggames/rts/gameFramework/f/ax;	a	getFakeResources
+	m	(Lcom/corrodinggames/rts/game/units/bp;)V	a	removeFakeResources
+	m	(Lcom/corrodinggames/rts/game/units/ce;)Lcom/corrodinggames/rts/gameFramework/f/ax;	a	getOrCreateFakeResources
+	m	(Lcom/corrodinggames/rts/game/units/ce;Lcom/corrodinggames/rts/game/units/custom/d/b;)V	a	addFakeResources
+	m	(Lcom/corrodinggames/rts/game/units/custom/logicBooleans/LogicBoolean;Lcom/corrodinggames/rts/game/units/bp;)Z	a	readLogicBoolean
+	m	(Lcom/corrodinggames/rts/game/units/ce;Lcom/corrodinggames/rts/game/units/custom/d/b;)V	b	subtractFakeResources
+	m	(Lcom/corrodinggames/rts/game/units/ce;Lcom/corrodinggames/rts/game/units/custom/d/b;)Z	c	canAfford
+c	com/corrodinggames/rts/gameFramework/f/ax	com/corrodinggames/rts/gameFramework/gui/UnitResourceLagHidingFakeUnitResources
+	f	J	a	unitId
+	f	I	b	ammo
+	f	I	c	flags
+	f	I	d	createdNetworkFrame
+	f	Lcom/corrodinggames/rts/game/units/custom/e/f;	e	customResources
 c	com/corrodinggames/rts/gameFramework/f/i	com/corrodinggames/rts/gameFramework/f/i
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/gameFramework/g/a	com/corrodinggames/rts/gameFramework/leaderboard/Leaderboard
@@ -2240,6 +2371,54 @@ c	com/corrodinggames/rts/gameFramework/n/d	com/corrodinggames/rts/gameFramework/
 	f	[Lcom/corrodinggames/rts/gameFramework/n/d;	l	$VALUES
 c	com/corrodinggames/rts/gameFramework/n/p	com/corrodinggames/rts/gameFramework/n/p
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
+c	com/corrodinggames/rts/gameFramework/utility/a/a	com/corrodinggames/rts/gameFramework/utility/fileReaders/MountFileReader
+	f	Lcom/corrodinggames/rts/appFramework/android/AndroidSAF;	a	saf
+	f	Ljava/util/HashMap;	b	openSafLinks
+	f	I	c	nextLinkId
+	m	()V	a	invalidate
+	m	(Landroid/net/Uri;)Ljava/lang/String;	a	getReadablePath
+	m	(Landroid/net/Uri;Z)Ljava/lang/String;	a	createSAFLink
+	m	(Landroid/net/Uri;ZLjava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/a/b;	a	createSAFLink
+	m	(Ljava/lang/String;)Z	a	fileExists
+	m	(Ljava/lang/String;Ljava/lang/String;)Z	a	rename
+	m	(Ljava/lang/String;Z)Ljava/io/OutputStream;	a	writableOutputStream
+	m	(Ljava/lang/String;)[Ljava/lang/String;	b	listFiles
+	m	(Ljava/lang/String;)J	c	getEntrySize
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	d	openAssetStream
+	m	(Ljava/lang/String;)Z	e	deleteFile
+	m	(Ljava/lang/String;)Z	f	isDirectory
+	m	(Ljava/lang/String;)Z	g	createDirectory
+	m	(Ljava/lang/String;)Ljava/lang/String;	h	convertAbstractPathForDebug
+	m	(Ljava/lang/String;)J	i	lastModified
+	m	(Ljava/lang/String;)Landroid/net/Uri;	j	getShareUri
+	m	(Ljava/lang/String;)Z	m	isSafLinkPath
+	m	(Ljava/lang/String;)Ljava/lang/String;	n	getSafLinkPath
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/a/b;	o	getArchiveFileReader
+	m	(Ljava/lang/String;)Ljava/lang/String;	p	getPathInZip
+c	com/corrodinggames/rts/gameFramework/utility/a/b	com/corrodinggames/rts/gameFramework/utility/fileReaders/ArchiveFileReader
+	f	Landroid/net/Uri;	a	rootUri
+	f	Landroid/net/Uri;	b	rootDocumentUri
+	f	Ljava/lang/String;	c	readablePath
+	f	Z	d	writable
+	f	Lcom/corrodinggames/rts/gameFramework/utility/a/c;	e	rootNode
+	f	I	g	revision
+	m	()V	a	invalidate
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	a	openAssetStream
+	m	(Ljava/lang/String;Ljava/lang/String;)Z	a	renameFile
+	m	(Ljava/lang/String;Z)Ljava/io/OutputStream;	a	writableOutputStream
+	m	(Ljava/lang/String;)Z	b	deleteFile
+	m	(Ljava/lang/String;)Landroid/net/Uri;	c	getFileUri
+	m	(Ljava/lang/String;)Landroid/net/Uri;	d	getParentUri
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/a/c;	e	findNode
+c	com/corrodinggames/rts/gameFramework/utility/a/c	com/corrodinggames/rts/gameFramework/utility/fileReaders/ArchiveFileReaderNode
+	f	Ljava/lang/String;	a	path
+	f	Landroid/net/Uri;	b	uri
+	f	Z	c	isDirectory
+	f	Ljava/util/HashMap;	d	children
+	f	Ljava/util/HashMap;	e	childrenLowercase
+	f	I	g	loadedRevision
+	f	Lcom/corrodinggames/rts/gameFramework/utility/a/b;	h	reader
+	m	()Ljava/util/HashMap;	a	getChildren
 c	com/corrodinggames/rts/gameFramework/utility/aa	com/corrodinggames/rts/gameFramework/utility/EmptyArrays
 	f	[Z	a	booleans
 	f	[B	b	bytes
@@ -2343,9 +2522,35 @@ c	com/corrodinggames/rts/gameFramework/utility/ah	com/corrodinggames/rts/gameFra
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/ai;	b	getMountFileReader
 	m	(Ljava/lang/String;)V	c	closeFileReader
 c	com/corrodinggames/rts/gameFramework/utility/ai	com/corrodinggames/rts/gameFramework/utility/FileReader
+	m	()V	a	invalidate
+	m	(Ljava/lang/String;)Z	a	fileExists
+	m	(Ljava/lang/String;Ljava/lang/String;)Z	a	rename
+	m	(Ljava/lang/String;Z)Ljava/io/OutputStream;	a	writableOutputStream
+	m	(Ljava/lang/String;)[Ljava/lang/String;	b	listFiles
+	m	(Ljava/lang/String;)J	c	getEntrySize
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	d	openAssetStream
+	m	(Ljava/lang/String;)Z	e	deleteFile
+	m	(Ljava/lang/String;)Z	f	isDirectory
+	m	(Ljava/lang/String;)Z	g	createDirectory
+	m	(Ljava/lang/String;)Ljava/lang/String;	h	convertAbstractPathForDebug
+	m	(Ljava/lang/String;)J	i	lastModified
+	m	(Ljava/lang/String;)Landroid/net/Uri;	j	getShareUri
 c	com/corrodinggames/rts/gameFramework/utility/aj	com/corrodinggames/rts/gameFramework/utility/RwmodFileReader
 	f	Ljava/util/HashMap;	a	openZipReaders
+	m	()V	a	invalidate
+	m	(Ljava/lang/String;)Z	a	fileExists
+	m	(Ljava/lang/String;Ljava/lang/String;)Z	a	rename
+	m	(Ljava/lang/String;Z)Ljava/io/OutputStream;	a	writableOutputStream
+	m	(Ljava/lang/String;)[Ljava/lang/String;	b	listFiles
 	m	(Ljava/lang/String;Z)Lcom/corrodinggames/rts/gameFramework/utility/al;	b	getZipFileReader
+	m	(Ljava/lang/String;)J	c	getEntrySize
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/o;	d	openAssetStream
+	m	(Ljava/lang/String;)Z	e	deleteFile
+	m	(Ljava/lang/String;)Z	f	isDirectory
+	m	(Ljava/lang/String;)Z	g	createDirectory
+	m	(Ljava/lang/String;)Ljava/lang/String;	h	convertAbstractPathForDebug
+	m	(Ljava/lang/String;)J	i	lastModified
+	m	(Ljava/lang/String;)Landroid/net/Uri;	j	getShareUri
 	m	(Ljava/lang/String;)V	k	log
 	m	(Ljava/lang/String;)Z	l	isRwmodPath
 	m	(Ljava/lang/String;)V	m	closeZipFileReader
@@ -2389,6 +2594,13 @@ c	com/corrodinggames/rts/gameFramework/utility/l	com/corrodinggames/rts/gameFram
 	f	I	b	head
 	f	I	c	tail
 	f	I	d	lastReturned
+c	com/corrodinggames/rts/gameFramework/utility/o	com/corrodinggames/rts/gameFramework/utility/AssetInputStream
+	f	Ljava/io/InputStream;	a	stream
+	f	Ljava/lang/String;	b	path
+	f	Ljava/lang/String;	c	assetPath
+	f	Z	d	closed
+	f	Ljava/lang/String;	e	creationStackTrace
+	m	()Ljava/lang/String;	a	getPath
 c	com/corrodinggames/rts/gameFramework/utility/p	com/corrodinggames/rts/gameFramework/utility/FastArrayList
 	f	I	a	size
 	f	[Ljava/lang/Object;	b	items
