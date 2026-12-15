@@ -24,6 +24,7 @@ c	com/corrodinggames/rts/gameFramework/k	com/corrodinggames/rts/gameFramework/Ga
 	f	F	ct	cameraX
 	f	F	cu	cameraY
 	f	Lcom/corrodinggames/rts/gameFramework/aj;	bX	gameSaver
+	f	Lcom/corrodinggames/rts/appFramework/ac;	an	gameView
 	f	Lcom/corrodinggames/rts/gameFramework/m/fi;	bL	graphics
 	f	Lcom/corrodinggames/rts/gameFramework/k;	ak	instance
 	f	Lcom/corrodinggames/rts/game/b/b;	bI	map
@@ -33,11 +34,16 @@ c	com/corrodinggames/rts/gameFramework/k	com/corrodinggames/rts/gameFramework/Ga
 	f	Lcom/corrodinggames/rts/gameFramework/bp;	bY	replayEngine
 	f	F	cU	zoom
 	m	(Ljava/lang/String;)Ljava/lang/Integer;	j	getMapLevel
+	m	()I	T	getTouchCount
+	m	(I)F	b	getTouchX
+	m	(I)F	c	getTouchY
 	m	(Landroid/content/Context;)V	a	initialize
+	m	()Z	R	isTouchDown
 	m	()V	ag	printMemoryUsage
 	m	(Ljava/lang/String;)V	l	reportProblem
 	m	()V	A	setRunning
 	m	()V	C	setStopped
+	m	()V	S	syncTouchState
 	m	()V	U	updateKeyState
 	m	(Ljava/lang/String;Ljava/lang/String;)V	d	writeCrashToFile
 c	com/corrodinggames/rts/gameFramework/aj	com/corrodinggames/rts/gameFramework/GameSaver
@@ -98,6 +104,7 @@ c	com/corrodinggames/rts/gameFramework/j/ae	com/corrodinggames/rts/gameFramework
 	f	Z	D	isServer
 	f	Z	C	networked
 	f	I	aR	nextConnectionId
+	m	(Ljava/lang/String;Ljava/lang/String;)V	b	closeBattleroom
 	m	(Ljava/lang/String;)V	b	disconnect
 	m	()Ljava/lang/String;	G	getNetworkMapPath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)V	d	processGamePacket
@@ -497,15 +504,884 @@ c	a/a/s	net/rudp/ReliableSocketStateListener
 	m	(La/a/h;)V	b	connectionClosed
 	m	(La/a/h;)V	a	connectionEstablished
 	m	(La/a/h;)V	c	connectionFailure
+c	com/corrodinggames/rts/appFramework/a	com/corrodinggames/rts/appFramework/CommonActivity
+c	com/corrodinggames/rts/appFramework/a/a	com/corrodinggames/rts/appFramework/StorageAccessFramework
+c	com/corrodinggames/rts/appFramework/a/b	com/corrodinggames/rts/appFramework/DocumentInfo
+	f	Ljava/lang/String;	b	displayName
+	f	Ljava/lang/String;	a	documentId
+	f	Z	c	isDirectory
+c	com/corrodinggames/rts/appFramework/aa	com/corrodinggames/rts/appFramework/GLRenderer
+c	com/corrodinggames/rts/appFramework/ab	com/corrodinggames/rts/appFramework/SimpleEGLConfigChooser
+	f	Lcom/corrodinggames/rts/appFramework/GLSurfaceViewShared;	j	surfaceView
+c	com/corrodinggames/rts/appFramework/ac	com/corrodinggames/rts/appFramework/GameViewInterface
+c	com/corrodinggames/rts/appFramework/ad	com/corrodinggames/rts/appFramework/NonSurfaceCanvasBuffer
+	f	Z	a	availableForRecording
+	f	Lcom/corrodinggames/rts/gameFramework/m/ff;	b	canvas
+	f	I	d	index
+	f	Ljava/util/concurrent/locks/ReentrantLock;	c	lock
+	f	Lcom/corrodinggames/rts/appFramework/GameViewNonSurface;	e	viewOwner
 c	com/corrodinggames/rts/appFramework/ae	com/corrodinggames/rts/appFramework/LoadingMessageCanvas
 	f	Landroid/graphics/Paint;	b	backgroundPaint
 	f	Landroid/graphics/Rect;	c	backgroundRect
+	f	I	d	drawCount
 	f	Ljava/lang/String;	e	message
 	f	Landroid/graphics/Paint;	a	textPaint
 	f	Lcom/corrodinggames/rts/appFramework/GameViewNonSurface;	f	view
 	m	(Landroid/graphics/Canvas;)V	a	drawToCanvas
 	m	()V	a	reset
 	m	(Ljava/lang/String;)V	a	setMessage
+c	com/corrodinggames/rts/appFramework/af	com/corrodinggames/rts/appFramework/RetainedContextFactory
+	f	I	b	eglContextClientVersion
+	f	Lcom/corrodinggames/rts/appFramework/GameViewOpenGL;	a	viewOwner
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;)Ljavax/microedition/khronos/egl/EGLContext;	a	createContext
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLContext;)V	a	destroyContext
+c	com/corrodinggames/rts/appFramework/ag	com/corrodinggames/rts/appFramework/RenderRequestThread
+c	com/corrodinggames/rts/appFramework/ah	com/corrodinggames/rts/appFramework/ThreadedCanvasBuffer
+	f	Z	a	availableForRecording
+	f	Lcom/corrodinggames/rts/gameFramework/m/co;	b	canvas
+	f	I	d	index
+	f	Ljava/util/concurrent/locks/ReentrantLock;	c	lock
+	f	Lcom/corrodinggames/rts/appFramework/GameViewThreaded;	e	viewOwner
+c	com/corrodinggames/rts/appFramework/ai	com/corrodinggames/rts/appFramework/GameViewDrawThread
+	f	Ljava/lang/Object;	b	drawLock
+	f	Ljava/lang/reflect/Method;	e	lockHardwareCanvasMethod
+	f	Ljava/lang/Object;	d	pauseLock
+	f	Z	c	paused
+	f	Lcom/corrodinggames/rts/appFramework/GameViewThreaded;	a	viewOwner
+c	com/corrodinggames/rts/appFramework/aj	com/corrodinggames/rts/appFramework/FileProviderPathStrategy
+	m	(Landroid/net/Uri;)Ljava/io/File;	a	getFileForUri
+	m	(Ljava/io/File;)Landroid/net/Uri;	a	getUriForFile
+c	com/corrodinggames/rts/appFramework/ak	com/corrodinggames/rts/appFramework/FileProviderRootPaths
+	f	Ljava/lang/String;	b	authority
+	f	Ljava/util/HashMap;	a	roots
+	m	(Landroid/net/Uri;)Ljava/io/File;	a	getFileForUri
+	m	(Ljava/io/File;)Landroid/net/Uri;	a	getUriForFile
+c	com/corrodinggames/rts/appFramework/al	com/corrodinggames/rts/appFramework/SelectMenuOptionTask
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	b	activity
+	f	I	a	optionId
+c	com/corrodinggames/rts/appFramework/am	com/corrodinggames/rts/appFramework/SendChatAndPingListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	c	activity
+	f	Landroid/widget/EditText;	a	input
+	f	Z	b	teamOnly
+c	com/corrodinggames/rts/appFramework/an	com/corrodinggames/rts/appFramework/CancelChatListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ao	com/corrodinggames/rts/appFramework/ExportMapListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	c	activity
+	f	Lcom/corrodinggames/rts/gameFramework/k;	b	engine
+	f	Landroid/widget/EditText;	a	input
+c	com/corrodinggames/rts/appFramework/ap	com/corrodinggames/rts/appFramework/RetryMapNameListener
+	f	Lcom/corrodinggames/rts/appFramework/ao;	b	listener
+	f	Ljava/lang/String;	a	mapName
+c	com/corrodinggames/rts/appFramework/aq	com/corrodinggames/rts/appFramework/CancelMapExportListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ar	com/corrodinggames/rts/appFramework/SaveGameListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	b	activity
+	f	Landroid/widget/EditText;	a	input
+c	com/corrodinggames/rts/appFramework/as	com/corrodinggames/rts/appFramework/RetrySaveNameListener
+	f	Lcom/corrodinggames/rts/appFramework/ar;	b	listener
+	f	Ljava/lang/String;	a	saveName
+c	com/corrodinggames/rts/appFramework/at	com/corrodinggames/rts/appFramework/CancelSaveGameListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/au	com/corrodinggames/rts/appFramework/DisconnectOnBackListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/av	com/corrodinggames/rts/appFramework/MinimizeOnBackListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/aw	com/corrodinggames/rts/appFramework/StayInGameOnBackListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ax	com/corrodinggames/rts/appFramework/OpenMarketLinkTask
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ay	com/corrodinggames/rts/appFramework/ConfirmSkipLevelListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/az	com/corrodinggames/rts/appFramework/ConfirmRestartLevelListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/b	com/corrodinggames/rts/appFramework/OpenPermissionSettingsListener
+	f	Lcom/corrodinggames/rts/appFramework/a;	a	activity
+c	com/corrodinggames/rts/appFramework/ba	com/corrodinggames/rts/appFramework/ShowSaveGameDialogTask
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	b	activity
+	f	Landroid/app/Activity;	a	permissionActivity
+c	com/corrodinggames/rts/appFramework/bb	com/corrodinggames/rts/appFramework/ConfirmSurrenderListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bc	com/corrodinggames/rts/appFramework/ConfirmDisconnectListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bd	com/corrodinggames/rts/appFramework/ReturnToBattleroomListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/be	com/corrodinggames/rts/appFramework/ConfirmExitGameListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bf	com/corrodinggames/rts/appFramework/SendChatListener
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	c	activity
+	f	Landroid/widget/EditText;	a	input
+	f	Z	b	teamOnly
+c	com/corrodinggames/rts/appFramework/bg	com/corrodinggames/rts/appFramework/SaveGameTask
+	f	Lcom/corrodinggames/rts/appFramework/InGameActivity;	b	activity
+	f	Ljava/lang/String;	a	saveName
+c	com/corrodinggames/rts/appFramework/bh	com/corrodinggames/rts/appFramework/IntroLoadingCallback
+	f	Lcom/corrodinggames/rts/appFramework/IntroScreen;	a	introScreen
+	m	()V	a	onLoadingComplete
+c	com/corrodinggames/rts/appFramework/bi	com/corrodinggames/rts/appFramework/IntroTimerTask
+	f	Lcom/corrodinggames/rts/appFramework/IntroScreen;	a	introScreen
+c	com/corrodinggames/rts/appFramework/bj	com/corrodinggames/rts/appFramework/LevelGroupBackListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelGroupSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bk	com/corrodinggames/rts/appFramework/StartSandboxListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelGroupSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bl	com/corrodinggames/rts/appFramework/OpenSavedGamesListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelGroupSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bm	com/corrodinggames/rts/appFramework/SelectLevelGroupListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelGroupSelectActivity;	b	activity
+	f	Ljava/lang/String;	a	mapDirectory
+c	com/corrodinggames/rts/appFramework/bn	com/corrodinggames/rts/appFramework/LockedGameModeListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelGroupSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bo	com/corrodinggames/rts/appFramework/DismissLockedModeListener
+	f	Lcom/corrodinggames/rts/appFramework/bn;	a	listener
+c	com/corrodinggames/rts/appFramework/bp	com/corrodinggames/rts/appFramework/LevelSelectBackListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bq	com/corrodinggames/rts/appFramework/DeleteMapListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	c	activity
+	f	Ljava/lang/String;	a	mapPath
+	f	Ljava/lang/String;	b	thumbnailPath
+c	com/corrodinggames/rts/appFramework/br	com/corrodinggames/rts/appFramework/RefreshLevelsTask
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bs	com/corrodinggames/rts/appFramework/SelectLevelListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bt	com/corrodinggames/rts/appFramework/DismissLockedLevelListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bu	com/corrodinggames/rts/appFramework/ResumeInsteadOfStartingLevelListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bv	com/corrodinggames/rts/appFramework/AdvancedSetupListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	f	activity
+	f	I	c	aiCount
+	f	I	d	alliedAiCount
+	f	Lcom/corrodinggames/rts/gameFramework/k;	a	engine
+	f	Ljava/lang/String;	b	mapPath
+	f	Z	e	teamedUp
+c	com/corrodinggames/rts/appFramework/bw	com/corrodinggames/rts/appFramework/DismissLockedSetupListener
+	f	Lcom/corrodinggames/rts/appFramework/bv;	a	listener
+c	com/corrodinggames/rts/appFramework/bx	com/corrodinggames/rts/appFramework/ConfirmStartLevelListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	c	activity
+	f	Landroid/content/Context;	a	context
+	f	Ljava/lang/String;	b	mapPath
+c	com/corrodinggames/rts/appFramework/by	com/corrodinggames/rts/appFramework/ImportMapListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/bz	com/corrodinggames/rts/appFramework/MapAddedCallback
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/c	com/corrodinggames/rts/appFramework/DeclinePermissionSettingsListener
+	f	Lcom/corrodinggames/rts/appFramework/a;	a	activity
+c	com/corrodinggames/rts/appFramework/ca	com/corrodinggames/rts/appFramework/RefreshAfterMapImportTask
+	f	Lcom/corrodinggames/rts/appFramework/bz;	a	callback
+c	com/corrodinggames/rts/appFramework/cb	com/corrodinggames/rts/appFramework/KeepMapListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cc	com/corrodinggames/rts/appFramework/LevelListAdapter
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cd	com/corrodinggames/rts/appFramework/LoadMapTask
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	c	activity
+	f	Landroid/content/Context;	b	context
+	f	Ljava/lang/String;	a	mapPath
+c	com/corrodinggames/rts/appFramework/ce	com/corrodinggames/rts/appFramework/ReplaceGameWithLevelListener
+	f	Lcom/corrodinggames/rts/appFramework/LevelSelectActivity;	c	activity
+	f	Landroid/content/Context;	a	context
+	f	Ljava/lang/String;	b	mapPath
+c	com/corrodinggames/rts/appFramework/cf	com/corrodinggames/rts/appFramework/SavedGamesBackListener
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cg	com/corrodinggames/rts/appFramework/SelectSavedGameListener
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ch	com/corrodinggames/rts/appFramework/ResumeInsteadOfLoadingSaveListener
+	f	Lcom/corrodinggames/rts/appFramework/cg;	a	listener
+c	com/corrodinggames/rts/appFramework/ci	com/corrodinggames/rts/appFramework/RenameSaveListener
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	c	activity
+	f	Landroid/widget/EditText;	a	input
+	f	Ljava/lang/String;	b	saveName
+c	com/corrodinggames/rts/appFramework/cj	com/corrodinggames/rts/appFramework/CancelRenameSaveListener
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ck	com/corrodinggames/rts/appFramework/KeepSaveListener
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cl	com/corrodinggames/rts/appFramework/DeleteSaveListener
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	b	activity
+	f	Ljava/lang/String;	a	saveName
+c	com/corrodinggames/rts/appFramework/cm	com/corrodinggames/rts/appFramework/ImportSaveListener
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cn	com/corrodinggames/rts/appFramework/SaveAddedCallback
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/co	com/corrodinggames/rts/appFramework/RefreshAfterSaveImportTask
+	f	Lcom/corrodinggames/rts/appFramework/cn;	a	callback
+c	com/corrodinggames/rts/appFramework/cp	com/corrodinggames/rts/appFramework/RefreshSavedGamesTask
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cq	com/corrodinggames/rts/appFramework/LoadSavedGameTask
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	c	activity
+	f	Landroid/content/Context;	b	context
+	f	Ljava/lang/String;	a	saveName
+c	com/corrodinggames/rts/appFramework/cr	com/corrodinggames/rts/appFramework/SaveNameComparator
+	f	Ljava/util/regex/Pattern;	a	datePattern
+	m	(Ljava/lang/String;)Ljava/util/Date;	a	parseDate
+c	com/corrodinggames/rts/appFramework/cs	com/corrodinggames/rts/appFramework/ReplaceGameWithSaveListener
+	f	Lcom/corrodinggames/rts/appFramework/LoadLevelActivity;	c	activity
+	f	Landroid/content/Context;	a	context
+	f	Ljava/lang/String;	b	saveName
+c	com/corrodinggames/rts/appFramework/ct	com/corrodinggames/rts/appFramework/OpenStoreListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cu	com/corrodinggames/rts/appFramework/AcceptAudioRiskListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cv	com/corrodinggames/rts/appFramework/RemindAudioWarningListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cw	com/corrodinggames/rts/appFramework/DisableSoundListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cx	com/corrodinggames/rts/appFramework/SkipQuickHelpListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	b	activity
+	f	Lcom/corrodinggames/rts/appFramework/do;	a	callback
+c	com/corrodinggames/rts/appFramework/cy	com/corrodinggames/rts/appFramework/ShowQuickHelpListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/cz	com/corrodinggames/rts/appFramework/MainMenuStartListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/d	com/corrodinggames/rts/appFramework/ActivityHelper
+	f	I	c	DEFAULT_GAME_VIEW_TYPE
+	f	Landroid/content/Context;	b	applicationContext
+	f	I	d	gameViewType
+	f	Ljava/lang/String;	e	licensePublicKey
+	f	Landroid/os/Handler;	a	mainHandler
+	f	Ljava/lang/String;	f	playCheckStatus
+	m	(Landroid/content/Intent;)V	a	addNoAnimationFlag
+	m	(Landroid/app/Activity;Z)V	c	applyActivityTransition
+	m	(Landroid/app/Activity;)V	a	applyScreenOrientation
+	m	(Landroid/app/Activity;Z)V	a	applyWindowSettings
+	m	(Landroid/app/Activity;ZZ)V	a	applyWindowSettings
+	m	(Landroid/app/Activity;)Z	e	checkAndRequestStoragePermission
+	m	(Landroid/app/Activity;)V	g	checkPlayPass
+	m	(Landroid/app/Activity;)Lcom/corrodinggames/rts/appFramework/ac;	b	createGameView
+	m	(Ljava/io/InputStream;)Landroid/graphics/Bitmap;	a	decodeMapThumbnail
+	m	(Landroid/app/Activity;)V	h	enableImmersiveMode
+	m	(Landroid/app/Activity;)Z	d	ensureStoragePermission
+	m	()Landroid/content/Context;	a	getApplicationContext
+	m	()I	b	getDefaultGameViewType
+	m	(Ljava/lang/String;)Ljava/lang/String;	b	getMapDisplayName
+	m	(Ljava/lang/String;)I	a	getNumberOfPlayersInMap
+	m	(Landroid/content/Context;)Z	b	hasStoragePermission
+	m	(Landroid/app/Activity;)V	i	initApplicationContext
+	m	(Landroid/content/Context;)V	a	initApplicationContext
+	m	(Ljava/lang/String;)Landroid/graphics/Bitmap;	d	loadMapThumbnail
+	m	(Landroid/view/View;)V	a	localizeView
+	m	(Landroid/view/View;)V	b	localizeViewTree
+	m	(Landroid/app/Activity;IILandroid/content/Intent;Lcom/corrodinggames/rts/appFramework/k;)Z	a	onFolderLinkResult
+	m	(Ljava/lang/String;Landroid/app/Activity;)V	a	onPlayCheckAllowed
+	m	(Landroid/app/PendingIntent;Landroid/app/Activity;)V	a	onPlayCheckDenied
+	m	(Ljava/lang/String;)V	e	onPlayCheckError
+	m	(Landroid/app/Activity;Ljava/lang/String;)V	a	openAllowedLink
+	m	(Ljava/lang/String;)Ljava/io/InputStream;	c	openMapThumbnail
+	m	(Ljava/lang/Runnable;)V	a	postToMainThread
+	m	(Landroid/app/Activity;Z)Z	b	setupActivity
+	m	(Landroid/app/Activity;ZZ)Z	b	setupActivity
+	m	(Landroid/app/Activity;Ljava/io/File;)V	a	shareFile
+	m	(Landroid/app/Activity;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Runnable;Ljava/lang/String;Ljava/lang/Runnable;)V	a	showChoiceDialog
+	m	(Landroid/app/Activity;IZLjava/lang/String;Landroid/net/Uri;)V	a	showFolderChooser
+	m	(Landroid/app/Activity;)V	f	showImportFileChooser
+	m	(Landroid/content/Context;Landroid/content/DialogInterface$OnClickListener;Landroid/content/DialogInterface$OnClickListener;)V	a	showOverwriteGameDialog
+	m	(Landroid/app/Activity;)Z	c	showStorageSetup
+	m	(Landroid/app/Activity;Ljava/lang/Runnable;)Z	a	showStorageSetup
+	m	(Landroid/app/Activity;Ljava/lang/Runnable;Z)Z	a	showStorageSetup
+	m	(Landroid/app/Activity;Ljava/lang/Class;)V	a	startActivityForResult
+	m	(Landroid/app/Activity;Ljava/lang/Class;)V	b	startActivityWithoutAnimation
+	m	(Landroid/app/Activity;Lcom/corrodinggames/rts/appFramework/ac;)Lcom/corrodinggames/rts/appFramework/ac;	a	updateGameView
+c	com/corrodinggames/rts/appFramework/da	com/corrodinggames/rts/appFramework/MainMenuCustomGameListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/db	com/corrodinggames/rts/appFramework/OpenLevelGroupsCallback
+	f	Lcom/corrodinggames/rts/appFramework/da;	a	listener
+	m	()V	a	continueWithoutHelp
+c	com/corrodinggames/rts/appFramework/dc	com/corrodinggames/rts/appFramework/DisconnectForCustomGameListener
+	f	Lcom/corrodinggames/rts/appFramework/da;	a	listener
+c	com/corrodinggames/rts/appFramework/dd	com/corrodinggames/rts/appFramework/ResumeFromCustomGameListener
+	f	Lcom/corrodinggames/rts/appFramework/da;	a	listener
+c	com/corrodinggames/rts/appFramework/de	com/corrodinggames/rts/appFramework/MainMenuMultiplayerListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/df	com/corrodinggames/rts/appFramework/DismissLockedMultiplayerListener
+	f	Lcom/corrodinggames/rts/appFramework/de;	a	listener
+c	com/corrodinggames/rts/appFramework/dg	com/corrodinggames/rts/appFramework/OpenMultiplayerLobbyCallback
+	f	Lcom/corrodinggames/rts/appFramework/de;	a	listener
+	m	()V	a	continueWithoutHelp
+c	com/corrodinggames/rts/appFramework/dh	com/corrodinggames/rts/appFramework/DisconnectForMultiplayerListener
+	f	Lcom/corrodinggames/rts/appFramework/de;	a	listener
+c	com/corrodinggames/rts/appFramework/di	com/corrodinggames/rts/appFramework/ResumeFromMultiplayerListener
+	f	Lcom/corrodinggames/rts/appFramework/de;	a	listener
+c	com/corrodinggames/rts/appFramework/dj	com/corrodinggames/rts/appFramework/MainMenuHelpListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/dk	com/corrodinggames/rts/appFramework/MainMenuModsListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/dl	com/corrodinggames/rts/appFramework/MainMenuSettingsListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/dm	com/corrodinggames/rts/appFramework/MainMenuExitListener
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/dn	com/corrodinggames/rts/appFramework/DismissUpdateMessageListener
+c	com/corrodinggames/rts/appFramework/do	com/corrodinggames/rts/appFramework/QuickHelpContinuation
+	f	Lcom/corrodinggames/rts/appFramework/MainMenuActivity;	b	activity
+	m	()V	a	continueWithoutHelp
+c	com/corrodinggames/rts/appFramework/dp	com/corrodinggames/rts/appFramework/CloseModsListener
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/dq	com/corrodinggames/rts/appFramework/ImportExternalFilesTask
+	f	Landroid/app/Activity;	a	activity
+	f	Ljava/lang/Runnable;	c	callback
+	f	Ljava/util/ArrayList;	b	files
+c	com/corrodinggames/rts/appFramework/dr	com/corrodinggames/rts/appFramework/ImportDefaultFilesTask
+	f	Landroid/app/Activity;	a	activity
+	f	Ljava/lang/Runnable;	c	callback
+	f	Ljava/util/ArrayList;	b	files
+c	com/corrodinggames/rts/appFramework/ds	com/corrodinggames/rts/appFramework/ImportFilesTask
+	f	Landroid/app/Activity;	b	activity
+	f	Ljava/lang/Runnable;	d	callback
+	f	Ljava/util/ArrayList;	c	files
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	modsActivity
+	f	Ljava/lang/Integer;	e	storageOverride
+c	com/corrodinggames/rts/appFramework/dt	com/corrodinggames/rts/appFramework/KeepModListener
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/du	com/corrodinggames/rts/appFramework/DeleteModListener
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	b	activity
+	f	Lcom/corrodinggames/rts/gameFramework/i/b;	a	mod
+c	com/corrodinggames/rts/appFramework/dv	com/corrodinggames/rts/appFramework/CancelUnlinkModListener
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/dw	com/corrodinggames/rts/appFramework/UnlinkModListener
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	b	activity
+	f	Lcom/corrodinggames/rts/gameFramework/i/b;	a	mod
+c	com/corrodinggames/rts/appFramework/dx	com/corrodinggames/rts/appFramework/SaveModsListener
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	b	activity
+	f	Ljava/util/ArrayList;	a	modRows
+c	com/corrodinggames/rts/appFramework/dy	com/corrodinggames/rts/appFramework/CreateModsFolderListener
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/dz	com/corrodinggames/rts/appFramework/ImportModListener
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/e	com/corrodinggames/rts/appFramework/SelectInternalStorageListener
+	f	Ljava/lang/Runnable;	b	callback
+	f	Lcom/corrodinggames/rts/gameFramework/k;	a	engine
+c	com/corrodinggames/rts/appFramework/ea	com/corrodinggames/rts/appFramework/LinkModFolderListener
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/eb	com/corrodinggames/rts/appFramework/CancelLinkModFolderListener
+	f	Lcom/corrodinggames/rts/appFramework/ea;	a	listener
+c	com/corrodinggames/rts/appFramework/ec	com/corrodinggames/rts/appFramework/ConfirmLinkModFolderListener
+	f	Lcom/corrodinggames/rts/appFramework/ea;	a	listener
+c	com/corrodinggames/rts/appFramework/ed	com/corrodinggames/rts/appFramework/ReloadModsListener
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	b	activity
+	f	Ljava/util/ArrayList;	a	modRows
+c	com/corrodinggames/rts/appFramework/ee	com/corrodinggames/rts/appFramework/ModFolderCallback
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	activity
+	m	(Landroid/app/Activity;Landroid/net/Uri;)V	a	onFolderSelected
+c	com/corrodinggames/rts/appFramework/ef	com/corrodinggames/rts/appFramework/ModAddedCallback
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/eg	com/corrodinggames/rts/appFramework/RefreshAfterModImportTask
+	f	Lcom/corrodinggames/rts/appFramework/ef;	a	callback
+c	com/corrodinggames/rts/appFramework/eh	com/corrodinggames/rts/appFramework/ImportInternalFilesTask
+	f	Landroid/app/Activity;	a	activity
+	f	Ljava/lang/Runnable;	c	callback
+	f	Ljava/util/ArrayList;	b	files
+c	com/corrodinggames/rts/appFramework/ei	com/corrodinggames/rts/appFramework/ImportFileInfo
+	f	Ljava/lang/String;	a	fileName
+	f	Lcom/corrodinggames/rts/gameFramework/i/d;	c	fileType
+	f	J	b	size
+	f	Z	e	skip
+	f	Landroid/net/Uri;	d	uri
+c	com/corrodinggames/rts/appFramework/ej	com/corrodinggames/rts/appFramework/ModSelectionRow
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	c	activity
+	f	Landroid/widget/CheckBox;	a	checkBox
+	f	Lcom/corrodinggames/rts/gameFramework/i/b;	b	mod
+c	com/corrodinggames/rts/appFramework/ek	com/corrodinggames/rts/appFramework/FinishModRefreshTask
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/el	com/corrodinggames/rts/appFramework/RefreshModsTask
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/em	com/corrodinggames/rts/appFramework/UpdateModProgressTask
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	b	activity
+	f	Ljava/lang/String;	a	message
+c	com/corrodinggames/rts/appFramework/en	com/corrodinggames/rts/appFramework/ModProgressMonitor
+	f	Lcom/corrodinggames/rts/appFramework/ModsActivity;	c	activity
+	f	Ljava/lang/String;	b	message
+	f	Z	a	running
+c	com/corrodinggames/rts/appFramework/eo	com/corrodinggames/rts/appFramework/MultiTouchController
+	f	I	H	ACTION_POINTER_INDEX_SHIFT
+	f	I	G	ACTION_POINTER_UP
+	f	F	q	anchorX
+	f	F	r	anchorY
+	f	F	t	angleOffset
+	f	[I	M	buttonStates
+	f	Lcom/corrodinggames/rts/appFramework/eq;	d	currentTouch
+	f	Ljava/lang/reflect/Method;	z	findPointerIndexMethod
+	f	Ljava/lang/reflect/Method;	x	getButtonStateMethod
+	f	Ljava/lang/reflect/Method;	D	getHistoricalPressureMethod
+	f	Ljava/lang/reflect/Method;	B	getHistoricalXMethod
+	f	Ljava/lang/reflect/Method;	C	getHistoricalYMethod
+	f	Ljava/lang/reflect/Method;	y	getPointerCountMethod
+	f	Ljava/lang/reflect/Method;	A	getPressureMethod
+	f	Ljava/lang/reflect/Method;	E	getXMethod
+	f	Ljava/lang/reflect/Method;	F	getYMethod
+	f	Z	l	handleSingleTouch
+	f	I	w	mode
+	f	Z	c	mouseSupported
+	f	Z	b	multiTouchSupported
+	f	Lcom/corrodinggames/rts/appFramework/ep;	a	objectCanvas
+	f	[I	L	pointerIndices
+	f	Lcom/corrodinggames/rts/appFramework/er;	n	positionAndScale
+	f	[F	K	pressures
+	f	Lcom/corrodinggames/rts/appFramework/eq;	e	previousTouch
+	f	F	s	scaleOverDiameter
+	f	F	v	scaleOverHeight
+	f	F	u	scaleOverWidth
+	f	Ljava/lang/Object;	m	selectedObject
+	f	J	p	settleEndTime
+	f	J	o	settleStartTime
+	f	F	k	touchAngle
+	f	F	h	touchDiameter
+	f	F	j	touchHeight
+	f	F	i	touchWidth
+	f	F	f	touchX
+	f	F	g	touchY
+	f	[F	I	xCoordinates
+	f	[F	J	yCoordinates
+	m	()V	c	anchorSelectedObject
+	m	()[I	a	getButtonStates
+	m	()V	d	moveSelectedObject
+	m	(Landroid/view/MotionEvent;)Z	a	onTouchEvent
+	m	()V	b	updateTouchMetrics
+c	com/corrodinggames/rts/appFramework/ep	com/corrodinggames/rts/appFramework/MultiTouchObjectCanvas
+c	com/corrodinggames/rts/appFramework/eq	com/corrodinggames/rts/appFramework/TouchPoint
+	f	I	u	action
+	f	F	m	angle
+	f	Z	t	angleComputed
+	f	F	f	centerX
+	f	F	g	centerY
+	f	F	k	diameter
+	f	Z	s	diameterComputed
+	f	F	l	diameterSquared
+	f	Z	r	diameterSquaredComputed
+	f	Z	n	down
+	f	J	v	eventTime
+	f	Z	p	latchedDown
+	f	I	q	latchedPointerCount
+	f	Z	o	multiTouch
+	f	I	a	pointerCount
+	f	[I	e	pointerIndices
+	f	F	h	pressure
+	f	[F	d	pressures
+	f	F	i	spanX
+	f	F	j	spanY
+	f	[F	b	xCoordinates
+	f	[F	c	yCoordinates
+	m	(Lcom/corrodinggames/rts/appFramework/eq;)V	a	copyFrom
+	m	()F	b	getMultiTouchHeight
+	m	()F	a	getMultiTouchWidth
+	m	(FFZ)V	a	setSingleTouch
+c	com/corrodinggames/rts/appFramework/er	com/corrodinggames/rts/appFramework/PositionAndScale
+	f	F	f	angle
+	f	F	a	offsetX
+	f	F	b	offsetY
+	f	F	c	scale
+	f	F	d	scaleX
+	f	F	e	scaleY
+	f	Z	i	updateAngle
+	f	Z	g	updateScale
+	f	Z	h	updateScaleXY
+	m	(FFFFFF)V	a	set
+c	com/corrodinggames/rts/appFramework/es	com/corrodinggames/rts/appFramework/MapTypeSelectionListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/et	com/corrodinggames/rts/appFramework/ChatKeyListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/eu	com/corrodinggames/rts/appFramework/RefreshChatLogTask
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ev	com/corrodinggames/rts/appFramework/ChatLogHandler
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ew	com/corrodinggames/rts/appFramework/CloseBattleroomTask
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+	f	Ljava/lang/String;	b	message
+c	com/corrodinggames/rts/appFramework/ex	com/corrodinggames/rts/appFramework/UpdateBattleroomTask
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ey	com/corrodinggames/rts/appFramework/GiveControlListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	d	activity
+	f	Landroid/app/Dialog;	a	dialog
+	f	Lcom/corrodinggames/rts/game/p;	c	player
+	f	Ljava/lang/String;	b	playerName
+c	com/corrodinggames/rts/appFramework/ez	com/corrodinggames/rts/appFramework/ConfirmGiveControlListener
+	f	Lcom/corrodinggames/rts/appFramework/ey;	a	listener
+c	com/corrodinggames/rts/appFramework/f	com/corrodinggames/rts/appFramework/SelectExternalStorageListener
+	f	Landroid/app/Activity;	a	activity
+	f	Ljava/lang/Runnable;	c	callback
+	f	Lcom/corrodinggames/rts/gameFramework/k;	b	engine
+c	com/corrodinggames/rts/appFramework/fa	com/corrodinggames/rts/appFramework/CancelGiveControlListener
+	f	Lcom/corrodinggames/rts/appFramework/ey;	a	listener
+c	com/corrodinggames/rts/appFramework/fb	com/corrodinggames/rts/appFramework/CancelPlayerEditListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	b	activity
+	f	Landroid/app/Dialog;	a	dialog
+c	com/corrodinggames/rts/appFramework/fc	com/corrodinggames/rts/appFramework/ApplyPlayerEditListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	h	activity
+	f	Landroid/widget/Spinner;	a	aiDifficulty
+	f	Landroid/widget/Spinner;	f	allyGroup
+	f	Landroid/app/Dialog;	g	dialog
+	f	Lcom/corrodinggames/rts/game/p;	b	player
+	f	Landroid/widget/Spinner;	d	playerColor
+	f	Landroid/widget/Spinner;	e	spawnPosition
+	f	Landroid/widget/Spinner;	c	startingUnits
+c	com/corrodinggames/rts/appFramework/fd	com/corrodinggames/rts/appFramework/KickPlayerListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	d	activity
+	f	Landroid/app/Dialog;	a	dialog
+	f	Lcom/corrodinggames/rts/game/p;	b	player
+	f	Ljava/lang/String;	c	playerName
+c	com/corrodinggames/rts/appFramework/fe	com/corrodinggames/rts/appFramework/ConfirmKickPlayerListener
+	f	Lcom/corrodinggames/rts/appFramework/fd;	a	listener
+c	com/corrodinggames/rts/appFramework/ff	com/corrodinggames/rts/appFramework/CancelKickPlayerListener
+	f	Lcom/corrodinggames/rts/appFramework/fd;	a	listener
+c	com/corrodinggames/rts/appFramework/fg	com/corrodinggames/rts/appFramework/EditPlayerListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	b	activity
+	f	Lcom/corrodinggames/rts/game/p;	a	player
+c	com/corrodinggames/rts/appFramework/fh	com/corrodinggames/rts/appFramework/MapSelectionListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fi	com/corrodinggames/rts/appFramework/StartBattleroomGameTask
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fj	com/corrodinggames/rts/appFramework/ExitBattleroomListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fk	com/corrodinggames/rts/appFramework/CancelBattleroomExitListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fl	com/corrodinggames/rts/appFramework/DisconnectBattleroomListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fm	com/corrodinggames/rts/appFramework/MinimizeBattleroomListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fn	com/corrodinggames/rts/appFramework/StayInBattleroomListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fo	com/corrodinggames/rts/appFramework/SubmitPasswordListener
+	f	Lcom/corrodinggames/rts/gameFramework/j/ao;	b	callback
+	f	Landroid/widget/EditText;	a	input
+c	com/corrodinggames/rts/appFramework/fp	com/corrodinggames/rts/appFramework/DeclinePasswordListener
+	f	Lcom/corrodinggames/rts/gameFramework/j/ao;	a	callback
+c	com/corrodinggames/rts/appFramework/fq	com/corrodinggames/rts/appFramework/CancelPasswordListener
+	f	Lcom/corrodinggames/rts/gameFramework/j/ao;	a	callback
+c	com/corrodinggames/rts/appFramework/fr	com/corrodinggames/rts/appFramework/ScrollToChatTask
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	b	activity
+	f	I	a	chatWindowY
+c	com/corrodinggames/rts/appFramework/fs	com/corrodinggames/rts/appFramework/StartBluetoothServerListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ft	com/corrodinggames/rts/appFramework/ChangeTeamListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fu	com/corrodinggames/rts/appFramework/GameOptionsListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fv	com/corrodinggames/rts/appFramework/CancelGameOptionsListener
+	f	Landroid/app/Dialog;	a	dialog
+	f	Lcom/corrodinggames/rts/appFramework/fu;	b	listener
+c	com/corrodinggames/rts/appFramework/fw	com/corrodinggames/rts/appFramework/ApplyGameOptionsListener
+	f	Landroid/widget/Spinner;	g	aiDifficulty
+	f	Landroid/app/Dialog;	i	dialog
+	f	Landroid/widget/Spinner;	b	fogMode
+	f	Landroid/widget/Spinner;	a	incomeMultiplier
+	f	Lcom/corrodinggames/rts/appFramework/fu;	j	listener
+	f	Landroid/widget/CheckBox;	e	noNukes
+	f	Landroid/widget/CheckBox;	f	sharedControl
+	f	Landroid/widget/Spinner;	c	startingCredits
+	f	Landroid/widget/Spinner;	d	startingUnits
+	f	Landroid/widget/Spinner;	h	teamLayout
+c	com/corrodinggames/rts/appFramework/fx	com/corrodinggames/rts/appFramework/AddAiListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fy	com/corrodinggames/rts/appFramework/StartNetworkGameListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/fz	com/corrodinggames/rts/appFramework/ReadyCheckListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/g	com/corrodinggames/rts/appFramework/ExternalStorageResumeCallback
+	f	Lcom/corrodinggames/rts/appFramework/f;	a	listener
+c	com/corrodinggames/rts/appFramework/ga	com/corrodinggames/rts/appFramework/SendChatButtonListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gb	com/corrodinggames/rts/appFramework/SpinnerOptionAdapter
+	f	Ljava/util/List;	a	options
+	m	(Landroid/widget/Spinner;)Ljava/lang/Integer;	a	getIntValue
+	m	(Landroid/widget/Spinner;I)I	a	getIntValue
+	m	(Landroid/widget/Spinner;)Ljava/lang/String;	b	getValue
+	m	(Landroid/widget/Spinner;Ljava/lang/String;)V	a	setValue
+c	com/corrodinggames/rts/appFramework/gc	com/corrodinggames/rts/appFramework/SpinnerOption
+	f	Ljava/lang/String;	b	label
+	f	Ljava/lang/Integer;	c	textColor
+	f	Ljava/lang/String;	a	value
+c	com/corrodinggames/rts/appFramework/gd	com/corrodinggames/rts/appFramework/MapBalanceCheck
+	f	Ljava/lang/String;	a	label
+	f	I	g	maxCount
+	f	Lcom/corrodinggames/rts/game/p;	e	maxPlayer
+	f	I	c	maximum
+	f	I	f	minCount
+	f	Lcom/corrodinggames/rts/game/p;	d	minPlayer
+	f	I	b	minimum
+	m	(Lcom/corrodinggames/rts/game/p;I)V	a	recordPlayerValue
+	m	()Z	a	warnIfUnbalanced
+c	com/corrodinggames/rts/appFramework/ge	com/corrodinggames/rts/appFramework/BattleroomCell
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerBattleroomActivity;	d	activity
+	f	Landroid/view/ViewGroup;	c	parent
+	f	I	a	reuseKey
+	f	Landroid/widget/TextView;	b	textView
+c	com/corrodinggames/rts/appFramework/gf	com/corrodinggames/rts/appFramework/LobbyDebugTextHandler
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gg	com/corrodinggames/rts/appFramework/LobbyScrollListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	b	activity
+	f	Lcom/corrodinggames/rts/gameFramework/k;	a	engine
+c	com/corrodinggames/rts/appFramework/gh	com/corrodinggames/rts/appFramework/RefreshServersListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	b	activity
+	f	Lcom/corrodinggames/rts/gameFramework/k;	a	engine
+c	com/corrodinggames/rts/appFramework/gi	com/corrodinggames/rts/appFramework/ServerListComparator
+	m	(Lcom/corrodinggames/rts/gameFramework/j/f;)I	a	getSortPriority
+c	com/corrodinggames/rts/appFramework/gj	com/corrodinggames/rts/appFramework/RefreshServerListTask
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gk	com/corrodinggames/rts/appFramework/ServerRowListener
+	f	Lcom/corrodinggames/rts/appFramework/gj;	b	refreshTask
+	f	Lcom/corrodinggames/rts/gameFramework/j/f;	a	server
+c	com/corrodinggames/rts/appFramework/gl	com/corrodinggames/rts/appFramework/OpenServerLinkListener
+	f	Lcom/corrodinggames/rts/appFramework/gk;	a	listener
+c	com/corrodinggames/rts/appFramework/gm	com/corrodinggames/rts/appFramework/JoinServerListener
+	f	Lcom/corrodinggames/rts/appFramework/gk;	a	listener
+c	com/corrodinggames/rts/appFramework/gn	com/corrodinggames/rts/appFramework/JoinLanServerListener
+	f	Lcom/corrodinggames/rts/appFramework/gk;	a	listener
+c	com/corrodinggames/rts/appFramework/go	com/corrodinggames/rts/appFramework/CancelServerDialogListener
+	f	Lcom/corrodinggames/rts/appFramework/gk;	a	listener
+c	com/corrodinggames/rts/appFramework/gp	com/corrodinggames/rts/appFramework/RefreshServerListCallback
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gq	com/corrodinggames/rts/appFramework/RequestLobbyReplayPermissionListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gr	com/corrodinggames/rts/appFramework/DeclineLobbyReplayPermissionListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gs	com/corrodinggames/rts/appFramework/LanServerSelectionListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gt	com/corrodinggames/rts/appFramework/FindBluetoothServerListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gu	com/corrodinggames/rts/appFramework/HostGameListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gv	com/corrodinggames/rts/appFramework/CancelHostGameListener
+	f	Landroid/app/Dialog;	a	dialog
+	f	Lcom/corrodinggames/rts/appFramework/gu;	b	listener
+c	com/corrodinggames/rts/appFramework/gw	com/corrodinggames/rts/appFramework/StartHostingListener
+	f	Landroid/app/Dialog;	d	dialog
+	f	Landroid/widget/EditText;	a	input
+	f	Lcom/corrodinggames/rts/appFramework/gu;	e	listener
+	f	Landroid/widget/Button;	c	publicGameButton
+	f	Landroid/widget/CheckBox;	b	useMods
+c	com/corrodinggames/rts/appFramework/gx	com/corrodinggames/rts/appFramework/WatchReplayListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gy	com/corrodinggames/rts/appFramework/JoinByAddressListener
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/gz	com/corrodinggames/rts/appFramework/JoinServerTask
+	f	Lcom/corrodinggames/rts/appFramework/MultiplayerLobbyActivity;	c	activity
+	f	Ljava/lang/String;	a	address
+	f	Z	b	forceTcp
+c	com/corrodinggames/rts/appFramework/h	com/corrodinggames/rts/appFramework/PositiveActionListener
+	f	Ljava/lang/Runnable;	a	action
+c	com/corrodinggames/rts/appFramework/ha	com/corrodinggames/rts/appFramework/OpenBattleroomTask
+	f	Lcom/corrodinggames/rts/appFramework/gz;	a	joinTask
+c	com/corrodinggames/rts/appFramework/hb	com/corrodinggames/rts/appFramework/RetryWithTcpListener
+	f	Lcom/corrodinggames/rts/appFramework/gz;	a	joinTask
+c	com/corrodinggames/rts/appFramework/hc	com/corrodinggames/rts/appFramework/NextHelpSlideListener
+	f	Lcom/corrodinggames/rts/appFramework/QuickHelpActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hd	com/corrodinggames/rts/appFramework/SelectHelpSlideListener
+	f	Lcom/corrodinggames/rts/appFramework/QuickHelpActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/he	com/corrodinggames/rts/appFramework/HelpGalleryAdapter
+	f	Lcom/corrodinggames/rts/appFramework/QuickHelpActivity;	b	activity
+	f	Landroid/content/Context;	c	context
+	f	I	a	itemBackground
+c	com/corrodinggames/rts/appFramework/hf	com/corrodinggames/rts/appFramework/ReplayBackListener
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hg	com/corrodinggames/rts/appFramework/ResumeReplayActivityTask
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hh	com/corrodinggames/rts/appFramework/SelectReplayListener
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hi	com/corrodinggames/rts/appFramework/ResumeInsteadOfReplayListener
+	f	Lcom/corrodinggames/rts/appFramework/hh;	a	listener
+c	com/corrodinggames/rts/appFramework/hj	com/corrodinggames/rts/appFramework/RenameReplayListener
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	c	activity
+	f	Landroid/widget/EditText;	a	input
+	f	Ljava/lang/String;	b	replayName
+c	com/corrodinggames/rts/appFramework/hk	com/corrodinggames/rts/appFramework/CancelRenameReplayListener
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hl	com/corrodinggames/rts/appFramework/KeepReplayListener
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hm	com/corrodinggames/rts/appFramework/DeleteReplayListener
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	b	activity
+	f	Ljava/lang/String;	a	replayName
+c	com/corrodinggames/rts/appFramework/hn	com/corrodinggames/rts/appFramework/DeclineReplayRecordingListener
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ho	com/corrodinggames/rts/appFramework/EnableReplayRecordingListener
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hp	com/corrodinggames/rts/appFramework/RefreshReplaysTask
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hq	com/corrodinggames/rts/appFramework/LoadReplayTask
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	c	activity
+	f	Landroid/content/Context;	b	context
+	f	Ljava/lang/String;	a	replayName
+c	com/corrodinggames/rts/appFramework/hr	com/corrodinggames/rts/appFramework/ReplayNameComparator
+	f	Ljava/util/regex/Pattern;	a	datePattern
+	m	(Ljava/lang/String;)Ljava/util/Date;	a	parseDate
+c	com/corrodinggames/rts/appFramework/hs	com/corrodinggames/rts/appFramework/ReplaceGameWithReplayListener
+	f	Lcom/corrodinggames/rts/appFramework/ReplaySelectActivity;	c	activity
+	f	Landroid/content/Context;	a	context
+	f	Ljava/lang/String;	b	replayName
+c	com/corrodinggames/rts/appFramework/ht	com/corrodinggames/rts/appFramework/ReplayRecordingChangeListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hu	com/corrodinggames/rts/appFramework/RequestReplayPermissionListener
+	f	Lcom/corrodinggames/rts/appFramework/ht;	a	listener
+c	com/corrodinggames/rts/appFramework/hv	com/corrodinggames/rts/appFramework/DeclineReplayPermissionListener
+	f	Lcom/corrodinggames/rts/appFramework/ht;	a	listener
+c	com/corrodinggames/rts/appFramework/hw	com/corrodinggames/rts/appFramework/SettingsCreditsListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hx	com/corrodinggames/rts/appFramework/SettingsModsListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hy	com/corrodinggames/rts/appFramework/SettingsKeysListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/hz	com/corrodinggames/rts/appFramework/DebugOptionsListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/i	com/corrodinggames/rts/appFramework/NeutralActionListener
+	f	Ljava/lang/Runnable;	a	action
+c	com/corrodinggames/rts/appFramework/ia	com/corrodinggames/rts/appFramework/SetDebugOptionListener
+	f	Landroid/widget/EditText;	a	input
+	f	Lcom/corrodinggames/rts/appFramework/hz;	b	listener
+c	com/corrodinggames/rts/appFramework/ib	com/corrodinggames/rts/appFramework/DismissDebugOptionListener
+	f	Lcom/corrodinggames/rts/appFramework/ia;	a	listener
+c	com/corrodinggames/rts/appFramework/ic	com/corrodinggames/rts/appFramework/CancelDebugOptionsListener
+	f	Lcom/corrodinggames/rts/appFramework/hz;	a	listener
+c	com/corrodinggames/rts/appFramework/id	com/corrodinggames/rts/appFramework/NewRendererChangeListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ie	com/corrodinggames/rts/appFramework/RestoreDebugOptionListener
+	f	Ljava/lang/String;	a	debugOption
+	f	Lcom/corrodinggames/rts/gameFramework/k;	b	engine
+c	com/corrodinggames/rts/appFramework/if	com/corrodinggames/rts/appFramework/DeclineDebugOptionListener
+c	com/corrodinggames/rts/appFramework/ig	com/corrodinggames/rts/appFramework/ExternalFolderCallback
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+	m	(Landroid/app/Activity;Landroid/net/Uri;)V	a	onFolderSelected
+c	com/corrodinggames/rts/appFramework/ih	com/corrodinggames/rts/appFramework/ConfirmExternalFolderListener
+	f	Lcom/corrodinggames/rts/appFramework/ig;	f	callback
+	f	Z	a	createSubfolder
+	f	Ljava/lang/String;	d	displayPath
+	f	Ljava/lang/String;	e	extraPath
+	f	Ljava/lang/String;	b	folderPath
+	f	Landroid/net/Uri;	c	folderUri
+c	com/corrodinggames/rts/appFramework/ii	com/corrodinggames/rts/appFramework/CancelExternalFolderListener
+	f	Lcom/corrodinggames/rts/appFramework/ig;	a	callback
+c	com/corrodinggames/rts/appFramework/ij	com/corrodinggames/rts/appFramework/SetupExternalFolderListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ik	com/corrodinggames/rts/appFramework/StorageTypeSelectionListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/il	com/corrodinggames/rts/appFramework/MusicVolumeListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/im	com/corrodinggames/rts/appFramework/GameVolumeListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/in	com/corrodinggames/rts/appFramework/InterfaceVolumeListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/io	com/corrodinggames/rts/appFramework/ScrollSpeedListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ip	com/corrodinggames/rts/appFramework/SaveSettingsListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/iq	com/corrodinggames/rts/appFramework/CancelSettingsListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/ir	com/corrodinggames/rts/appFramework/SaveKeysListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsKeysActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/is	com/corrodinggames/rts/appFramework/CancelKeysListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsKeysActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/it	com/corrodinggames/rts/appFramework/ResetKeysListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsKeysActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/iu	com/corrodinggames/rts/appFramework/KeyBindingButton
+	f	Lcom/corrodinggames/rts/appFramework/SettingsKeysActivity;	d	activity
+	f	Landroid/widget/Button;	a	button
+	f	I	c	keyCode
+	f	Ljava/lang/String;	b	label
+	m	()V	a	updateButtonText
+c	com/corrodinggames/rts/appFramework/iv	com/corrodinggames/rts/appFramework/SelectKeyBindingListener
+	f	Lcom/corrodinggames/rts/appFramework/SettingsKeysActivity;	b	activity
+	f	Lcom/corrodinggames/rts/appFramework/iu;	a	binding
+c	com/corrodinggames/rts/appFramework/iw	com/corrodinggames/rts/appFramework/CancelKeyBindingListener
+	f	Lcom/corrodinggames/rts/appFramework/iv;	a	listener
+c	com/corrodinggames/rts/appFramework/ix	com/corrodinggames/rts/appFramework/CaptureKeyListener
+	f	Lcom/corrodinggames/rts/appFramework/iv;	a	listener
+c	com/corrodinggames/rts/appFramework/iy	com/corrodinggames/rts/appFramework/UpdateChecker
+	f	Ljava/lang/String;	c	message
+	f	I	b	messageId
+	f	Z	a	showMessageBox
+	m	(Landroid/content/Context;)V	a	checkForUpdates
+c	com/corrodinggames/rts/appFramework/iz	com/corrodinggames/rts/appFramework/UpdateCheckThread
+	f	Landroid/content/Context;	a	context
+c	com/corrodinggames/rts/appFramework/j	com/corrodinggames/rts/appFramework/CancelActionListener
+c	com/corrodinggames/rts/appFramework/k	com/corrodinggames/rts/appFramework/FolderSelectionCallback
+	m	(Landroid/app/Activity;Landroid/net/Uri;)V	a	onFolderSelected
+c	com/corrodinggames/rts/appFramework/l	com/corrodinggames/rts/appFramework/GameViewType
+	f	I	f	DEFAULT
+	f	I	d	NON_SURFACE
+	f	I	e	OPENGL
+	f	I	b	SDK_DEPENDENT
+	f	I	a	SURFACE
+	f	I	c	THREADED
+	f	[I	g	VALUES
+c	com/corrodinggames/rts/appFramework/m	com/corrodinggames/rts/appFramework/LicenseCallbackHandler
+	f	Landroid/app/Activity;	a	activity
+c	com/corrodinggames/rts/appFramework/n	com/corrodinggames/rts/appFramework/CloseCreditsListener
+	f	Lcom/corrodinggames/rts/appFramework/CreditsActivity;	a	activity
+c	com/corrodinggames/rts/appFramework/o	com/corrodinggames/rts/appFramework/BaseConfigChooser
+	f	[I	a	configSpec
+	f	Lcom/corrodinggames/rts/appFramework/GLSurfaceViewShared;	b	surfaceView
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;)Ljavax/microedition/khronos/egl/EGLConfig;	a	chooseConfig
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;[Ljavax/microedition/khronos/egl/EGLConfig;)Ljavax/microedition/khronos/egl/EGLConfig;	a	chooseConfig
+c	com/corrodinggames/rts/appFramework/p	com/corrodinggames/rts/appFramework/ComponentSizeChooser
+	f	I	f	alphaSize
+	f	[I	j	attributeValue
+	f	I	e	blueSize
+	f	I	g	depthSize
+	f	I	d	greenSize
+	f	I	c	redSize
+	f	I	h	stencilSize
+	f	Lcom/corrodinggames/rts/appFramework/GLSurfaceViewShared;	i	surfaceView
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;[Ljavax/microedition/khronos/egl/EGLConfig;)Ljavax/microedition/khronos/egl/EGLConfig;	a	chooseConfig
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;I)I	a	getConfigAttribute
+c	com/corrodinggames/rts/appFramework/q	com/corrodinggames/rts/appFramework/DefaultContextFactory
+	f	I	b	eglContextClientVersion
+	f	Lcom/corrodinggames/rts/appFramework/GLSurfaceViewShared;	a	surfaceView
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;)Ljavax/microedition/khronos/egl/EGLContext;	a	createContext
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLContext;)V	a	destroyContext
+c	com/corrodinggames/rts/appFramework/r	com/corrodinggames/rts/appFramework/DefaultWindowSurfaceFactory
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;Ljava/lang/Object;)Ljavax/microedition/khronos/egl/EGLSurface;	a	createWindowSurface
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;)V	a	destroySurface
+c	com/corrodinggames/rts/appFramework/s	com/corrodinggames/rts/appFramework/EGLConfigChooser
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;)Ljavax/microedition/khronos/egl/EGLConfig;	a	chooseConfig
+c	com/corrodinggames/rts/appFramework/t	com/corrodinggames/rts/appFramework/EGLContextFactory
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;)Ljavax/microedition/khronos/egl/EGLContext;	a	createContext
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLContext;)V	a	destroyContext
+c	com/corrodinggames/rts/appFramework/u	com/corrodinggames/rts/appFramework/EGLWindowSurfaceFactory
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLConfig;Ljava/lang/Object;)Ljavax/microedition/khronos/egl/EGLSurface;	a	createWindowSurface
+	m	(Ljavax/microedition/khronos/egl/EGL10;Ljavax/microedition/khronos/egl/EGLDisplay;Ljavax/microedition/khronos/egl/EGLSurface;)V	a	destroySurface
+c	com/corrodinggames/rts/appFramework/v	com/corrodinggames/rts/appFramework/EglHelper
+	f	Ljavax/microedition/khronos/egl/EGLConfig;	e	config
+	f	Ljavax/microedition/khronos/egl/EGLDisplay;	c	display
+	f	Ljavax/microedition/khronos/egl/EGL10;	b	egl
+	f	Ljavax/microedition/khronos/egl/EGLContext;	f	eglContext
+	f	Ljavax/microedition/khronos/egl/EGLSurface;	d	surface
+	f	Ljava/lang/ref/WeakReference;	a	surfaceViewRef
+	m	()V	a	destroySurface
+	m	(Ljava/lang/String;I)Ljava/lang/String;	b	formatEglError
+	m	(Ljava/lang/String;Ljava/lang/String;I)V	a	logEglError
+	m	(Ljava/lang/String;I)V	a	throwEglException
+c	com/corrodinggames/rts/appFramework/w	com/corrodinggames/rts/appFramework/GLThread
+	f	Lcom/corrodinggames/rts/appFramework/v;	u	eglHelper
+	f	Ljava/util/ArrayList;	n	eventQueue
+	f	Z	a	exited
+	f	Ljava/lang/Runnable;	t	finishDrawingRunnable
+	f	Z	i	finishedCreatingEglSurface
+	f	Z	d	hasSurface
+	f	Z	g	haveEglContext
+	f	Z	h	haveEglSurface
+	f	I	k	height
+	f	Z	c	paused
+	f	Z	m	renderComplete
+	f	I	r	renderMode
+	f	Z	b	requestPaused
+	f	Z	l	requestRender
+	f	Z	p	shouldExit
+	f	Z	q	shouldReleaseEglContext
+	f	Z	o	sizeChanged
+	f	Z	e	surfaceIsBad
+	f	Ljava/lang/ref/WeakReference;	v	surfaceViewRef
+	f	Z	f	waitingForSurface
+	f	Z	s	wantRenderNotification
+	f	I	j	width
+	m	()I	b	getRenderMode
+	m	()V	f	guardedRun
+	m	(Lcom/corrodinggames/rts/appFramework/w;)Z	a	markExited
+	m	()Z	a	readyToDraw
+	m	()V	c	requestExitAndWait
+	m	(I)V	a	setRenderMode
+	m	()V	e	stopEglContext
+	m	()V	d	stopEglSurface
+c	com/corrodinggames/rts/appFramework/x	com/corrodinggames/rts/appFramework/GLThreadManager
+	f	Ljava/lang/String;	a	TAG
+	m	(Lcom/corrodinggames/rts/appFramework/w;)V	a	threadExiting
+c	com/corrodinggames/rts/appFramework/y	com/corrodinggames/rts/appFramework/GLWrapper
+	m	()Ljavax/microedition/khronos/opengles/GL;	a	wrap
+c	com/corrodinggames/rts/appFramework/z	com/corrodinggames/rts/appFramework/GLLogWriter
+	f	Ljava/lang/StringBuilder;	a	buffer
+	m	()V	a	flushBuilder
 c	com/corrodinggames/rts/game/a/a	com/corrodinggames/rts/game/a/a
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
@@ -4011,6 +4887,8 @@ c	com/corrodinggames/rts/gameFramework/a/c	com/corrodinggames/rts/gameFramework/
 	f	F	c	rightVolume
 	f	Lcom/corrodinggames/rts/gameFramework/a/b;	a	sound
 c	com/corrodinggames/rts/gameFramework/a/d	com/corrodinggames/rts/gameFramework/audio/SoundPlaybackThread
+c	com/corrodinggames/rts/gameFramework/ab	com/corrodinggames/rts/gameFramework/GameLoadingCallback
+	m	()V	a	onLoadingComplete
 c	com/corrodinggames/rts/gameFramework/ae	com/corrodinggames/rts/gameFramework/GameEngineOutOfMemoryType
 	f	[Lcom/corrodinggames/rts/gameFramework/ae;	h	$VALUES
 	f	Lcom/corrodinggames/rts/gameFramework/ae;	e	gameFont
