@@ -4920,9 +4920,97 @@ c	com/corrodinggames/rts/gameFramework/b/a/a	com/corrodinggames/rts/gameFramewor
 	f	Lcom/corrodinggames/rts/gameFramework/b/a/a;	b	A_TexCoordinate
 	f	I	c	location
 	f	Ljava/lang/String;	d	name
+c	com/corrodinggames/rts/gameFramework/b/a/a/a	com/corrodinggames/rts/gameFramework/canvasgl/gltext/DefaultTextShader
+	f	[Lcom/corrodinggames/rts/gameFramework/b/a/a;	b	attributes
+	m	()V	a	initialize
+c	com/corrodinggames/rts/gameFramework/b/a/a/b	com/corrodinggames/rts/gameFramework/canvasgl/gltext/TextShaderProgram
+	f	I	c	fragmentShaderId
+	f	Z	d	initialized
+	f	I	a	programId
+	f	I	b	vertexShaderId
+	m	(Ljava/lang/String;Ljava/lang/String;[Lcom/corrodinggames/rts/gameFramework/b/a/a;)V	a	buildProgram
+	m	()V	a	initialize
+c	com/corrodinggames/rts/gameFramework/b/a/b	com/corrodinggames/rts/gameFramework/canvasgl/gltext/GLText
+	f	F	f	ascent
+	f	Lcom/corrodinggames/rts/gameFramework/b/a/d;	b	batch
+	f	I	k	cellHeight
+	f	I	j	cellWidth
+	f	Z	z	checkErrors
+	f	I	s	colorLocation
+	f	F	g	descent
+	f	F	e	fontHeight
+	f	F	i	glyphHeight
+	f	[[Lcom/corrodinggames/rts/gameFramework/b/a/c;	w	glyphs
+	f	F	p	letterSpacing
+	f	Z	x	loadMissingGlyphs
+	f	F	h	maxGlyphWidth
+	f	I	y	maxPages
+	f	I	c	paddingX
+	f	I	d	paddingY
+	f	Ljava/util/ArrayList;	v	pages
+	f	Landroid/graphics/Paint;	u	paint
+	f	F	n	scaleX
+	f	F	o	scaleY
+	f	Lcom/corrodinggames/rts/gameFramework/b/a/a/b;	r	shader
+	f	Z	q	snapToPixels
+	f	I	t	textureLocation
+	m	()V	c	addPage
+	m	()V	a	checkGlError
+	m	(Ljava/lang/String;FF)V	a	drawText
+	m	(C)Lcom/corrodinggames/rts/gameFramework/b/a/c;	a	getGlyph
+	m	(Landroid/graphics/Paint;I)Z	a	loadFont
+	m	(C)V	b	loadGlyph
+	m	(Ljava/lang/String;)V	a	logDebug
+	m	()V	b	uploadCurrentPage
+c	com/corrodinggames/rts/gameFramework/b/a/c	com/corrodinggames/rts/gameFramework/canvasgl/gltext/Glyph
+	f	F	c	advance
+	f	F	g	bottomV
+	f	C	a	character
+	f	F	d	leftU
+	f	I	b	pageIndex
+	f	F	f	rightU
+	f	F	e	topV
+c	com/corrodinggames/rts/gameFramework/b/a/d	com/corrodinggames/rts/gameFramework/canvasgl/gltext/GlyphBatch
+	f	I	h	currentPageIndex
+	f	I	d	floatCount
+	f	Lcom/corrodinggames/rts/gameFramework/b/a/b;	a	glText
+	f	I	f	glyphCount
+	f	I	e	maxGlyphs
+	f	[F	g	mvpMatrix
+	f	I	i	mvpMatrixLocation
+	f	Lcom/corrodinggames/rts/gameFramework/b/a/g;	b	vertexBuffer
+	f	[F	c	vertices
+	m	()V	a	flush
+c	com/corrodinggames/rts/gameFramework/b/a/e	com/corrodinggames/rts/gameFramework/canvasgl/gltext/GlyphPage
+	f	Landroid/graphics/Bitmap;	d	bitmap
+	f	Landroid/graphics/Canvas;	c	canvas
+	f	I	k	cellHeight
+	f	I	j	cellWidth
+	f	I	e	columns
+	f	I	g	glyphCount
+	f	I	m	paddingX
+	f	I	n	paddingY
+	f	I	l	pageIndex
+	f	I	b	pageSize
+	f	I	f	rows
+	f	I	a	textureId
 c	com/corrodinggames/rts/gameFramework/b/a/f	com/corrodinggames/rts/gameFramework/opengl/GlShaderCompiler
 	m	(ILjava/lang/String;)I	a	compileShader
 	m	(II[Lcom/corrodinggames/rts/gameFramework/b/a/a;)I	a	linkProgram
+c	com/corrodinggames/rts/gameFramework/b/a/g	com/corrodinggames/rts/gameFramework/canvasgl/gltext/GlyphVertexBuffer
+	f	I	b	floatsPerVertex
+	f	I	g	indexCount
+	f	Ljava/nio/ShortBuffer;	e	indices
+	f	I	a	positionComponents
+	f	I	j	positionLocation
+	f	I	c	strideBytes
+	f	I	i	texCoordLocation
+	f	[I	h	vertexBits
+	f	I	f	vertexCount
+	f	Ljava/nio/IntBuffer;	d	vertices
+	m	()V	a	bindAttributes
+	m	(I)V	a	drawTriangles
+	m	([FI)V	a	setVertices
 c	com/corrodinggames/rts/gameFramework/b/aa	com/corrodinggames/rts/gameFramework/opengl/GlesResourceIdAllocator
 	f	[I	a	textureIdBuffer
 	m	(I[I)V	b	deleteBuffers
@@ -4934,17 +5022,431 @@ c	com/corrodinggames/rts/gameFramework/b/ab	com/corrodinggames/rts/gameFramework
 	m	(I[I)V	a	deleteTextures
 	m	([I)V	a	generateBuffer
 	m	()I	a	generateTexture
+c	com/corrodinggames/rts/gameFramework/b/ac	com/corrodinggames/rts/gameFramework/canvasgl/GLPaint
+	f	I	b	color
+	f	F	a	strokeWidth
+	f	Landroid/graphics/Paint$Style;	c	style
+c	com/corrodinggames/rts/gameFramework/b/ad	com/corrodinggames/rts/gameFramework/canvasgl/ShapeFilterContext
+c	com/corrodinggames/rts/gameFramework/b/ae	com/corrodinggames/rts/gameFramework/canvasgl/GLIdList
+	f	[I	a	ids
+	f	I	b	size
+	m	()V	a	clear
+c	com/corrodinggames/rts/gameFramework/b/af	com/corrodinggames/rts/gameFramework/canvasgl/RawTexture
+	f	Z	m	contentChanged
+	f	I	o	target
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)Z	c	ensureContent
+	m	()I	g	getFilter
+	m	()I	f	getTarget
+	m	()Z	j	hasContentChanged
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)V	b	prepare
+	m	(I)V	a	setFilter
+c	com/corrodinggames/rts/gameFramework/b/ag	com/corrodinggames/rts/gameFramework/canvasgl/TextureBatch
+	f	F	r	alpha
+	f	Lcom/corrodinggames/rts/gameFramework/b/t;	f	canvas
+	f	I	n	color
+	f	Lcom/corrodinggames/rts/gameFramework/b/c;	k	currentTexture
+	f	Lcom/corrodinggames/rts/gameFramework/b/ah;	i	defaultHandles
+	f	I	c	floatCount
+	f	Lcom/corrodinggames/rts/gameFramework/b/ah;	j	handles
+	f	I	d	maxQuads
+	f	F	q	premultipliedBlue
+	f	F	p	premultipliedGreen
+	f	F	o	premultipliedRed
+	f	I	g	programId
+	f	I	e	quadCount
+	f	Lcom/corrodinggames/rts/gameFramework/m/fo;	l	shader
+	f	Z	m	uniformsDirty
+	f	Lcom/corrodinggames/rts/gameFramework/b/ai;	a	vertexBuffer
+	f	[F	b	vertices
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;Landroid/graphics/RectF;Landroid/graphics/RectF;[F)V	a	addQuad
+	m	(Lcom/corrodinggames/rts/gameFramework/m/fo;)V	a	begin
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;)V	a	bindTexture
+	m	()V	b	end
+	m	()V	a	flush
+	m	(I)V	a	setColor
+	m	()V	c	uploadProjection
+	m	(Lcom/corrodinggames/rts/gameFramework/m/fo;)V	b	useShader
 c	com/corrodinggames/rts/gameFramework/b/ah	com/corrodinggames/rts/gameFramework/canvasgl/ShaderHandles
-c	com/corrodinggames/rts/gameFramework/b/t	com/corrodinggames/rts/gameFramework/b/t
+	f	Lcom/corrodinggames/rts/gameFramework/b/u;	c	color
+	f	[Lcom/corrodinggames/rts/gameFramework/b/x;	f	handles
+	f	Lcom/corrodinggames/rts/gameFramework/b/u;	a	position
+	f	Lcom/corrodinggames/rts/gameFramework/b/z;	d	projection
+	f	Lcom/corrodinggames/rts/gameFramework/b/u;	b	texCoord
+	f	Lcom/corrodinggames/rts/gameFramework/b/z;	e	textureSampler
+c	com/corrodinggames/rts/gameFramework/b/ai	com/corrodinggames/rts/gameFramework/canvasgl/TextureVertexBuffer
+	f	Lcom/corrodinggames/rts/gameFramework/b/ag;	h	batch
+	f	I	g	bufferIndex
+	f	I	e	floatCount
+	f	I	c	indexBufferId
+	f	I	d	indexCount
+	f	Ljava/nio/ShortBuffer;	b	indices
+	f	[I	f	vertexBufferIds
+	f	Ljava/nio/FloatBuffer;	a	vertices
+	m	()V	b	bind
+	m	(I)V	a	drawTriangles
+	m	()V	d	enableAttributes
+	m	([FI)V	a	setVertices
+	m	()V	c	unbind
+	m	()V	a	uploadVertices
+c	com/corrodinggames/rts/gameFramework/b/ak	com/corrodinggames/rts/gameFramework/canvasgl/TextureAtlas
+	f	Lcom/corrodinggames/rts/gameFramework/b/al;	b	backingTexture
+	f	Lcom/corrodinggames/rts/gameFramework/b/p;	a	canvas
+	f	Landroid/graphics/Bitmap;	c	clearTile
+	f	Ljava/util/HashMap;	d	entries
+	f	I	f	entryCount
+	f	I	h	framesSinceRebuild
+	f	Z	g	full
+	f	I	j	nextX
+	f	I	k	nextY
+	f	Z	i	rebuildRequested
+	f	Ljava/util/ArrayList;	e	retainedBitmaps
+	f	I	l	rowHeight
+	f	I	m	spacing
+	m	(Landroid/graphics/Bitmap;)Lcom/corrodinggames/rts/gameFramework/b/c;	a	getOrAddTexture
+	m	()V	a	rebuildIfRequested
+c	com/corrodinggames/rts/gameFramework/b/al	com/corrodinggames/rts/gameFramework/canvasgl/BackingTexture
+	f	I	m	filter
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)V	d	clear
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)Z	c	ensureContent
+	m	()I	g	getFilter
+	m	()I	f	getTarget
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)V	b	prepare
+	m	(I)V	a	setFilter
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;Landroid/graphics/Bitmap;II)V	a	uploadRegion
+c	com/corrodinggames/rts/gameFramework/b/am	com/corrodinggames/rts/gameFramework/canvasgl/SubTexture
+	f	Lcom/corrodinggames/rts/gameFramework/b/al;	m	backingTexture
+	f	F	n	offsetU
+	f	F	o	offsetV
+	f	I	p	offsetX
+	f	I	q	offsetY
+	m	(Landroid/graphics/RectF;Landroid/graphics/RectF;)V	a	clipDestination
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)Z	c	ensureContent
+	m	()I	g	getFilter
+	m	()I	f	getTarget
+	m	(Landroid/graphics/RectF;)V	a	normalizeTextureCoordinates
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)V	b	prepare
+	m	(I)V	a	setFilter
+c	com/corrodinggames/rts/gameFramework/b/an	com/corrodinggames/rts/gameFramework/canvasgl/TextureFilter
+c	com/corrodinggames/rts/gameFramework/b/ao	com/corrodinggames/rts/gameFramework/canvasgl/UploadedTexture
+	f	Landroid/graphics/Bitmap;	n	bitmap
+	f	Ljava/util/HashMap;	m	borderBitmaps
+	f	I	w	borderWidth
+	f	Z	q	contentValid
+	f	I	o	filter
+	f	Lcom/corrodinggames/rts/gameFramework/b/ap;	p	lookupKey
+	f	Z	u	throttleUploads
+	f	I	v	throttledUploadCount
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)Z	c	ensureContent
+	m	()Landroid/graphics/Bitmap;	l	getBitmap
+	m	(ZLandroid/graphics/Bitmap$Config;I)Landroid/graphics/Bitmap;	a	getBorderBitmap
+	m	()I	g	getFilter
+	m	()I	c	getHeight
+	m	()I	f	getTarget
+	m	()I	b	getWidth
+	m	()V	k	invalidateContent
+	m	()Landroid/graphics/Bitmap;	j	loadBitmap
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)V	b	prepare
+	m	()V	i	release
+	m	(I)V	a	setFilter
+c	com/corrodinggames/rts/gameFramework/b/ap	com/corrodinggames/rts/gameFramework/canvasgl/BorderBitmapKey
+	f	Landroid/graphics/Bitmap$Config;	b	config
+	f	I	c	length
+	f	Z	a	vertical
+	m	()Lcom/corrodinggames/rts/gameFramework/b/ap;	a	clone
+c	com/corrodinggames/rts/gameFramework/b/aq	com/corrodinggames/rts/gameFramework/canvasgl/ShapeBatch
+	f	F	t	alpha
+	f	Lcom/corrodinggames/rts/gameFramework/b/t;	g	canvas
+	f	I	p	color
+	f	Lcom/corrodinggames/rts/gameFramework/b/ar;	j	defaultHandles
+	f	I	o	drawMode
+	f	I	e	floatCapacity
+	f	I	c	floatCount
+	f	Lcom/corrodinggames/rts/gameFramework/b/ar;	k	handles
+	f	F	w	lineWidth
+	f	F	s	premultipliedBlue
+	f	F	r	premultipliedGreen
+	f	F	q	premultipliedRed
+	f	I	h	programId
+	f	Lcom/corrodinggames/rts/gameFramework/m/fo;	m	shader
+	f	Z	n	uniformsDirty
+	f	Lcom/corrodinggames/rts/gameFramework/b/as;	a	vertexBuffer
+	f	I	d	vertexCount
+	f	[F	b	vertices
+	m	(FF[F)V	a	addTransformedVertex
+	m	(FF)V	a	addVertex
+	m	()V	b	end
+	m	()V	a	flush
+	m	(I)V	a	setColor
+	m	(F)V	a	setLineWidth
+c	com/corrodinggames/rts/gameFramework/b/ar	com/corrodinggames/rts/gameFramework/canvasgl/ShapeShaderHandles
+	f	Lcom/corrodinggames/rts/gameFramework/b/u;	b	color
+	f	[Lcom/corrodinggames/rts/gameFramework/b/x;	e	handles
+	f	Lcom/corrodinggames/rts/gameFramework/b/u;	a	position
+	f	Lcom/corrodinggames/rts/gameFramework/b/z;	c	projection
+	f	Lcom/corrodinggames/rts/gameFramework/b/z;	d	textureSampler
+c	com/corrodinggames/rts/gameFramework/b/as	com/corrodinggames/rts/gameFramework/canvasgl/ShapeVertexBuffer
+	f	Lcom/corrodinggames/rts/gameFramework/b/aq;	g	batch
+	f	I	f	bufferIndex
+	f	I	d	floatCount
+	f	Ljava/nio/ShortBuffer;	b	indices
+	f	[I	e	vertexBufferIds
+	f	Ljava/nio/FloatBuffer;	a	vertices
+	m	()V	b	disableColorAttribute
+	m	(II)V	a	draw
+	m	([FI)V	a	setVertices
+	m	()V	a	uploadVertices
+c	com/corrodinggames/rts/gameFramework/b/b	com/corrodinggames/rts/gameFramework/canvasgl/SolidColorFilter
+	m	(ILcom/corrodinggames/rts/gameFramework/b/ad;)V	a	applyUniforms
+	m	()Ljava/lang/String;	b	getFragmentShader
+	m	()Ljava/lang/String;	a	getVertexShader
+c	com/corrodinggames/rts/gameFramework/b/c	com/corrodinggames/rts/gameFramework/canvasgl/BasicTexture
+	f	Ljava/util/WeakHashMap;	n	allTextures
+	f	Lcom/corrodinggames/rts/gameFramework/b/p;	l	canvas
+	f	Ljava/lang/ThreadLocal;	o	finalizingTextureClass
+	f	Z	i	hasBorder
+	f	I	d	height
+	f	F	h	inverseTextureHeight
+	f	F	g	inverseTextureWidth
+	f	Z	k	keepInGpuMemory
+	f	I	b	loadState
+	f	Z	m	released
+	f	I	f	textureHeight
+	f	I	a	textureId
+	f	I	e	textureWidth
+	f	I	j	useCount
+	f	I	c	width
+	m	(Landroid/graphics/RectF;Landroid/graphics/RectF;)V	a	clipDestination
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)Z	c	ensureContent
+	m	()I	g	getFilter
+	m	()I	c	getHeight
+	m	()I	a	getId
+	m	()I	f	getTarget
+	m	()I	e	getTextureHeight
+	m	()I	d	getTextureWidth
+	m	()I	b	getWidth
+	m	()Z	h	isLoaded
+	m	(I)I	b	nextPowerOfTwo
+	m	(Landroid/graphics/RectF;)V	a	normalizeTextureCoordinates
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)V	b	prepare
+	m	()V	i	release
+	m	(Lcom/corrodinggames/rts/gameFramework/b/p;)V	a	setCanvas
+	m	(I)V	a	setFilter
+	m	(II)V	a	setSize
+c	com/corrodinggames/rts/gameFramework/b/d	com/corrodinggames/rts/gameFramework/canvasgl/DefaultTextureFilter
+c	com/corrodinggames/rts/gameFramework/b/g	com/corrodinggames/rts/gameFramework/canvasgl/BitmapTexture
+	f	Landroid/graphics/Bitmap;	m	sourceBitmap
+	m	()Landroid/graphics/Bitmap;	j	loadBitmap
+c	com/corrodinggames/rts/gameFramework/b/h	com/corrodinggames/rts/gameFramework/canvasgl/TextureManager
+	f	Lcom/corrodinggames/rts/gameFramework/b/p;	a	canvas
+	f	Lcom/corrodinggames/rts/gameFramework/b/l;	i	circleFilter
+	f	Lcom/corrodinggames/rts/gameFramework/b/d;	b	defaultTextureFilter
+	f	I	g	height
+	f	Lcom/corrodinggames/rts/gameFramework/b/b;	h	pointFilter
+	f	Ljava/util/Map;	c	textureCache
+	f	Lcom/corrodinggames/rts/gameFramework/b/an;	j	textureFilter
+	f	I	f	width
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;)V	a	beginRenderTarget
+	m	()V	c	clearBuffer
+	m	(IIII)V	a	clipRect
+	m	(FFFLcom/corrodinggames/rts/gameFramework/b/ac;)V	a	drawCircle
+	m	(FFFFLcom/corrodinggames/rts/gameFramework/b/ac;)V	a	drawLine
+	m	([FIILcom/corrodinggames/rts/gameFramework/b/ac;)V	a	drawPoints
+	m	(Ljava/lang/String;FFLandroid/graphics/Paint;)V	a	drawText
+	m	()V	a	endRenderTarget
+	m	()Lcom/corrodinggames/rts/gameFramework/b/p;	b	getCanvas
+	m	(Landroid/graphics/Bitmap;Lcom/corrodinggames/rts/gameFramework/m/e;)Lcom/corrodinggames/rts/gameFramework/b/c;	a	getOrCreateTexture
+	m	(Landroid/graphics/Bitmap;Lcom/corrodinggames/rts/gameFramework/m/e;Lcom/corrodinggames/rts/gameFramework/b/an;)Lcom/corrodinggames/rts/gameFramework/b/c;	a	getTexture
+	m	(Landroid/graphics/Bitmap;)V	a	invalidateBitmap
+	m	()V	d	releaseTextures
+	m	()V	f	removeUnusedTextures
+	m	()V	e	resetUseCounts
+	m	()V	h	restore
+	m	()V	g	save
+	m	(II)V	a	setSize
+c	com/corrodinggames/rts/gameFramework/b/i	com/corrodinggames/rts/gameFramework/canvasgl/ShapeUniformBinder
+	f	Lcom/corrodinggames/rts/gameFramework/b/h;	a	textureManager
+	m	(ILcom/corrodinggames/rts/gameFramework/b/m;)V	a	beforeDrawShape
+c	com/corrodinggames/rts/gameFramework/b/k	com/corrodinggames/rts/gameFramework/canvasgl/TextureFilterPassRenderer
+	f	Lcom/corrodinggames/rts/gameFramework/b/h;	a	textureManager
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;Lcom/corrodinggames/rts/gameFramework/b/an;)V	a	drawFilterPass
+c	com/corrodinggames/rts/gameFramework/b/l	com/corrodinggames/rts/gameFramework/canvasgl/CircleFilter
+	f	F	a	normalizedLineWidth
+	m	(ILcom/corrodinggames/rts/gameFramework/b/ad;)V	a	applyUniforms
+	m	()Ljava/lang/String;	b	getFragmentShader
+	m	()Ljava/lang/String;	a	getVertexShader
+c	com/corrodinggames/rts/gameFramework/b/m	com/corrodinggames/rts/gameFramework/canvasgl/ShapeFilter
+	m	(ILcom/corrodinggames/rts/gameFramework/b/ad;)V	a	applyUniforms
+	m	()Ljava/lang/String;	b	getFragmentShader
+	m	()Ljava/lang/String;	a	getVertexShader
+c	com/corrodinggames/rts/gameFramework/b/n	com/corrodinggames/rts/gameFramework/canvasgl/FilterGroup
+	f	Lcom/corrodinggames/rts/gameFramework/b/c;	c	cachedOutput
+	f	Ljava/util/List;	a	filters
+	f	Lcom/corrodinggames/rts/gameFramework/b/c;	d	lastInput
+	f	Ljava/util/List;	b	renderTargets
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;Lcom/corrodinggames/rts/gameFramework/b/p;Lcom/corrodinggames/rts/gameFramework/b/o;)Lcom/corrodinggames/rts/gameFramework/b/c;	a	applyFilters
+c	com/corrodinggames/rts/gameFramework/b/o	com/corrodinggames/rts/gameFramework/canvasgl/FilterPassRenderer
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;Lcom/corrodinggames/rts/gameFramework/b/an;)V	a	drawFilterPass
+c	com/corrodinggames/rts/gameFramework/b/p	com/corrodinggames/rts/gameFramework/canvasgl/GLCanvas
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;III)V	a	allocateTexture
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;)V	c	beginRenderTarget
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;)V	b	bindTexture
+	m	()V	b	clearBuffer
+	m	(IIII)V	a	clipRect
+	m	(FFFLcom/corrodinggames/rts/gameFramework/b/ac;Lcom/corrodinggames/rts/gameFramework/b/m;)V	a	drawCircle
+	m	(FFFFLcom/corrodinggames/rts/gameFramework/b/ac;)V	a	drawLine
+	m	([FIILcom/corrodinggames/rts/gameFramework/b/ac;Lcom/corrodinggames/rts/gameFramework/b/m;)V	a	drawPoints
+	m	(Ljava/lang/String;FFLandroid/graphics/Paint;)V	a	drawText
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;IILcom/corrodinggames/rts/gameFramework/b/an;)V	a	drawTexture
+	m	()V	g	endBatches
+	m	()V	e	endRenderTarget
+	m	()V	f	flushBatches
+	m	()Lcom/corrodinggames/rts/gameFramework/b/ab;	a	getIdAllocator
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;)Z	a	queueTextureDeletion
+	m	(Landroid/graphics/Bitmap;)V	a	removeFromAtlas
+	m	()V	d	restore
+	m	()V	c	save
+	m	(Lcom/corrodinggames/rts/gameFramework/b/r;)V	a	setShapeDrawListener
+	m	(II)V	a	setSize
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;)V	d	setTextureParameters
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;IILandroid/graphics/Bitmap;II)V	a	uploadSubImage
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;Landroid/graphics/Bitmap;)V	a	uploadTexture
+c	com/corrodinggames/rts/gameFramework/b/r	com/corrodinggames/rts/gameFramework/canvasgl/ShapeDrawListener
+	m	(ILcom/corrodinggames/rts/gameFramework/b/m;)V	a	beforeDrawShape
+c	com/corrodinggames/rts/gameFramework/b/t	com/corrodinggames/rts/gameFramework/canvasgl/GLES20Canvas
+	f	Ljava/lang/String;	Q	TAG
+	f	Landroid/graphics/RectF;	x	appliedClip
+	f	Z	z	blendEnabled
+	f	Lcom/corrodinggames/rts/gameFramework/b/ae;	l	buffersToDelete
+	f	Z	J	checkErrors
+	f	[F	s	currentMatrixCopy
+	f	I	y	currentProgram
+	f	Lcom/corrodinggames/rts/gameFramework/b/y;	t	currentTransform
+	f	I	u	currentTransformIndex
+	f	Landroid/graphics/Paint;	F	debugPaint
+	f	Landroid/graphics/RectF;	aq	destinationRect
+	f	Lcom/corrodinggames/rts/gameFramework/utility/p;	L	fontCache
+	f	[I	al	framebufferIds
+	f	Lcom/corrodinggames/rts/gameFramework/b/ab;	m	idAllocator
+	f	I	K	loggedErrorCount
+	f	I	Y	matrixOffset
+	f	[F	W	matrixStack
+	f	[F	an	modelMatrixScratch
+	f	Ljava/nio/FloatBuffer;	P	pointBuffer
+	f	[F	ao	premultipliedColor
+	f	[F	d	projectionMatrix
+	f	Ljava/util/ArrayList;	am	renderTargets
+	f	[I	as	scratchIds
+	f	I	f	screenHeight
+	f	I	e	screenWidth
+	f	Lcom/corrodinggames/rts/gameFramework/m/fo;	D	shader
+	f	Lcom/corrodinggames/rts/gameFramework/b/aq;	q	shapeBatch
+	f	Z	o	shapeBatchActive
+	f	Z	A	shapeBufferBound
+	f	I	ad	shapeBufferId
+	f	Lcom/corrodinggames/rts/gameFramework/b/r;	ag	shapeDrawListener
+	f	Lcom/corrodinggames/rts/gameFramework/b/m;	ae	shapeFilter
+	f	[Lcom/corrodinggames/rts/gameFramework/b/x;	g	shapeHandles
+	f	I	Z	shapeProgram
+	f	Ljava/util/Map;	T	shapePrograms
+	f	[F	R	shapeVertices
+	f	Landroid/graphics/RectF;	ap	sourceRect
+	f	Lcom/corrodinggames/rts/gameFramework/b/ak;	a	textureAtlas
+	f	Lcom/corrodinggames/rts/gameFramework/b/ag;	p	textureBatch
+	f	Z	n	textureBatchActive
+	f	I	H	textureBytes
+	f	I	E	textureColor
+	f	I	G	textureCount
+	f	Lcom/corrodinggames/rts/gameFramework/b/h;	r	textureManager
+	f	[Lcom/corrodinggames/rts/gameFramework/b/x;	j	texturedHandles
+	f	I	ac	texturedProgram
+	f	Lcom/corrodinggames/rts/gameFramework/b/ae;	k	texturesToDelete
+	f	Lcom/corrodinggames/rts/gameFramework/utility/p;	v	transformStack
+	f	Lcom/corrodinggames/rts/gameFramework/b/v;	M	unicodeFont
+	f	I	c	viewportHeight
+	f	I	b	viewportWidth
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;III)V	a	allocateTexture
+	m	()V	n	applyClip
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;Landroid/graphics/RectF;Landroid/graphics/RectF;)V	a	batchTexture
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;)V	c	beginRenderTarget
+	m	()V	p	beginTextureBatch
+	m	([Lcom/corrodinggames/rts/gameFramework/b/x;)V	a	bindShapeBuffer
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;)V	b	bindTexture
+	m	()V	r	checkFramebufferStatus
+	m	()V	s	checkFramebufferStatusOes
+	m	()V	k	checkGlError
+	m	()V	j	checkGlErrorIfEnabled
+	m	()V	b	clearBuffer
+	m	([F)V	a	clearBuffer
+	m	()V	t	clearGlErrors
+	m	(IIII)V	a	clipRect
+	m	(ILjava/lang/String;)I	a	compileShader
 	m	(Lcom/corrodinggames/rts/gameFramework/m/fo;)Z	d	compileShader
+	m	()[F	m	copyCurrentMatrix
+	m	([Lcom/corrodinggames/rts/gameFramework/b/x;Ljava/lang/String;Ljava/lang/String;)I	a	createProgram
+	m	(FFFLcom/corrodinggames/rts/gameFramework/b/ac;Lcom/corrodinggames/rts/gameFramework/b/m;)V	a	drawCircle
+	m	(FFFFLcom/corrodinggames/rts/gameFramework/b/ac;)V	a	drawLine
+	m	([FIILcom/corrodinggames/rts/gameFramework/b/ac;Lcom/corrodinggames/rts/gameFramework/b/m;)V	a	drawPoints
+	m	(Ljava/lang/String;FFLandroid/graphics/Paint;)V	a	drawText
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;IILcom/corrodinggames/rts/gameFramework/b/an;)V	a	drawTexture
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;Landroid/graphics/RectF;Landroid/graphics/RectF;Lcom/corrodinggames/rts/gameFramework/b/an;)V	a	drawTexture
+	m	()V	o	enableBlend
+	m	()V	g	endBatches
+	m	()V	e	endRenderTarget
+	m	()V	f	flushBatches
+	m	()Lcom/corrodinggames/rts/gameFramework/b/ab;	a	getIdAllocator
+	m	()Ljava/lang/String;	l	getLogTag
+	m	()Lcom/corrodinggames/rts/gameFramework/b/c;	q	getRenderTarget
+	m	(II[Lcom/corrodinggames/rts/gameFramework/b/x;[I)I	a	linkProgram
+	m	(IZZ)Lcom/corrodinggames/rts/gameFramework/b/v;	a	loadFont
+	m	([Lcom/corrodinggames/rts/gameFramework/b/x;I)V	a	loadHandles
+	m	(Ljava/lang/String;Ljava/lang/Throwable;)V	a	logError
+	m	()V	i	markUniformsDirty
+	m	(I)[F	b	premultiplyColor
+	m	(IF)V	a	prepareShapeDraw
+	m	(Ljava/lang/String;)Ljava/lang/String;	a	preprocessShaderSource
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;)Z	a	queueTextureDeletion
+	m	(Landroid/graphics/Bitmap;)V	a	removeFromAtlas
+	m	(Lcom/corrodinggames/rts/gameFramework/b/an;)V	a	requireTextureFilter
+	m	()V	h	resetGlState
+	m	()V	d	restore
+	m	(F)V	a	rotate
+	m	()V	c	save
+	m	(FF)V	b	scale
+	m	(Lcom/corrodinggames/rts/gameFramework/m/fo;)V	b	setShader
+	m	(Lcom/corrodinggames/rts/gameFramework/b/r;)V	a	setShapeDrawListener
+	m	(II)V	a	setSize
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;I)V	a	setTextureFilter
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;)V	d	setTextureParameters
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;Lcom/corrodinggames/rts/gameFramework/b/c;)V	a	switchRenderTarget
+	m	(II)V	b	trackTextureAllocation
+	m	(FF)V	a	translate
+	m	(Lcom/corrodinggames/rts/gameFramework/m/fo;)V	a	updateShader
+	m	([Lcom/corrodinggames/rts/gameFramework/b/x;FFFF)V	a	uploadModelMatrix
+	m	(I[Lcom/corrodinggames/rts/gameFramework/b/x;)V	a	uploadProjection
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;IILandroid/graphics/Bitmap;II)V	a	uploadSubImage
+	m	(Lcom/corrodinggames/rts/gameFramework/b/c;Landroid/graphics/Bitmap;)V	a	uploadTexture
 	m	(Lcom/corrodinggames/rts/gameFramework/m/fo;)V	c	uploadUniforms
+	m	(I)V	a	useProgram
+	m	(Lcom/corrodinggames/rts/gameFramework/b/m;)V	a	useShapeFilter
 c	com/corrodinggames/rts/gameFramework/b/u	com/corrodinggames/rts/gameFramework/opengl/GlAttributeLocation
+	m	(I)V	a	loadHandle
+c	com/corrodinggames/rts/gameFramework/b/v	com/corrodinggames/rts/gameFramework/canvasgl/FontEntry
+	f	Z	b	bold
+	f	Lcom/corrodinggames/rts/gameFramework/b/t;	d	canvas
+	f	Lcom/corrodinggames/rts/gameFramework/b/a/b;	c	glText
+	f	I	a	size
+c	com/corrodinggames/rts/gameFramework/b/w	com/corrodinggames/rts/gameFramework/canvasgl/UnusedShaderLocation
+	m	(I)V	a	loadHandle
 c	com/corrodinggames/rts/gameFramework/b/x	com/corrodinggames/rts/gameFramework/opengl/GlShaderLocation
 	f	I	a	location
 	f	Ljava/lang/String;	b	name
 	f	I	c	programId
+	m	(I)V	a	loadHandle
 	m	([F)V	a	uploadMatrix4
+c	com/corrodinggames/rts/gameFramework/b/y	com/corrodinggames/rts/gameFramework/canvasgl/TransformState
+	f	Landroid/graphics/RectF;	a	clipRect
 c	com/corrodinggames/rts/gameFramework/b/z	com/corrodinggames/rts/gameFramework/opengl/GlUniformLocation
+	m	(I)V	a	loadHandle
 c	com/corrodinggames/rts/gameFramework/ba	com/corrodinggames/rts/gameFramework/AndroidMusicFactory
 	f	Ljava/util/ArrayList;	c	activeMusicPlayers
 	f	Ljava/util/ArrayList;	a	allMediaPlayers
@@ -6342,8 +6844,12 @@ c	com/corrodinggames/rts/gameFramework/m/i	com/corrodinggames/rts/gameFramework/
 	f	Z	v	drawnOn
 	f	Lcom/corrodinggames/rts/gameFramework/b/t;	b	glCanvas
 	f	Lcom/corrodinggames/rts/gameFramework/b/ac;	d	glPaint
+	f	Z	g	releaseTexturesRequested
+	f	Z	f	showTextureStats
 	f	Landroid/graphics/RectF;	m	sourceRect
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	u	targetImage
+	f	I	e	textureCleanupFrames
+	f	Lcom/corrodinggames/rts/gameFramework/b/d;	j	textureFilter
 	f	Lcom/corrodinggames/rts/gameFramework/b/h;	a	textureManager
 	m	(FFFF)V	a	clipRect
 	m	(FFFFLandroid/graphics/Region$Op;)V	a	clipRect
