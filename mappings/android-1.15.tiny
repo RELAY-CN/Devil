@@ -26,11 +26,13 @@ c	com/corrodinggames/rts/gameFramework/k	com/corrodinggames/rts/gameFramework/Ga
 	f	Lcom/corrodinggames/rts/gameFramework/aj;	bX	gameSaver
 	f	Lcom/corrodinggames/rts/appFramework/ac;	an	gameView
 	f	Lcom/corrodinggames/rts/gameFramework/m/fi;	bL	graphics
+	f	Lcom/corrodinggames/rts/gameFramework/an;	bQ	inputController
 	f	Lcom/corrodinggames/rts/gameFramework/k;	ak	instance
 	f	Lcom/corrodinggames/rts/game/b/b;	bI	map
 	f	Lcom/corrodinggames/rts/gameFramework/i/a;	bW	modEngine
 	f	Lcom/corrodinggames/rts/gameFramework/ax;	bK	musicController
 	f	Lcom/corrodinggames/rts/gameFramework/j/ae;	bU	networkEngine
+	f	Lcom/corrodinggames/rts/gameFramework/k/k;	bR	pathEngine
 	f	Lcom/corrodinggames/rts/gameFramework/bp;	bY	replayEngine
 	f	F	cU	zoom
 	m	(Ljava/lang/String;)Ljava/lang/Integer;	j	getMapLevel
@@ -1477,6 +1479,7 @@ c	com/corrodinggames/rts/game/b/l	com/corrodinggames/rts/game/map/TileSet
 	f	S	n	tilesetIndex
 	m	(Lorg/w3c/dom/Element;)V	a	parseTileset
 c	com/corrodinggames/rts/game/f	com/corrodinggames/rts/game/f
+	m	()V	a	destroy
 	m	(F)Z	b	draw
 	m	(F)Z	e	drawUnitIcon
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
@@ -2073,23 +2076,51 @@ c	com/corrodinggames/rts/game/units/ay	com/corrodinggames/rts/game/units/EditorU
 	m	(Lcom/corrodinggames/rts/game/units/el;)Z	a	matches
 c	com/corrodinggames/rts/game/units/az	com/corrodinggames/rts/game/units/EditorUnitCategory$Sea
 	m	(Lcom/corrodinggames/rts/game/units/el;)Z	a	matches
+c	com/corrodinggames/rts/game/units/b	com/corrodinggames/rts/game/units/AttackMovement
+	f	[I	e	$VALUES
+	f	I	d	bomber
+	f	I	a	normal
+	f	I	b	strafing
 c	com/corrodinggames/rts/game/units/b/a	com/corrodinggames/rts/game/units/air/AirShip
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamBodyImages
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
+	m	()Z	ae	canAttackLandUnits
+	m	()Z	H	canMove
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
 	m	(Z)F	c	getDrawAngle
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	D	isFixedFiring
+	m	()Z	h	isFlying
+	m	()Z	aT	isMoveIgnoringBody
+	m	()Z	aS	isMoveSlidingMode
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
+	m	()Z	aV	rotateTurretWithBody
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/b/b	com/corrodinggames/rts/game/units/air/AirUnit
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	m	iconImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	n	teamIconImages
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()V	L	loadUnitIcons
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
@@ -2104,17 +2135,42 @@ c	com/corrodinggames/rts/game/units/b/c	com/corrodinggames/rts/game/units/air/Am
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamBodyImages
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	f	teamPart1Images
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	g	teamPart2Images
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
+	m	()Z	ae	canAttackLandUnits
+	m	()Z	af	canAttackNotTouchingWaterUnits
+	m	()Z	ac	canAttackUnderwaterUnits
 	m	(F)Z	b	draw
 	m	()Z	aD	drawShadow
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
 	m	(Z)F	c	getDrawAngle
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
 	m	()I	aU	getTurretCount
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
 	m	(I)Landroid/graphics/PointF;	B	getTurretPosition2D
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
+	m	(I)F	t	getTurretTurnSpeedDeceleration
+	m	(I)F	e	getTurretWarmup
+	m	(I)F	f	getTurretWarmupCallDownRate
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	D	isFixedFiring
+	m	()Z	h	isFlying
+	m	()Z	aT	isMoveIgnoringBody
+	m	()Z	aS	isMoveSlidingMode
+	m	()Z	Q	isUnderwater
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
@@ -2132,14 +2188,42 @@ c	com/corrodinggames/rts/game/units/b/f	com/corrodinggames/rts/game/units/air/Dr
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	d	teamBodyImages
+	f	Lcom/corrodinggames/rts/gameFramework/utility/p;	o	transportedUnits
 	f	Lcom/corrodinggames/rts/game/units/a/s;	q	unloadDropshipAction
+	f	F	f	unloadTimer
+	f	Z	g	unloading
+	m	()Z	k	canAttack
+	m	()Z	H	canMove
+	m	()Z	i	canUnloadUnits
+	m	()V	a	destroy
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()I	bE	getDisplayedTransportCapacity
+	m	()I	bD	getDisplayedTransportSlotsUsed
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	()I	bk	getTransportedUnitCount
+	m	()Lcom/corrodinggames/rts/gameFramework/utility/p;	bi	getTransportedUnits
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	bU	isAirUnit
+	m	()Z	D	isFixedFiring
+	m	()Z	h	isFlying
+	m	()Z	bT	isTransport
+	m	()Z	bj	isUnloading
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
+	m	(Lcom/corrodinggames/rts/game/units/ce;)V	c	removeTransportedUnit
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/game/units/b/g	com/corrodinggames/rts/game/units/actions/UnloadDropshipAction
@@ -2157,11 +2241,28 @@ c	com/corrodinggames/rts/game/units/b/i	com/corrodinggames/rts/game/units/air/Gu
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamBodyImages
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
+	m	()Z	H	canMove
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	D	isFixedFiring
+	m	()Z	h	isFlying
+	m	()Z	aS	isMoveSlidingMode
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/b/j	com/corrodinggames/rts/game/units/air/Helicopter
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	bladesImage
@@ -2170,13 +2271,30 @@ c	com/corrodinggames/rts/game/units/b/j	com/corrodinggames/rts/game/units/air/He
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	d	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	f	teamBodyImages
+	m	()Z	k	canAttack
+	m	()Z	H	canMove
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	aM	getReverseSpeedPercentage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	h	isFlying
+	m	()Z	aT	isMoveIgnoringBody
+	m	()Z	aS	isMoveSlidingMode
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
@@ -2220,51 +2338,141 @@ c	com/corrodinggames/rts/game/units/bi	com/corrodinggames/rts/game/units/Terrain
 c	com/corrodinggames/rts/game/units/bk	com/corrodinggames/rts/game/units/DummyNonUnitWithTeam
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 c	com/corrodinggames/rts/game/units/bl	com/corrodinggames/rts/game/units/FogRevealer
+	m	()I	b_	getFogOfWarSightRange
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	r	isUnselectable
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
+c	com/corrodinggames/rts/game/units/bn	com/corrodinggames/rts/game/units/MovableUnit
+	m	()Z	H	canMove
+	m	()Z	h	isFlying
+	m	()Z	Q	isUnderwater
 c	com/corrodinggames/rts/game/units/bo	com/corrodinggames/rts/game/units/bo
+	m	()Z	k	canAttack
+	m	()Z	H	canMove
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	e	getTurretWarmup
+	m	(I)F	f	getTurretWarmupCallDownRate
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
+	m	()Z	D	isFixedFiring
+	m	()Z	h	isFlying
+	m	()Z	Q	isUnderwater
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/bp	com/corrodinggames/rts/game/units/OrderableUnit
 	f	I	ay	activePathCount
 	f	Lcom/corrodinggames/rts/game/units/a;	R	attackMode
+	f	Lcom/corrodinggames/rts/game/units/ce;	T	attackTarget
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	M	cachedBodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	N	cachedShadowImage
+	f	Lcom/corrodinggames/rts/gameFramework/k/c;	aw	pathFollower
 	f	[Lcom/corrodinggames/rts/game/units/bx;	ax	pathNodes
+	f	Lcom/corrodinggames/rts/gameFramework/k/j;	aW	pathRequest
 	f	Landroid/graphics/PointF;	bg	scratchShadowOffset
 	f	Lcom/corrodinggames/rts/gameFramework/utility/am;	bk	scratchTurretPosition
 	f	Lcom/corrodinggames/rts/gameFramework/utility/p;	br	statusEffects
+	f	[Lcom/corrodinggames/rts/game/units/en;	Q	waypoints
 	f	I	O	waypointsCount
+	m	()Z	aE	acceptsMoveOrders
+	m	()V	bc	afterDeath
+	m	()Z	ad	canAttackFlyingUnits
+	m	()Z	ae	canAttackLandUnits
+	m	()Z	af	canAttackNotTouchingWaterUnits
+	m	()Z	ac	canAttackUnderwaterUnits
+	m	()Z	H	canMove
+	m	()V	a	destroy
+	m	()Z	aj	dieOnConstruct
 	m	(F)Z	b	draw
 	m	()Z	aD	drawShadow
 	m	(I)V	Q	ensureWaypointCapacity
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
+	m	(S)Lcom/corrodinggames/rts/game/units/custom/b/n;	a	getAttachmentSlotById
+	m	()I	aO	getAttackMovement
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	az	getBuildTransparencyThreshold
 	m	()Landroid/graphics/Paint;	aA	getDrawPaint
+	m	()I	b_	getFogOfWarSightRange
+	m	()F	aL	getInverseMoveYAxisScaling
+	m	()I	aG	getMainNanoTurretIndex
+	m	()F	l	getMaxAttackRange
+	m	()F	aN	getMaxEnergy
+	m	()F	ak	getMeleeEngagementDistance
+	m	()F	aH	getMinimumAttackRangeAcrossTurrets
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	aK	getMoveYAxisScaling
+	m	()F	Y	getNanoUnbuildSpeed
+	m	()I	aY	getNumBitsOnDeath
 	m	(I)Lcom/corrodinggames/rts/game/units/bx;	R	getPathNode
+	m	()F	aM	getReverseSpeedPercentage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()Landroid/graphics/PointF;	aC	getShadowOffset
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
 	m	()Landroid/graphics/Paint;	R	getShadowPaint
+	m	(I)F	b	getShootDelay
+	m	()I	U	getTechLevel
+	m	()I	bk	getTransportedUnitCount
+	m	()Lcom/corrodinggames/rts/gameFramework/utility/p;	bi	getTransportedUnits
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	G	getTurretAimOffsetSpread
+	m	(I)I	q	getTurretAttachedToIndex
+	m	(I)F	g	getTurretBarrelY
+	m	(I)F	s	getTurretCanAttackMaxAngle
 	m	()I	aU	getTurretCount
 	m	()F	aB	getTurretDrawScale
+	m	(I)F	w	getTurretIdleDir
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
 	m	(I)F	i	getTurretImageDrawOffsetX
 	m	(I)F	j	getTurretImageDrawOffsetY
+	m	(I)F	v	getTurretLimitingMinRangeSquared
+	m	(I)F	u	getTurretLimitingRange
 	m	(I)Lcom/corrodinggames/rts/gameFramework/utility/am;	A	getTurretPosition
 	m	(I)Landroid/graphics/PointF;	B	getTurretPosition2D
+	m	(I)F	C	getTurretRecoilOffset
+	m	(I)F	D	getTurretRecoilOutTime
+	m	(I)F	E	getTurretRecoilReturnTime
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
+	m	(I)F	t	getTurretTurnSpeedDeceleration
+	m	(I)F	e	getTurretWarmup
+	m	(I)F	f	getTurretWarmupCallDownRate
+	m	()V	be	handleDeath
+	m	()Z	ai	isBuilder
+	m	()Z	D	isFixedFiring
+	m	()Z	aI	isMelee
+	m	()Z	aT	isMoveIgnoringBody
+	m	()Z	aS	isMoveSlidingMode
+	m	()Z	i_	isOnScreen
+	m	(I)Z	n	isTurretWarmupNoReset
+	m	()Z	bj	isUnloading
+	m	()Z	aQ	joinsGroupFormations
+	m	()V	bd	markDead
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	()V	S	refreshCachedImages
+	m	()Z	aV	rotateTurretWithBody
 	m	(IFF)V	a	setPathNode
 	m	(F)V	a	update
+	m	()Z	ah	useAsBuilder
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/game/units/bt	com/corrodinggames/rts/game/units/UnitSize
 	f	[Lcom/corrodinggames/rts/game/units/bt;	i	$VALUES
@@ -2283,64 +2491,176 @@ c	com/corrodinggames/rts/game/units/bx	com/corrodinggames/rts/game/units/UnitPat
 c	com/corrodinggames/rts/game/units/c/a	com/corrodinggames/rts/game/units/alien/LadyBug
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	bodyImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	d	teamBodyImages
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	bw	isBio
+	m	()Z	bx	isBug
+	m	()Z	D	isFixedFiring
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/ca	com/corrodinggames/rts/game/units/SpreadingFire
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	a	fireImages
+	m	()Z	k	canAttack
 	m	(F)Z	b	draw
+	m	()F	c_	getHealthBarFraction
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	ai	isBuilder
+	m	()Z	h	isFlying
+	m	()Z	i_	isOnScreen
+	m	()Z	Q	isUnderwater
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
+	m	()Z	d_	showOnMinimap
 	m	(F)V	a	update
+	m	()Z	ah	useAsBuilder
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
+c	com/corrodinggames/rts/game/units/cc	com/corrodinggames/rts/game/units/TransportInterface
+	m	()Z	i	canUnloadUnits
+	m	()I	bk	getTransportedUnitCount
+	m	()Z	bj	isUnloading
+	m	(Lcom/corrodinggames/rts/game/units/ce;)V	c	removeTransportedUnit
 c	com/corrodinggames/rts/game/units/cd	com/corrodinggames/rts/game/units/Tree
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	palmLeavesImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	a	treeImages
+	m	()Z	k	canAttack
 	m	(F)Z	b	draw
+	m	()F	c_	getHealthBarFraction
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	ai	isBuilder
+	m	()Z	h	isFlying
+	m	()Z	i_	isOnScreen
+	m	()Z	Q	isUnderwater
+	m	()Z	p	isUnrepairable
+	m	()Z	r	isUnselectable
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
+	m	()Z	d_	showOnMinimap
 	m	(F)V	a	update
+	m	()Z	ah	useAsBuilder
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/game/units/ce	com/corrodinggames/rts/game/units/Unit
+	f	Lcom/corrodinggames/rts/game/units/bp;	cQ	attachedTo
+	f	Lcom/corrodinggames/rts/game/units/custom/b/n;	cR	attachmentSlot
 	f	F	cw	currentHp
 	f	Z	bX	dead
+	f	J	bY	deathTime
 	f	F	ci	direction
+	f	F	cD	energy
 	f	F	cx	maxHp
+	f	F	cC	maxShield
+	f	F	cl	radius
 	f	Landroid/graphics/PointF;	dI	scratchDrawOffset
 	f	Landroid/graphics/RectF;	dC	scratchDrawRect
 	f	Landroid/graphics/Rect;	dE	scratchFrameRect
 	f	Landroid/graphics/RectF;	dD	scratchShadowRect
+	f	F	cz	shield
 	f	Lcom/corrodinggames/rts/game/p;	bZ	team
+	f	Lcom/corrodinggames/rts/game/units/ce;	cP	transportedBy
 	f	[Lcom/corrodinggames/rts/game/units/ch;	cN	turretStates
+	f	Lcom/corrodinggames/rts/game/units/el;	dB	unitType
+	m	()V	bc	afterDeath
+	m	()Z	cr	allowCaptureWhenNeutralByAI
+	m	()Z	k	canAttack
+	m	()Z	cz	cannotReceivePlayerOrders
+	m	()Z	o	createNeutral
 	m	(Lcom/corrodinggames/rts/gameFramework/m/e;)Lcom/corrodinggames/rts/gameFramework/m/e;	a	createShadowImage
 	m	(Lcom/corrodinggames/rts/gameFramework/m/e;II)Lcom/corrodinggames/rts/gameFramework/m/e;	a	createShadowImage
+	m	()V	a	destroy
 	m	(F)Z	b	draw
 	m	(F)Z	e	drawUnitIcon
 	m	(Lcom/corrodinggames/rts/game/units/a/c;)Lcom/corrodinggames/rts/game/units/a/s;	a	findAction
 	m	()Ljava/util/ArrayList;	N	getActions
+	m	()F	cD	getBuildingSelectionOffset
+	m	()F	cB	getBuildingToFootprintOffsetX
+	m	()F	cC	getBuildingToFootprintOffsetY
+	m	()Landroid/graphics/Rect;	bI	getConstructionFootprint
+	m	()Landroid/graphics/Rect;	bJ	getDisplayFootprint
+	m	()I	bE	getDisplayedTransportCapacity
+	m	()I	bD	getDisplayedTransportSlotsUsed
 	m	(Z)F	c	getDrawAngle
 	m	()Landroid/graphics/PointF;	cA	getDrawOffset
 	m	()Landroid/graphics/RectF;	ci	getDrawRect
+	m	()Landroid/graphics/Rect;	bH	getFootprint
+	m	()F	c_	getHealthBarFraction
+	m	()F	bu	getMass
+	m	()F	aN	getMaxEnergy
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
+	m	()F	w	getNanoBuildSpeed
+	m	()F	ca	getNanoFactorySpeed
+	m	()I	v	getNanoRange
+	m	()F	x	getNanoRepairSpeed
+	m	()Lcom/corrodinggames/rts/game/units/custom/d/b;	cq	getReclaimPrice
+	m	()I	cv	getReclaimSearchRange
 	m	()F	cg	getRenderScale
+	m	()I	ct	getResourceMaxConcurrentReclaimingThis
+	m	()F	f	getResourceRate
 	m	()Landroid/graphics/RectF;	ch	getScaledDrawRect
+	m	()Lcom/corrodinggames/rts/game/units/custom/h;	cu	getSimilarResourcesHaveTag
+	m	()I	bv	getSoftCollisionOnAll
 	m	(I)Landroid/graphics/Rect;	L	getSpriteFrameRect
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
 	m	()Lcom/corrodinggames/rts/game/units/custom/e/f;	cH	getStoredResources
+	m	()Lcom/corrodinggames/rts/game/units/custom/h;	cG	getTags
+	m	()I	U	getTechLevel
+	m	()I	bX	getTransportSlotsNeeded
 	m	()I	aU	getTurretCount
+	m	()F	cQ	getUiTargetRadius
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()V	be	handleDeath
 	m	()Z	cj	hasShadowFrames
+	m	()Z	bU	isAirUnit
+	m	()Z	bw	isBio
+	m	()Z	bx	isBug
+	m	()Z	ai	isBuilder
+	m	()Z	bq	isBuilding
+	m	()Z	cF	isExperimental
+	m	()Z	h	isFlying
+	m	()Z	cL	isImageSmoothingWhenZoomedIn
+	m	()Z	cM	isLowHpFireDisabled
+	m	()Z	cN	isLowHpSmokeDisabled
+	m	()Z	bY	isNanoReclaimRangeMelee
+	m	()Z	bZ	isNanoRepairRangeMelee
+	m	()Z	bV	isNotPassivelyTargeted
+	m	()Z	i_	isOnScreen
+	m	()Z	bT	isTransport
+	m	()Z	Q	isUnderwater
+	m	()Z	p	isUnrepairable
+	m	()Z	r	isUnselectable
+	m	()Z	cy	isUnselectableAsTarget
+	m	()Z	bL	isVisibleToEnemies
+	m	()Z	bW	isWaterUnit
+	m	()V	bd	markDead
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
+	m	()Z	bz	showHealthBarChanges
+	m	()Z	d_	showOnMinimap
+	m	()Z	cR	showSelectionIndicator
+	m	()Z	n	stayNeutral
 	m	(F)V	a	update
+	m	()Z	ah	useAsBuilder
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/game/units/cg	com/corrodinggames/rts/game/units/MovementType
 	f	[Lcom/corrodinggames/rts/game/units/cg;	i	$VALUES
@@ -2848,11 +3168,43 @@ c	com/corrodinggames/rts/game/units/custom/as	com/corrodinggames/rts/game/units/
 	f	F	r	nanoFactorySpeed
 	f	I	o	nanoRange
 	f	F	p	selfRegenRate
+	f	Z	a	shared
 	f	F	h	shieldRegen
 	f	F	f	shootDamageMultiplier
 	f	F	e	shootDelayMultiplier
 	f	Ljava/util/LinkedHashMap;	t	syncedFieldsByName
 	f	F	q	targetHeight
+	m	()Lcom/corrodinggames/rts/game/units/custom/as;	a	copy
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/game/units/custom/as;Lcom/corrodinggames/rts/game/units/custom/l;)V	a	copyChangedFields
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/game/units/custom/as;[Lcom/corrodinggames/rts/game/units/custom/bm;)V	a	copySelectedFields
+	m	(Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/l;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/logicBooleans/VariableScope$CachedWriter;	a	createWriter
+	m	(Lcom/corrodinggames/rts/gameFramework/utility/ae;Ljava/lang/String;Ljava/lang/String;)[Lcom/corrodinggames/rts/game/units/custom/bm;	a	parseFieldList
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	readChanges
+	m	(Ljava/util/LinkedHashMap;Lcom/corrodinggames/rts/game/units/custom/bm;)V	a	registerField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	writeChanges
+c	com/corrodinggames/rts/game/units/custom/at	com/corrodinggames/rts/game/units/custom/DynamicMetadata$MassField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/au	com/corrodinggames/rts/game/units/custom/DynamicMetadata$MaxAttackRangeField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/av	com/corrodinggames/rts/game/units/custom/DynamicMetadata$ShootDelayMultiplierField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/aw	com/corrodinggames/rts/game/units/custom/DynamicMetadata$ShootDamageMultiplierField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/ax	com/corrodinggames/rts/game/units/custom/DynamicMetadata$MoveSpeedField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/ay	com/corrodinggames/rts/game/units/custom/DynamicMetadata$MaxTurnSpeedField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/az	com/corrodinggames/rts/game/units/custom/DynamicMetadata$FogOfWarSightRangeField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
 c	com/corrodinggames/rts/game/units/custom/b/c	com/corrodinggames/rts/game/units/custom/components/DecalManager
 c	com/corrodinggames/rts/game/units/custom/b/d	com/corrodinggames/rts/game/units/custom/components/DecalManagerDecal
 	f	I	O	addBodyFrameMultipliedBy
@@ -2928,11 +3280,72 @@ c	com/corrodinggames/rts/game/units/custom/b/n	com/corrodinggames/rts/game/units
 	f	Z	A	setDrawLayerOnTop
 	f	Z	p	showMiniHp
 	f	Z	E	unloadInCurrentPosition
+c	com/corrodinggames/rts/game/units/custom/ba	com/corrodinggames/rts/game/units/custom/DynamicMetadata$NanoRangeField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bb	com/corrodinggames/rts/game/units/custom/DynamicMetadata$SelfRegenRateField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bc	com/corrodinggames/rts/game/units/custom/DynamicMetadata$TargetHeightField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bd	com/corrodinggames/rts/game/units/custom/DynamicMetadata$NanoFactorySpeedField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/be	com/corrodinggames/rts/game/units/custom/DynamicMetadata$MaxEnergyField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bf	com/corrodinggames/rts/game/units/custom/DynamicMetadata$EnergyField
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	b	setUnitValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bg	com/corrodinggames/rts/game/units/custom/DynamicMetadata$MaxHpField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bh	com/corrodinggames/rts/game/units/custom/DynamicMetadata$HpField
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	b	setUnitValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bi	com/corrodinggames/rts/game/units/custom/DynamicMetadata$MaxShieldField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bj	com/corrodinggames/rts/game/units/custom/DynamicMetadata$ShieldField
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	b	setUnitValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bk	com/corrodinggames/rts/game/units/custom/DynamicMetadata$ShieldRegenField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bl	com/corrodinggames/rts/game/units/custom/DynamicMetadata$ArmourField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
 c	com/corrodinggames/rts/game/units/custom/bm	com/corrodinggames/rts/game/units/custom/DynamicMetadataDynamicField
 	f	I	a	id
 	f	Ljava/lang/String;	b	name
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	()Z	a	isUnitField
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
 c	com/corrodinggames/rts/game/units/custom/bn	com/corrodinggames/rts/game/units/custom/DynamicMetadataFieldWriterFactory
 	f	Lcom/corrodinggames/rts/game/units/custom/l;	a	metadata
+c	com/corrodinggames/rts/game/units/custom/bo	com/corrodinggames/rts/game/units/custom/DynamicMetadataFieldWriterFactoryFieldWriterElement
+	f	Lcom/corrodinggames/rts/game/units/custom/logicBooleans/LogicBoolean;	b	expression
+	f	Lcom/corrodinggames/rts/game/units/custom/bm;	a	field
+	f	Lcom/corrodinggames/rts/game/units/custom/logicBooleans/VariableScope$CachedWriter$Operator;	c	operator
+c	com/corrodinggames/rts/game/units/custom/bp	com/corrodinggames/rts/game/units/custom/DynamicMetadataMetadataDynamicField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	()Z	a	isUnitField
+	m	(Lcom/corrodinggames/rts/game/units/custom/as;D)V	a	setValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
+c	com/corrodinggames/rts/game/units/custom/bq	com/corrodinggames/rts/game/units/custom/DynamicMetadataUnitDynamicField
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;)D	a	getValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;Lcom/corrodinggames/rts/game/units/custom/as;)D	a	getValue
+	m	()Z	a	isUnitField
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	b	setUnitValue
+	m	(Lcom/corrodinggames/rts/game/units/custom/j;D)V	a	setValue
 c	com/corrodinggames/rts/game/units/custom/br	com/corrodinggames/rts/game/units/custom/EffectTemplate
 c	com/corrodinggames/rts/game/units/custom/bs	com/corrodinggames/rts/game/units/custom/EffectTemplateBuiltInEffect
 	f	[Lcom/corrodinggames/rts/game/units/custom/bs;	j	$VALUES
@@ -3005,9 +3418,11 @@ c	com/corrodinggames/rts/game/units/custom/bz	com/corrodinggames/rts/game/units/
 c	com/corrodinggames/rts/game/units/custom/ca	com/corrodinggames/rts/game/units/custom/ProjectileTemplate
 c	com/corrodinggames/rts/game/units/custom/cg	com/corrodinggames/rts/game/units/custom/Turret
 	f	F	af	aimOffsetSpread
+	f	I	x	attachedToIndex
 	f	F	aa	barrelHeight
 	f	F	Z	barrelOffsetX_onOddShots
 	f	F	Y	barrelX
+	f	F	X	barrelY
 	f	F	Q	canAttackMaxAngle
 	f	Lcom/corrodinggames/rts/game/units/custom/h;	O	canOnlyAttackUnitsWithTags
 	f	Lcom/corrodinggames/rts/game/units/custom/h;	P	canOnlyAttackUnitsWithoutTags
@@ -3025,12 +3440,14 @@ c	com/corrodinggames/rts/game/units/custom/cg	com/corrodinggames/rts/game/units/
 	f	F	au	idleSweepSpeed
 	f	F	aG	image_drawOffsetX
 	f	F	aH	image_drawOffsetY
+	f	I	e	index
 	f	F	an	interceptProjectiles_andOverHeight
 	f	F	al	interceptProjectiles_andTargetingGroundUnderDistance
 	f	F	am	interceptProjectiles_andUnderDistance
 	f	Ljava/lang/Float;	aj	laserDefenceEnergyUse
 	f	F	ai	limitingAngle
 	f	F	ag	limitingMinRange
+	f	F	ah	limitingMinRangeSquared
 	f	F	ab	limitingRange
 	f	F	aB	onShoot_freezeBodyMovementFor
 	f	F	p	recoilOffset
@@ -3191,50 +3608,184 @@ c	com/corrodinggames/rts/game/units/custom/i	com/corrodinggames/rts/game/units/c
 	m	(Lcom/corrodinggames/rts/game/units/custom/h;)Z	a	addAll
 	m	(Lcom/corrodinggames/rts/game/units/custom/h;)Z	b	removeAll
 	m	()Lcom/corrodinggames/rts/game/units/custom/h;	a	toCustomTagTags
-c	com/corrodinggames/rts/game/units/custom/j	com/corrodinggames/rts/game/units/custom/j
+c	com/corrodinggames/rts/game/units/custom/j	com/corrodinggames/rts/game/units/custom/CustomUnit
+	f	[Landroid/graphics/PointF;	E	beamOffsets
+	f	[Landroid/graphics/PointF;	F	beamTargetOffsets
 	f	Lcom/corrodinggames/rts/game/units/d/r;	dN	buildQueue
+	f	Lcom/corrodinggames/rts/game/units/custom/l;	x	meta
+	f	F	j	speedMultiplier
+	f	Lcom/corrodinggames/rts/game/units/custom/h;	ef	tags
 	f	Lcom/corrodinggames/rts/gameFramework/utility/p;	B	transportedUnits
+	f	Lcom/corrodinggames/rts/game/units/custom/as;	y	unitData
+	f	F	m	unloadTimer
+	f	Z	n	unloading
+	m	()Z	aE	acceptsMoveOrders
+	m	()Z	cr	allowCaptureWhenNeutralByAI
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;ZZ)V	a	applyMetadata
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;ZZ[Lcom/corrodinggames/rts/game/units/custom/bm;)V	a	applyMetadata
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
+	m	()Z	ae	canAttackLandUnits
+	m	()Z	af	canAttackNotTouchingWaterUnits
+	m	()Z	ac	canAttackUnderwaterUnits
+	m	()Z	H	canMove
+	m	()Z	i	canUnloadUnits
+	m	()Z	cz	cannotReceivePlayerOrders
+	m	()Z	o	createNeutral
+	m	()V	a	destroy
+	m	()Z	aj	dieOnConstruct
 	m	(F)Z	b	draw
 	m	(F)Z	e	drawUnitIcon
+	m	()V	df	ensureMutableUnitData
 	m	(Lcom/corrodinggames/rts/game/units/a/c;)Lcom/corrodinggames/rts/game/units/a/s;	a	findAction
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
+	m	(S)Lcom/corrodinggames/rts/game/units/custom/b/n;	a	getAttachmentSlotById
+	m	()I	aO	getAttackMovement
+	m	()[Landroid/graphics/PointF;	b	getBeamOffsets
+	m	()[Landroid/graphics/PointF;	e_	getBeamTargetOffsets
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	az	getBuildTransparencyThreshold
+	m	()F	cD	getBuildingSelectionOffset
+	m	()F	cB	getBuildingToFootprintOffsetX
+	m	()F	cC	getBuildingToFootprintOffsetY
+	m	()Landroid/graphics/Rect;	bI	getConstructionFootprint
 	m	()Lcom/corrodinggames/rts/game/units/d/q;	cX	getCurrentQueueItem
+	m	()Landroid/graphics/Rect;	bJ	getDisplayFootprint
+	m	()I	bE	getDisplayedTransportCapacity
+	m	()I	bD	getDisplayedTransportSlotsUsed
 	m	(Z)F	c	getDrawAngle
 	m	()Landroid/graphics/PointF;	cA	getDrawOffset
 	m	()Landroid/graphics/Paint;	aA	getDrawPaint
 	m	()Landroid/graphics/RectF;	ci	getDrawRect
+	m	()I	b_	getFogOfWarSightRange
+	m	()Landroid/graphics/Rect;	bH	getFootprint
+	m	()F	c_	getHealthBarFraction
+	m	()F	aL	getInverseMoveYAxisScaling
+	m	()I	aG	getMainNanoTurretIndex
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	aN	getMaxEnergy
+	m	()F	ak	getMeleeEngagementDistance
+	m	()F	aH	getMinimumAttackRangeAcrossTurrets
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	aK	getMoveYAxisScaling
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
+	m	()F	w	getNanoBuildSpeed
+	m	()F	ca	getNanoFactorySpeed
+	m	()I	v	getNanoRange
+	m	()F	x	getNanoRepairSpeed
+	m	()F	Y	getNanoUnbuildSpeed
+	m	()I	aY	getNumBitsOnDeath
 	m	()Lcom/corrodinggames/rts/gameFramework/utility/p;	cY	getQueueItems
 	m	(Lcom/corrodinggames/rts/game/units/a/c;Z)I	a	getQueuedCount
 	m	()I	cW	getQueuedUnitCount
 	m	(Lcom/corrodinggames/rts/game/units/el;)I	i	getQueuedUnitCount
+	m	()Lcom/corrodinggames/rts/game/units/custom/d/b;	cq	getReclaimPrice
+	m	()I	cv	getReclaimSearchRange
 	m	()F	cg	getRenderScale
+	m	()I	ct	getResourceMaxConcurrentReclaimingThis
+	m	()F	f	getResourceRate
+	m	()F	aM	getReverseSpeedPercentage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()Landroid/graphics/PointF;	aC	getShadowOffset
+	m	(I)F	b	getShootDelay
+	m	()Lcom/corrodinggames/rts/game/units/custom/h;	cu	getSimilarResourcesHaveTag
+	m	()I	bv	getSoftCollisionOnAll
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
+	m	()Lcom/corrodinggames/rts/game/units/custom/h;	cG	getTags
+	m	()I	U	getTechLevel
+	m	()I	bX	getTransportSlotsNeeded
+	m	()I	bk	getTransportedUnitCount
+	m	()Lcom/corrodinggames/rts/gameFramework/utility/p;	bi	getTransportedUnits
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	G	getTurretAimOffsetSpread
+	m	(I)I	q	getTurretAttachedToIndex
+	m	(I)F	g	getTurretBarrelY
+	m	(I)F	s	getTurretCanAttackMaxAngle
 	m	()I	aU	getTurretCount
 	m	()F	aB	getTurretDrawScale
+	m	(I)F	w	getTurretIdleDir
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
 	m	(I)F	i	getTurretImageDrawOffsetX
 	m	(I)F	j	getTurretImageDrawOffsetY
+	m	(I)F	v	getTurretLimitingMinRangeSquared
+	m	(I)F	u	getTurretLimitingRange
 	m	(I)Lcom/corrodinggames/rts/gameFramework/utility/am;	A	getTurretPosition
 	m	(I)Landroid/graphics/PointF;	B	getTurretPosition2D
+	m	(I)F	C	getTurretRecoilOffset
+	m	(I)F	D	getTurretRecoilOutTime
+	m	(I)F	E	getTurretRecoilReturnTime
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
+	m	(I)F	t	getTurretTurnSpeedDeceleration
+	m	(I)F	e	getTurretWarmup
+	m	(I)F	f	getTurretWarmupCallDownRate
+	m	()F	cQ	getUiTargetRadius
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()I	do	getUsedTransportSlots
+	m	()V	be	handleDeath
 	m	()Z	cj	hasShadowFrames
+	m	()V	dg	initializeBeamOffsets
+	m	()Z	bU	isAirUnit
+	m	()Z	bw	isBio
+	m	()Z	bx	isBug
+	m	()Z	ai	isBuilder
+	m	()Z	bq	isBuilding
+	m	()Z	cF	isExperimental
+	m	()Z	D	isFixedFiring
+	m	()Z	h	isFlying
+	m	()Z	cL	isImageSmoothingWhenZoomedIn
+	m	()Z	cM	isLowHpFireDisabled
+	m	()Z	cN	isLowHpSmokeDisabled
+	m	()Z	aI	isMelee
+	m	()Z	aT	isMoveIgnoringBody
+	m	()Z	aS	isMoveSlidingMode
+	m	()Z	bY	isNanoReclaimRangeMelee
+	m	()Z	bZ	isNanoRepairRangeMelee
+	m	()Z	bV	isNotPassivelyTargeted
 	m	()Z	cZ	isQueueEmpty
+	m	()Z	bT	isTransport
+	m	(I)Z	n	isTurretWarmupNoReset
+	m	()Z	Q	isUnderwater
+	m	()Z	bj	isUnloading
+	m	()Z	p	isUnrepairable
+	m	()Z	r	isUnselectable
+	m	()Z	cy	isUnselectableAsTarget
+	m	()Z	bL	isVisibleToEnemies
+	m	()Z	bW	isWaterUnit
+	m	()Z	aQ	joinsGroupFormations
+	m	()V	bd	markDead
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/game/units/d/q;)V	a	onQueueItemCompleted
 	m	(Lcom/corrodinggames/rts/game/units/d/q;)V	b	onQueueItemStarted
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
+	m	(Lcom/corrodinggames/rts/game/units/ce;)V	c	removeTransportedUnit
+	m	(Z)V	e	resetTags
+	m	()Z	aV	rotateTurretWithBody
 	m	()V	da	setQueueProgressToComplete
 	m	(Landroid/graphics/PointF;)V	a	setRallyPoint
+	m	(Lcom/corrodinggames/rts/game/units/custom/h;Z)V	a	setTags
+	m	()Z	bz	showHealthBarChanges
+	m	()Z	d_	showOnMinimap
+	m	()Z	cR	showSelectionIndicator
+	m	()V	L	startUnloading
+	m	()Z	n	stayNeutral
+	m	()V	dh	stopUnloading
 	m	(F)V	a	update
+	m	()Z	ah	useAsBuilder
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/custom/CustomUnitMetadata
 	f	Ljava/util/HashMap;	gm	actionsById
 	f	Lcom/corrodinggames/rts/game/units/custom/h;	fv	aiTags
+	f	F	ez	aimOffsetSpread
 	f	Z	cA	allowCaptureWhenNeutralByAI
 	f	F	cN	armourMinDamageToKeep
+	f	I	ec	attackMovement
 	f	Z	cd	autoTriggerCheckWhileNotBuilt
 	f	F	ca	autoTriggerCooldownTime
 	f	Z	ce	availableInDemo
@@ -3247,6 +3798,10 @@ c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/c
 	f	Ljava/lang/String;	gl	cachedDisplayDescription
 	f	Ljava/lang/String;	gk	cachedDisplayName
 	f	Z	ep	canAttack
+	f	Lcom/corrodinggames/rts/game/units/custom/logicBooleans/LogicBoolean;	eq	canAttackFlyingUnits
+	f	Lcom/corrodinggames/rts/game/units/custom/logicBooleans/LogicBoolean;	er	canAttackLandUnits
+	f	Lcom/corrodinggames/rts/game/units/custom/logicBooleans/LogicBoolean;	et	canAttackNotTouchingWaterUnits
+	f	Lcom/corrodinggames/rts/game/units/custom/logicBooleans/LogicBoolean;	es	canAttackUnderwaterUnits
 	f	Z	aP	canNotBeDamaged
 	f	Z	aO	canNotBeDirectlyAttacked
 	f	Z	aT	canNotBeGivenOrdersByPlayer
@@ -3302,9 +3857,11 @@ c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/c
 	f	I	dh	fogOfWarSightRangeWhileNotBuilt
 	f	Landroid/graphics/Rect;	cX	footprint
 	f	I	cr	generation_delay
+	f	F	aG	globalScale
 	f	F	dU	heightChangeRate
 	f	Z	eJ	hideScorchMark
 	f	Z	aI	ignoreInUnitCapCalculation
+	f	Z	dP	ignoreMoveOrders
 	f	Z	ab	imageSmoothing
 	f	Z	aa	imageSmoothingWhenZoomedIn
 	f	Z	am	image_back_always_use_full_image
@@ -3312,6 +3869,7 @@ c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/c
 	f	F	aj	image_offsetH
 	f	I	ah	image_offsetX
 	f	I	ai	image_offsetY
+	f	F	ek	inverseMoveYAxisScaling
 	f	Z	eD	isBio
 	f	Z	eE	isBug
 	f	Z	fp	isBuilder
@@ -3330,10 +3888,14 @@ c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/c
 	f	Z	dE	lock_leg_rotation_with_main_turret
 	f	Z	dD	lock_shadow_rotation_with_main_turret
 	f	Z	gs	logIfCreditResourceUsed
+	f	Lcom/corrodinggames/rts/game/units/custom/cg;	fV	mainNanoTurret
 	f	I	fy	maxEachBase
 	f	I	fx	maxGlobal
 	f	I	eM	maxTransportingUnits
 	f	F	eG	meleeEngangementDistance
+	f	F	dJ	minimumAttackRangeAcrossTurrets
+	f	F	dN	moveAccelerationSpeed
+	f	F	dO	moveDecelerationSpeed
 	f	Z	dY	moveIgnoringBody
 	f	Z	dX	moveSlidingMode
 	f	F	ej	moveYAxisScaling
@@ -3348,6 +3910,7 @@ c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/c
 	f	Z	aY	nanoRangeForRepairIsMelee
 	f	F	bc	nanoReclaimSpeed
 	f	F	bb	nanoRepairSpeed
+	f	F	be	nanoUnbuildSpeed
 	f	F	fD	nonGlobalExtraPriority
 	f	F	fC	nonInBaseExtraPriority
 	f	Z	fN	notPassivelyTargetedByOtherUnits
@@ -3364,6 +3927,7 @@ c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/c
 	f	Lcom/corrodinggames/rts/game/units/custom/d/b;	ch	price
 	f	I	cW	radius
 	f	F	bX	reclaimEffectRate
+	f	Lcom/corrodinggames/rts/game/units/custom/d/b;	ci	reclaimPrice
 	f	I	fA	recommendedInEachBaseNum
 	f	F	fB	recommendedInEachBasePriorityIfUnmet
 	f	Z	bl	removeOnAttack
@@ -3420,7 +3984,9 @@ c	com/corrodinggames/rts/game/units/custom/l	com/corrodinggames/rts/game/units/c
 	f	F	eo	turnAcceleration
 	f	Z	eh	turretMultiTargeting
 	f	Z	dL	turretRotateWithBody
+	f	F	ea	turretSize
 	f	F	eb	turretTurnSpeed
+	f	[Lcom/corrodinggames/rts/game/units/custom/cg;	fQ	turrets
 	f	Lcom/corrodinggames/rts/game/units/a/z;	go	typeInfo
 	f	F	de	uiTargetRadius
 	f	Z	bD	unitsSpawnedOnDeath_setToTeamOfLastAttacker
@@ -3536,6 +4102,9 @@ c	com/corrodinggames/rts/game/units/cz	com/corrodinggames/rts/game/units/UnitTyp
 	m	()I	g	getTechLevel
 	m	()Z	C	isAvailableInDemo
 	m	()V	b	loadResources
+c	com/corrodinggames/rts/game/units/d	com/corrodinggames/rts/game/units/BuilderInterface
+	m	()[Landroid/graphics/PointF;	b	getBeamOffsets
+	m	()[Landroid/graphics/PointF;	e_	getBeamTargetOffsets
 c	com/corrodinggames/rts/game/units/d/a	com/corrodinggames/rts/game/units/buildings/AirFactory
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	bodyT2Image
@@ -3545,6 +4114,7 @@ c	com/corrodinggames/rts/game/units/d/a	com/corrodinggames/rts/game/units/buildi
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	()I	U	getTechLevel
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
 	m	(Lcom/corrodinggames/rts/game/units/d/q;)V	a	onQueueItemCompleted
@@ -3557,9 +4127,19 @@ c	com/corrodinggames/rts/game/units/d/a/a	com/corrodinggames/rts/game/units/buil
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	turretImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	turretLevel2Image
 	f	Lcom/corrodinggames/rts/game/units/a/s;	e	upgradeAntiAirTurretAction
+	m	()Z	ad	canAttackFlyingUnits
+	m	()Z	ae	canAttackLandUnits
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
+	m	()F	l	getMaxAttackRange
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	(I)I	q	getTurretAttachedToIndex
+	m	(I)F	g	getTurretBarrelY
 	m	()I	aU	getTurretCount
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	e	getTurretWarmup
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/cj;	dc	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
@@ -3590,12 +4170,24 @@ c	com/corrodinggames/rts/game/units/d/a/c	com/corrodinggames/rts/game/units/buil
 	f	Lcom/corrodinggames/rts/game/units/a/s;	dQ	upgradeToFlamethrowerAction
 	f	Lcom/corrodinggames/rts/game/units/a/s;	dN	upgradeToGunT2Action
 	f	Lcom/corrodinggames/rts/game/units/a/s;	dO	upgradeToGunT3Action
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	cD	getBuildingSelectionOffset
+	m	()F	cB	getBuildingToFootprintOffsetX
+	m	()F	cC	getBuildingToFootprintOffsetY
+	m	()F	l	getMaxAttackRange
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
 	m	(I)Landroid/graphics/PointF;	B	getTurretPosition2D
+	m	(I)F	C	getTurretRecoilOffset
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/cj;	dc	getUnitType
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
@@ -3654,13 +4246,24 @@ c	com/corrodinggames/rts/game/units/d/aa	com/corrodinggames/rts/game/units/actio
 	m	()Lcom/corrodinggames/rts/game/units/el;	h	getUnitType
 	m	()Z	f	isUnitProduction
 c	com/corrodinggames/rts/game/units/d/ab	com/corrodinggames/rts/game/units/buildings/RepairBay
+	f	[Landroid/graphics/PointF;	i	beamOffsets
+	f	[Landroid/graphics/PointF;	j	beamTargetOffsets
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	deadImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	b	teamBodyImages
+	m	()Z	k	canAttack
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
+	m	()[Landroid/graphics/PointF;	b	getBeamOffsets
+	m	()[Landroid/graphics/PointF;	e_	getBeamTargetOffsets
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()I	v	getNanoRange
+	m	()F	x	getNanoRepairSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	cU	loadResources
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
@@ -3675,6 +4278,7 @@ c	com/corrodinggames/rts/game/units/d/ad	com/corrodinggames/rts/game/units/build
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	()I	U	getTechLevel
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
 	m	(Lcom/corrodinggames/rts/game/units/d/q;)V	a	onQueueItemCompleted
@@ -3737,10 +4341,15 @@ c	com/corrodinggames/rts/game/units/d/c	com/corrodinggames/rts/game/units/buildi
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	f	iconImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	a	teamBodyImages
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	g	teamIconImages
+	m	()Z	k	canAttack
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	g	getTurretBarrelY
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
@@ -3770,10 +4379,20 @@ c	com/corrodinggames/rts/game/units/d/e	com/corrodinggames/rts/game/units/action
 c	com/corrodinggames/rts/game/units/d/f	com/corrodinggames/rts/game/units/buildings/Building
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	p	iconImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	q	teamIconImages
+	m	()Z	H	canMove
 	m	(F)Z	b	draw
+	m	()Landroid/graphics/Rect;	bI	getConstructionFootprint
+	m	()Landroid/graphics/Rect;	bH	getFootprint
+	m	()F	y	getMoveSpeed
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
+	m	()F	z	getTurnSpeed
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
+	m	()Z	bq	isBuilding
+	m	()Z	h	isFlying
+	m	()Z	Q	isUnderwater
 	m	()V	cT	loadUnitIcons
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/game/units/d/g	com/corrodinggames/rts/game/units/buildings/CommandCenter
@@ -3781,10 +4400,17 @@ c	com/corrodinggames/rts/game/units/d/g	com/corrodinggames/rts/game/units/buildi
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	deadImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	b	teamBodyImages
+	m	()Z	k	canAttack
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
 	m	()Landroid/graphics/RectF;	ci	getDrawRect
+	m	()I	b_	getFogOfWarSightRange
+	m	()F	l	getMaxAttackRange
+	m	()I	aY	getNumBitsOnDeath
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
@@ -3800,6 +4426,7 @@ c	com/corrodinggames/rts/game/units/d/h	com/corrodinggames/rts/game/units/buildi
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	()I	U	getTechLevel
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
 	m	(Lcom/corrodinggames/rts/game/units/d/q;)V	a	onQueueItemCompleted
@@ -3823,10 +4450,17 @@ c	com/corrodinggames/rts/game/units/d/j	com/corrodinggames/rts/game/units/buildi
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	g	teamBodyT3Images
 	f	Lcom/corrodinggames/rts/game/units/a/s;	t	upgradeExtractorT2Action
 	f	Lcom/corrodinggames/rts/game/units/a/s;	u	upgradeExtractorT3Action
+	m	()Z	k	canAttack
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()I	aY	getNumBitsOnDeath
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	()I	U	getTechLevel
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
 	m	(Lcom/corrodinggames/rts/game/units/d/q;)V	a	onQueueItemCompleted
@@ -3864,7 +4498,10 @@ c	com/corrodinggames/rts/game/units/d/m	com/corrodinggames/rts/game/units/buildi
 	f	Lcom/corrodinggames/rts/game/units/a/s;	l	upgradeFabricatorT3Action
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	cD	getBuildingSelectionOffset
+	m	()I	aY	getNumBitsOnDeath
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	()I	U	getTechLevel
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
 	m	(Lcom/corrodinggames/rts/game/units/d/q;)V	a	onQueueItemCompleted
@@ -3893,12 +4530,19 @@ c	com/corrodinggames/rts/game/units/d/o	com/corrodinggames/rts/game/units/action
 	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	b	isVisible
 c	com/corrodinggames/rts/game/units/d/p	com/corrodinggames/rts/game/units/buildings/FactoryBuilding
 	f	Lcom/corrodinggames/rts/game/units/d/r;	z	buildQueue
+	m	()Z	k	canAttack
+	m	()V	a	destroy
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/game/units/d/q;	cX	getCurrentQueueItem
+	m	()F	l	getMaxAttackRange
 	m	()Lcom/corrodinggames/rts/gameFramework/utility/p;	cY	getQueueItems
 	m	(Lcom/corrodinggames/rts/game/units/a/c;Z)I	a	getQueuedCount
 	m	()I	cW	getQueuedUnitCount
 	m	(Lcom/corrodinggames/rts/game/units/el;)I	i	getQueuedUnitCount
+	m	(I)F	b	getShootDelay
+	m	(I)F	c	getTurretTurnSpeed
+	m	()V	be	handleDeath
 	m	()Z	cZ	isQueueEmpty
 	m	(Lcom/corrodinggames/rts/game/units/d/q;)V	a	onQueueItemCompleted
 	m	(Lcom/corrodinggames/rts/game/units/d/q;)V	b	onQueueItemStarted
@@ -3969,7 +4613,9 @@ c	com/corrodinggames/rts/game/units/d/t	com/corrodinggames/rts/game/units/buildi
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamFrontT2Images
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	cD	getBuildingSelectionOffset
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	()I	U	getTechLevel
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
 	m	(Lcom/corrodinggames/rts/game/units/d/q;)V	a	onQueueItemCompleted
@@ -3992,10 +4638,20 @@ c	com/corrodinggames/rts/game/units/d/w	com/corrodinggames/rts/game/units/buildi
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	b	teamBodyT2Images
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	h	teamIconImages
 	f	Lcom/corrodinggames/rts/game/units/a/s;	k	upgradeLaserDefenceAction
+	m	()Z	k	canAttack
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	cD	getBuildingSelectionOffset
+	m	()F	cB	getBuildingToFootprintOffsetX
+	m	()F	cC	getBuildingToFootprintOffsetY
+	m	()F	l	getMaxAttackRange
+	m	()F	aN	getMaxEnergy
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	()I	U	getTechLevel
+	m	(I)F	g	getTurretBarrelY
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
@@ -4020,10 +4676,15 @@ c	com/corrodinggames/rts/game/units/d/y	com/corrodinggames/rts/game/units/buildi
 	f	Lcom/corrodinggames/rts/game/units/a/s;	h	launchNukeAction
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	a	teamBodyImages
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamIconImages
+	m	()Z	k	canAttack
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()I	aY	getNumBitsOnDeath
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	g	getTurretBarrelY
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
@@ -4231,25 +4892,55 @@ c	com/corrodinggames/rts/game/units/dz	com/corrodinggames/rts/game/units/UnitTyp
 	m	()V	b	loadResources
 c	com/corrodinggames/rts/game/units/e	com/corrodinggames/rts/game/units/CrystalResource
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	bodyImage
+	m	()Z	k	canAttack
+	m	()Z	o	createNeutral
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
+	m	()F	f	getResourceRate
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	h	isFlying
+	m	()Z	i_	isOnScreen
+	m	()Z	p	isUnrepairable
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
+	m	()Z	n	stayNeutral
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/e/a	com/corrodinggames/rts/game/units/land/ArtilleryTank
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	d	teamBodyImages
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	D	isFixedFiring
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/e/b	com/corrodinggames/rts/game/units/land/Builder
+	f	[Landroid/graphics/PointF;	i	beamOffsets
+	f	[Landroid/graphics/PointF;	j	beamTargetOffsets
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	e	chargeImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	deadImage
@@ -4258,17 +4949,35 @@ c	com/corrodinggames/rts/game/units/e/b	com/corrodinggames/rts/game/units/land/B
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	d	teamBodyImages
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	h	teamIconImages
+	m	()Z	k	canAttack
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
+	m	()[Landroid/graphics/PointF;	b	getBeamOffsets
+	m	()[Landroid/graphics/PointF;	e_	getBeamTargetOffsets
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	e	getTurretWarmup
+	m	(I)F	f	getTurretWarmupCallDownRate
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	D	isFixedFiring
 	m	()V	L	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
+	m	(FLcom/corrodinggames/rts/game/units/d;)V	a	updateBeamOffsets
 c	com/corrodinggames/rts/game/units/e/c	com/corrodinggames/rts/game/units/land/ExperimentalHoverTank
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	shadowImage
@@ -4276,17 +4985,38 @@ c	com/corrodinggames/rts/game/units/e/c	com/corrodinggames/rts/game/units/land/E
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	e	shieldMidImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	f	teamBodyImages
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	turretImage
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	aM	getReverseSpeedPercentage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
+	m	()I	bX	getTransportSlotsNeeded
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	G	getTurretAimOffsetSpread
+	m	(I)F	g	getTurretBarrelY
 	m	()I	aU	getTurretCount
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
 	m	(I)Landroid/graphics/PointF;	B	getTurretPosition2D
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	e	getTurretWarmup
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	cF	isExperimental
+	m	()Z	aT	isMoveIgnoringBody
+	m	()Z	aS	isMoveSlidingMode
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
@@ -4295,62 +5025,136 @@ c	com/corrodinggames/rts/game/units/e/d	com/corrodinggames/rts/game/units/land/E
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	d	teamBodyImages
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	turretImage
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	aM	getReverseSpeedPercentage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
+	m	()I	bX	getTransportSlotsNeeded
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	()I	aU	getTurretCount
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
 	m	(I)Landroid/graphics/PointF;	B	getTurretPosition2D
+	m	(I)F	C	getTurretRecoilOffset
+	m	(I)F	D	getTurretRecoilOutTime
+	m	(I)F	E	getTurretRecoilReturnTime
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
+	m	(I)F	e	getTurretWarmup
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	cF	isExperimental
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/e/e	com/corrodinggames/rts/game/units/land/HeavyHoverTank
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	d	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamBodyImages
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
 	m	(Z)F	c	getDrawAngle
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	D	isFixedFiring
+	m	()Z	aT	isMoveIgnoringBody
+	m	()Z	aS	isMoveSlidingMode
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/e/f	com/corrodinggames/rts/game/units/land/HeavyTank
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	d	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	c	teamBodyImages
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	turretImage
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	aM	getReverseSpeedPercentage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	C	getTurretRecoilOffset
+	m	(I)F	D	getTurretRecoilOutTime
+	m	(I)F	E	getTurretRecoilReturnTime
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/e/g	com/corrodinggames/rts/game/units/land/HoverTank
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	d	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamBodyImages
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
 	m	(Z)F	c	getDrawAngle
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	D	isFixedFiring
+	m	()Z	aT	isMoveIgnoringBody
+	m	()Z	aS	isMoveSlidingMode
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/e/h	com/corrodinggames/rts/game/units/land/HoverUnit
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	m	iconImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	n	teamIconImages
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()V	L	loadUnitIcons
 	m	(F)V	a	update
@@ -4360,14 +5164,38 @@ c	com/corrodinggames/rts/game/units/e/i	com/corrodinggames/rts/game/units/land/H
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	d	teamBodyImages
+	f	Lcom/corrodinggames/rts/gameFramework/utility/p;	h	transportedUnits
 	f	Lcom/corrodinggames/rts/game/units/a/s;	i	unloadHovercraftAction
+	f	F	f	unloadTimer
+	f	Z	g	unloading
+	m	()Z	k	canAttack
+	m	()Z	i	canUnloadUnits
+	m	()V	a	destroy
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()I	bE	getDisplayedTransportCapacity
+	m	()I	bD	getDisplayedTransportSlotsUsed
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	()I	bk	getTransportedUnitCount
+	m	()Lcom/corrodinggames/rts/gameFramework/utility/p;	bi	getTransportedUnits
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	bT	isTransport
+	m	()Z	bj	isUnloading
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
+	m	(Lcom/corrodinggames/rts/game/units/ce;)V	c	removeTransportedUnit
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/game/units/e/j	com/corrodinggames/rts/game/units/actions/UnloadHovercraftAction
@@ -4386,6 +5214,7 @@ c	com/corrodinggames/rts/game/units/e/l	com/corrodinggames/rts/game/units/land/L
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	dN	iconImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	dQ	teamExperimentalIconImages
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	dP	teamIconImages
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()V	cT	loadUnitIcons
 	m	(F)V	a	update
@@ -4396,14 +5225,28 @@ c	com/corrodinggames/rts/game/units/e/m	com/corrodinggames/rts/game/units/land/L
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	f	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamBodyImages
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	turretImage
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	e	getTurretWarmup
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/e/n	com/corrodinggames/rts/game/units/land/MammothTank
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
@@ -4411,27 +5254,57 @@ c	com/corrodinggames/rts/game/units/e/n	com/corrodinggames/rts/game/units/land/M
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	d	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	c	teamBodyImages
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	turretImage
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	aM	getReverseSpeedPercentage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
+	m	(I)F	e	getTurretWarmup
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/e/o	com/corrodinggames/rts/game/units/land/MegaTank
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	d	teamBodyImages
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	turretImage
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/e/p	com/corrodinggames/rts/game/units/land/Tank
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	bodyImage
@@ -4439,27 +5312,52 @@ c	com/corrodinggames/rts/game/units/e/p	com/corrodinggames/rts/game/units/land/T
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	d	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamBodyImages
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	turretImage
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
 	m	(Z)Landroid/graphics/Rect;	b	getSpriteFrameRect
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/e/q	com/corrodinggames/rts/game/units/land/TankDestroyer
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	d	teamBodyImages
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	turretImage
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
+	m	(I)F	b	getShootDelay
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/ea	com/corrodinggames/rts/game/units/UnitType$TurretT3
 	m	(Z)Lcom/corrodinggames/rts/game/units/ce;	a	createUnit
@@ -4619,19 +5517,44 @@ c	com/corrodinggames/rts/game/units/eo	com/corrodinggames/rts/game/units/Waypoin
 	f	Lcom/corrodinggames/rts/game/units/eo;	p	triggerActionWhenInRange
 	f	Lcom/corrodinggames/rts/game/units/eo;	f	unloadAt
 c	com/corrodinggames/rts/game/units/f	com/corrodinggames/rts/game/units/DamagingBorder
+	m	()I	b_	getFogOfWarSightRange
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	r	isUnselectable
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/game/units/g	com/corrodinggames/rts/game/units/g
+	f	[Landroid/graphics/PointF;	b	beamOffsets
+	f	[Landroid/graphics/PointF;	c	beamTargetOffsets
+	m	()Z	k	canAttack
+	m	()Z	H	canMove
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
+	m	()[Landroid/graphics/PointF;	b	getBeamOffsets
+	m	()[Landroid/graphics/PointF;	e_	getBeamTargetOffsets
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	w	getNanoBuildSpeed
+	m	()I	v	getNanoRange
+	m	()F	x	getNanoRepairSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	e	getTurretWarmup
+	m	(I)F	f	getTurretWarmupCallDownRate
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	D	isFixedFiring
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/g/a	com/corrodinggames/rts/game/units/statusEffects/AbstractStatusEffect
 	f	I	a	expiresAt
@@ -4664,6 +5587,8 @@ c	com/corrodinggames/rts/game/units/g/g	com/corrodinggames/rts/game/units/status
 	m	(Lcom/corrodinggames/rts/game/units/bp;Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(Lcom/corrodinggames/rts/game/units/bp;Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/game/units/h	com/corrodinggames/rts/game/units/EditorUnit
+	f	[Landroid/graphics/PointF;	a	beamOffsets
+	f	[Landroid/graphics/PointF;	b	beamTargetOffsets
 	f	Lcom/corrodinggames/rts/game/units/a/s;	p	changeAllianceAction
 	f	Lcom/corrodinggames/rts/game/units/a/s;	C	clearSaveHistoryAction
 	f	Lcom/corrodinggames/rts/game/units/a/s;	j	cloneUnitsAction
@@ -4687,16 +5612,37 @@ c	com/corrodinggames/rts/game/units/h	com/corrodinggames/rts/game/units/EditorUn
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	g	searchIconImage
 	f	Lcom/corrodinggames/rts/game/units/a/s;	y	searchUnitsAction
 	f	Lcom/corrodinggames/rts/game/units/a/s;	w	slowMotionAction
+	m	()Z	k	canAttack
+	m	()Z	H	canMove
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
+	m	()[Landroid/graphics/PointF;	b	getBeamOffsets
+	m	()[Landroid/graphics/PointF;	e_	getBeamTargetOffsets
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	w	getNanoBuildSpeed
+	m	()I	v	getNanoRange
+	m	()F	x	getNanoRepairSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	e	getTurretWarmup
+	m	(I)F	f	getTurretWarmupCallDownRate
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	D	isFixedFiring
 	m	()V	K	loadResources
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
@@ -4706,63 +5652,130 @@ c	com/corrodinggames/rts/game/units/h/a	com/corrodinggames/rts/game/units/water/
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	d	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamBodyImages
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	turretImage
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	aM	getReverseSpeedPercentage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	()I	aU	getTurretCount
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
 	m	(I)Landroid/graphics/PointF;	B	getTurretPosition2D
+	m	(I)F	C	getTurretRecoilOffset
+	m	(I)F	D	getTurretRecoilOutTime
+	m	(I)F	E	getTurretRecoilReturnTime
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
+	m	(I)F	e	getTurretWarmup
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/h/b	com/corrodinggames/rts/game/units/water/BuilderShip
+	f	[Landroid/graphics/PointF;	f	beamOffsets
+	f	[Landroid/graphics/PointF;	g	beamTargetOffsets
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	d	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	e	teamBodyImages
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	turretImage
+	m	()Z	k	canAttack
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
+	m	()[Landroid/graphics/PointF;	b	getBeamOffsets
+	m	()[Landroid/graphics/PointF;	e_	getBeamTargetOffsets
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()I	v	getNanoRange
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
+	m	(I)F	g	getTurretBarrelY
 	m	()I	aU	getTurretCount
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
 	m	(I)Landroid/graphics/PointF;	B	getTurretPosition2D
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
+	m	(I)F	e	getTurretWarmup
+	m	(I)F	f	getTurretWarmupCallDownRate
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	j_	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/h/c	com/corrodinggames/rts/game/units/water/GunBoat
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	d	teamBodyImages
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	bu	getMass
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/h/d	com/corrodinggames/rts/game/units/water/MissileShip
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	b	bodyImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	a	deadImage
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	c	shadowImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	d	teamBodyImages
+	m	()Z	k	canAttack
+	m	()Z	ac	canAttackUnderwaterUnits
 	m	(F)Z	b	draw
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()F	aM	getReverseSpeedPercentage
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/h/e	com/corrodinggames/rts/game/units/water/SubmarineUnit
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	e	bodyImage
@@ -4773,15 +5786,34 @@ c	com/corrodinggames/rts/game/units/h/e	com/corrodinggames/rts/game/units/water/
 	f	Lcom/corrodinggames/rts/game/units/a/s;	j	surfaceSubmarineAction
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	i	teamBodyImages
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	h	teamIconImages
+	m	()Z	k	canAttack
+	m	()Z	ad	canAttackFlyingUnits
+	m	()Z	ae	canAttackLandUnits
+	m	()Z	af	canAttackNotTouchingWaterUnits
+	m	()Z	ac	canAttackUnderwaterUnits
+	m	(Lcom/corrodinggames/rts/game/units/ce;I)V	a	fireAtTarget
 	m	()Ljava/util/ArrayList;	N	getActions
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	c	getBodyImage
+	m	()F	l	getMaxAttackRange
+	m	()F	B	getMoveAccelerationSpeed
+	m	()F	C	getMoveDecelerationSpeed
+	m	()F	y	getMoveSpeed
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	j	getShadowImage
 	m	()F	F	getShadowOffsetX
 	m	()F	G	getShadowOffsetY
+	m	(I)F	b	getShootDelay
+	m	()F	A	getTurnAcceleration
+	m	()F	z	getTurnSpeed
 	m	(I)Lcom/corrodinggames/rts/gameFramework/m/e;	d	getTurretImage
+	m	(I)F	c	getTurretTurnSpeed
+	m	(I)F	r	getTurretTurnSpeedAcceleration
+	m	(I)F	e	getTurretWarmup
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	Q	isUnderwater
 	m	()V	b	loadResources
+	m	()Z	d	onDeath
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(F)V	a	update
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
@@ -4796,7 +5828,9 @@ c	com/corrodinggames/rts/game/units/h/g	com/corrodinggames/rts/game/units/action
 c	com/corrodinggames/rts/game/units/h/h	com/corrodinggames/rts/game/units/water/WaterUnit
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	p	iconImage
 	f	[Lcom/corrodinggames/rts/gameFramework/m/e;	q	teamIconImages
+	m	()Lcom/corrodinggames/rts/game/units/cg;	g	getMovementType
 	m	()Lcom/corrodinggames/rts/gameFramework/m/e;	t	getUnitIcon
+	m	()Z	bW	isWaterUnit
 	m	()V	M	loadUnitIcons
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	read
 	m	(F)V	a	update
@@ -4901,9 +5935,11 @@ c	com/corrodinggames/rts/gameFramework/ae	com/corrodinggames/rts/gameFramework/G
 c	com/corrodinggames/rts/gameFramework/ah	com/corrodinggames/rts/gameFramework/GameObject
 	f	Z	el	deleted
 	f	Lcom/corrodinggames/rts/gameFramework/utility/v;	et	fastGameObjectList
+	f	F	es	height
 	f	J	ej	objectId
 	f	F	eq	positionX
 	f	F	er	positionY
+	m	()V	a	destroy
 	m	(F)Z	b	draw
 	m	(F)Z	e	drawUnitIcon
 	m	(JLjava/lang/Class;Z)Lcom/corrodinggames/rts/gameFramework/ah;	a	getFromId
@@ -4914,6 +5950,124 @@ c	com/corrodinggames/rts/gameFramework/ah	com/corrodinggames/rts/gameFramework/G
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
 c	com/corrodinggames/rts/gameFramework/al	com/corrodinggames/rts/gameFramework/al
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	write
+c	com/corrodinggames/rts/gameFramework/an	com/corrodinggames/rts/gameFramework/InputController
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	T	actionSetRally
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	S	actionUpgrade
+	f	Ljava/util/ArrayList;	al	actions
+	f	[Lcom/corrodinggames/rts/gameFramework/ao;	aj	addGroupToSelection
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	i	aimDown
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	j	aimLeft
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	k	aimRight
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	h	aimUp
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	N	attackMove
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	o	cameraDown
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	p	cameraLeft
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	q	cameraRight
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	n	cameraUp
+	f	[Lcom/corrodinggames/rts/gameFramework/ao;	ak	createGroup
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	G	cycleAirFactories
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	C	cycleBuilders
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	D	cycleExtractors
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	F	cycleLandFactories
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	E	cycleUpgradableFabricators
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	ac	debugAIViewSwitch
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	ab	debugDevModeSwitch
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	U	debugEditor
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	X	debugHideInterface
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	Y	debugHideInterfaceTemp
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	Z	debugInvincibleUnits
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	l	debugLeft
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	ad	debugMapSwitch
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	V	debugPause
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	aa	debugPrintSelectedUnit
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	m	debugRight
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	W	debugSlow
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	ae	debugTakeScreenshot
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	af	debugTakeScreenshotHigh
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	y	deselectUnits
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	K	faster
+	f	Lcom/corrodinggames/rts/gameFramework/ap;	I	gameSpeedSinglePlayerHeader
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	z	goToNotification
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	P	guardUnit
+	f	Lcom/corrodinggames/rts/gameFramework/at;	b	input
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	e	moveDown
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	f	moveLeft
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	g	moveRight
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	d	moveUp
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	H	nextMusicTrack
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	Q	patrol
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	L	pauseGame
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	v	pingMap
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	R	reclaim
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	x	saveGame
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	B	selectCommandCenter
+	f	[Lcom/corrodinggames/rts/gameFramework/ao;	ai	selectGroup
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	A	selectWholeArmy
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	t	sendChat
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	u	sendTeamChat
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	c	shoot
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	w	showMenu
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	J	slower
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	O	stop
+	f	[Lcom/corrodinggames/rts/gameFramework/ao;	ag	unitActions
+	f	Lcom/corrodinggames/rts/gameFramework/ap;	M	unitActionsHeader
+	f	Lcom/corrodinggames/rts/gameFramework/ap;	ah	unitGroupsHeader
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	r	zoomIn
+	f	Lcom/corrodinggames/rts/gameFramework/ao;	s	zoomOut
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/ap;	d	addHeader
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/ao;	a	addHiddenAction
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/ao;	c	addVisibleAction
+	m	(I)I	a	getDigitKeyCode
+	m	(Ljava/lang/String;Ljava/lang/String;)V	a	loadKey
+	m	(Ljava/lang/String;)I	b	parseKeyCode
+	m	(Lcom/corrodinggames/rts/gameFramework/ao;)Ljava/lang/String;	a	serializeBindings
+c	com/corrodinggames/rts/gameFramework/ao	com/corrodinggames/rts/gameFramework/InputControllerButton
+	f	Ljava/util/ArrayList;	c	bindings
+	f	Ljava/lang/String;	a	displayName
+	f	Z	b	visible
+	m	(IZ)Lcom/corrodinggames/rts/gameFramework/ao;	a	bindAxis
+	m	(ILjava/lang/String;I)Lcom/corrodinggames/rts/gameFramework/ao;	a	bindKey
+	m	(Ljava/lang/String;I)Lcom/corrodinggames/rts/gameFramework/ao;	a	bindKey
+	m	()Ljava/lang/String;	d	getConfigKey
+	m	()Z	b	isDown
+	m	()Z	c	isHeader
+	m	()Z	a	isPressed
+	m	(II)Lcom/corrodinggames/rts/gameFramework/ao;	a	setPrimaryKey
+c	com/corrodinggames/rts/gameFramework/ap	com/corrodinggames/rts/gameFramework/InputControllerButtonHeader
+	m	()Z	c	isHeader
+c	com/corrodinggames/rts/gameFramework/aq	com/corrodinggames/rts/gameFramework/InputControllerInputType
+	f	I	a	deviceId
+	f	I	b	modifiers
+	f	Z	d	overridden
+	f	Z	c	wasDown
+	m	()Ljava/lang/String;	c	getDisplayName
+	m	()Z	d	isCleared
+	m	()Z	b	isDown
+	m	()Z	a	isPressed
+c	com/corrodinggames/rts/gameFramework/ar	com/corrodinggames/rts/gameFramework/InputControllerButtonInputKeyboard
+	f	I	e	keyCode
+	m	()Ljava/lang/String;	c	getDisplayName
+	m	()Z	d	isCleared
+	m	()Z	b	isDown
+	m	()Z	a	isPressed
+c	com/corrodinggames/rts/gameFramework/as	com/corrodinggames/rts/gameFramework/InputControllerAxisBinding
+	f	I	f	axisIndex
+	f	Z	j	hasMoved
+	f	F	i	initialValue
+	f	Z	g	inverted
+	f	I	e	joystickIndex
+	m	(Z)F	a	getAxisValue
+	m	()Ljava/lang/String;	c	getDisplayName
+	m	()Z	d	isCleared
+	m	()Z	b	isDown
+	m	()Z	a	isPressed
+c	com/corrodinggames/rts/gameFramework/at	com/corrodinggames/rts/gameFramework/InputControllerInput
+	m	(IIZ)Z	a	isKeyDown
+c	com/corrodinggames/rts/gameFramework/av	com/corrodinggames/rts/gameFramework/InputControllerNullInputType
+	m	()Ljava/lang/String;	c	getDisplayName
+	m	()Z	d	isCleared
+	m	()Z	b	isDown
+	m	()Z	a	isPressed
 c	com/corrodinggames/rts/gameFramework/b/a/a	com/corrodinggames/rts/gameFramework/canvasgl/gltext/AttribVariable
 	f	[Lcom/corrodinggames/rts/gameFramework/b/a/a;	e	$VALUES
 	f	Lcom/corrodinggames/rts/gameFramework/b/a/a;	a	A_Position
@@ -5505,6 +6659,7 @@ c	com/corrodinggames/rts/gameFramework/bn	com/corrodinggames/rts/gameFramework/S
 	f	F	ex	halfFrameHeight
 	f	F	ew	halfFrameWidth
 	f	Z	ey	useFullImage
+	m	()V	a	destroy
 	m	(I)V	N	setFrameHeight
 	m	(I)V	P	setFrameHeightWithExactCenter
 	m	(I)V	M	setFrameWidth
@@ -5752,6 +6907,7 @@ c	com/corrodinggames/rts/gameFramework/f/aa	com/corrodinggames/rts/gameFramework
 	f	Lcom/corrodinggames/rts/game/units/custom/e/f;	a	resources
 	m	()Lcom/corrodinggames/rts/game/units/custom/e/f;	cH	getStoredResources
 	m	()Lcom/corrodinggames/rts/game/units/el;	q	getUnitTypeInterface
+	m	()Z	r	isUnselectable
 	m	(F)V	a	update
 c	com/corrodinggames/rts/gameFramework/f/af	com/corrodinggames/rts/gameFramework/gui/PostBattleStatsInterfaceGraphType
 	f	[Lcom/corrodinggames/rts/gameFramework/f/af;	h	$VALUES
@@ -5957,10 +7113,246 @@ c	com/corrodinggames/rts/gameFramework/j/l	com/corrodinggames/rts/gameFramework/
 	f	I	a	expected
 	f	[I	c	valuesArray
 	f	I	b	warn
+c	com/corrodinggames/rts/gameFramework/k/a	com/corrodinggames/rts/gameFramework/path/DirectAccessPathNodeArrayList
+	f	[Lcom/corrodinggames/rts/gameFramework/k/m;	c	elements
+	f	[Lcom/corrodinggames/rts/gameFramework/k/m;	a	emptyArray
+	f	I	b	size
+	m	(Lcom/corrodinggames/rts/gameFramework/k/m;)Z	a	add
+	m	(Lcom/corrodinggames/rts/gameFramework/k/m;)V	b	addWithoutModCount
+	m	(Lcom/corrodinggames/rts/gameFramework/k/a;)I	a	getInitialModCount
+	m	(Lcom/corrodinggames/rts/gameFramework/k/a;)I	b	getModCountForNext
+	m	(Lcom/corrodinggames/rts/gameFramework/k/a;)I	c	getModCountForRemove
+	m	(Lcom/corrodinggames/rts/gameFramework/k/a;)I	d	incrementModCount
+	m	(II)Ljava/lang/IndexOutOfBoundsException;	a	indexOutOfBounds
+	m	(I)I	a	nextCapacity
+	m	()Lcom/corrodinggames/rts/gameFramework/k/m;	a	popLast
+c	com/corrodinggames/rts/gameFramework/k/b	com/corrodinggames/rts/gameFramework/path/DirectAccessPathNodeArrayListIterator
+	f	I	d	expectedModCount
+	f	I	c	lastReturnedIndex
+	f	Lcom/corrodinggames/rts/gameFramework/k/a;	a	list
+	f	I	b	remaining
+c	com/corrodinggames/rts/gameFramework/k/c	com/corrodinggames/rts/gameFramework/path/FlowFieldFollower
+	m	(Lcom/corrodinggames/rts/game/units/ce;)V	c	drawDebug
+	m	(Lcom/corrodinggames/rts/game/units/ce;)Lcom/corrodinggames/rts/game/units/bx;	a	getLookaheadNode
+	m	(Lcom/corrodinggames/rts/game/units/ce;)Lcom/corrodinggames/rts/game/units/bx;	b	getShortLookaheadNode
+c	com/corrodinggames/rts/gameFramework/k/d	com/corrodinggames/rts/gameFramework/path/FastNodeQueue
+	f	I	b	minScore
+	f	Lcom/corrodinggames/rts/gameFramework/k/a;	c	minScoreNodes
+	f	Lcom/corrodinggames/rts/gameFramework/k/a;	d	otherNodes
+	m	()Lcom/corrodinggames/rts/gameFramework/k/m;	a	poll
+c	com/corrodinggames/rts/gameFramework/k/e	com/corrodinggames/rts/gameFramework/path/FlowFieldPath
+	f	Landroid/graphics/Paint;	c	debugPaint
+	f	Lcom/corrodinggames/rts/gameFramework/k/c;	a	follower
+	f	Lcom/corrodinggames/rts/gameFramework/k/f;	b	grid
+	f	Landroid/graphics/Point;	d	scratchDirection
+	m	(BLandroid/graphics/Point;)V	a	decodeDirection
+	m	(II)B	a	getDirection
+	m	()Lcom/corrodinggames/rts/gameFramework/k/c;	a	getFollower
+	m	()Ljava/util/LinkedList;	b	getNodes
+	m	()Z	c	isFlowField
+	m	()Z	d	isSolved
+	m	(Lcom/corrodinggames/rts/gameFramework/k/j;)Z	a	matchesPath
+c	com/corrodinggames/rts/gameFramework/k/f	com/corrodinggames/rts/gameFramework/path/FlowFieldGrid
+	f	[B	f	closed
+	f	[B	e	directions
+	f	I	b	height
+	f	I	c	targetX
+	f	I	d	targetY
+	f	I	a	width
+	m	(Lcom/corrodinggames/rts/gameFramework/k/o;)B	a	getDirection
+	m	(Lcom/corrodinggames/rts/gameFramework/k/o;)Z	b	hasNoDirection
+	m	(Lcom/corrodinggames/rts/gameFramework/k/o;)Z	c	isClosed
+	m	(Lcom/corrodinggames/rts/gameFramework/k/o;Z)V	a	setClosed
+	m	(Lcom/corrodinggames/rts/gameFramework/k/o;B)V	a	setDirection
+c	com/corrodinggames/rts/gameFramework/k/g	com/corrodinggames/rts/gameFramework/path/FlowFieldFollowerDebug
+	f	Lcom/corrodinggames/rts/gameFramework/k/e;	a	path
+	f	Landroid/graphics/Point;	c	scratchDirection
+	f	Lcom/corrodinggames/rts/game/units/bx;	b	scratchNode
+	m	(Lcom/corrodinggames/rts/game/units/ce;)V	c	drawDebug
+	m	(Lcom/corrodinggames/rts/game/units/ce;)Lcom/corrodinggames/rts/game/units/bx;	a	getLookaheadNode
+	m	(FF)Lcom/corrodinggames/rts/game/units/bx;	a	getNextNode
+	m	(Lcom/corrodinggames/rts/game/units/ce;)Lcom/corrodinggames/rts/game/units/bx;	b	getShortLookaheadNode
+c	com/corrodinggames/rts/gameFramework/k/h	com/corrodinggames/rts/gameFramework/path/MapCosts
+	f	[B	e	buildingCosts
+	f	Z	o	buildingUpdateDeferred
+	f	I	p	buildingUpdates
+	f	[B	j	clearance
+	f	Lcom/corrodinggames/rts/gameFramework/k/k;	q	engine
+	f	Ljava/util/HashMap;	h	groupSizes
+	f	I	c	height
+	f	[S	g	isolatedGroups
+	f	I	i	largestGroupSize
+	f	Lcom/corrodinggames/rts/game/units/cg;	a	movementType
+	f	Landroid/graphics/Point;	n	scratchTile
+	f	[B	d	terrainCosts
+	f	[B	f	unitCosts
+	f	I	b	width
+	m	(Lcom/corrodinggames/rts/game/units/bp;)V	a	buildAndReplaceClearanceCost
+	m	(Lcom/corrodinggames/rts/game/units/bp;)V	b	buildBuildingCosts
+	m	()V	a	buildIsolatedGroups
+	m	()V	c	buildTerrainCosts
+	m	()V	b	buildUnitCosts
+	m	(Lcom/corrodinggames/rts/game/b/b;)I	a	calculateMapChecksum
+	m	(SSS)I	a	floodFillGroup
+c	com/corrodinggames/rts/gameFramework/k/j	com/corrodinggames/rts/gameFramework/path/Path
+	f	F	s	allowedDelay
+	f	Z	v	assigned
+	f	[B	z	buildingCosts
+	f	Z	w	cancelled
+	f	[B	C	clearance
+	f	I	g	creationTick
+	f	S	n	endRadius
+	f	S	l	endX
+	f	S	m	endY
+	f	Lcom/corrodinggames/rts/gameFramework/k/k;	a	engine
+	f	[S	B	isolatedGroups
+	f	Z	r	lowPriority
+	f	Lcom/corrodinggames/rts/game/units/cg;	o	movementType
+	f	I	f	nextPathId
+	f	Ljava/util/LinkedList;	x	nodes
+	f	I	e	pathId
+	f	Z	u	ready
+	f	F	t	remainingDelay
+	f	Ljava/lang/Float;	j	startDirection
+	f	S	h	startX
+	f	S	i	startY
+	f	[B	y	terrainCosts
+	f	[B	A	unitCosts
+	m	()V	g	drawEndpoints
+	m	()V	h	drawPath
+	m	()Lcom/corrodinggames/rts/gameFramework/k/c;	a	getFollower
+	m	()Ljava/util/LinkedList;	b	getNodes
+	m	()Z	c	isFlowField
+	m	()Z	d	isSolved
+	m	()V	e	linkCosts
+	m	(Lcom/corrodinggames/rts/gameFramework/k/j;)Z	a	matchesPath
+	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)V	a	readCompressedPath
+	m	(SSS)V	a	setEnd
+	m	(Ljava/util/LinkedList;)V	a	setNodes
+	m	(Lcom/corrodinggames/rts/game/units/cg;SSLjava/lang/Float;Z)V	a	setStart
+	m	()V	f	unlinkCosts
+	m	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	writeCompressedPath
+c	com/corrodinggames/rts/gameFramework/k/k	com/corrodinggames/rts/gameFramework/path/PathEngine
+	f	Ljava/util/LinkedList;	I	activePaths
+	f	Lcom/corrodinggames/rts/gameFramework/k/h;	B	airCosts
+	f	Lcom/corrodinggames/rts/gameFramework/k/h;	z	buildingCosts
+	f	Ljava/lang/Object;	G	completionLock
+	f	Ljava/util/ArrayList;	u	costList
+	f	[Lcom/corrodinggames/rts/gameFramework/k/h;	v	costs
+	f	Landroid/graphics/Paint;	F	debugPaint
+	f	S	t	height
+	f	Lcom/corrodinggames/rts/gameFramework/k/h;	C	hoverCosts
+	f	Lcom/corrodinggames/rts/gameFramework/k/h;	y	landCosts
+	f	Lcom/corrodinggames/rts/game/b/b;	q	map
+	f	I	r	mapChecksum
+	f	Lcom/corrodinggames/rts/gameFramework/k/h;	x	noneCosts
+	f	Lcom/corrodinggames/rts/gameFramework/k/h;	D	overCliffCosts
+	f	Lcom/corrodinggames/rts/gameFramework/k/h;	E	overCliffWaterCosts
+	f	Ljava/lang/Object;	K	queueLock
+	f	Ljava/util/LinkedList;	J	queuedPaths
+	f	Z	p	running
+	f	Ljava/util/ArrayList;	H	solvers
+	f	Lcom/corrodinggames/rts/gameFramework/k/n;	o	synchronousSolver
+	f	Z	n	threaded
+	f	Lcom/corrodinggames/rts/gameFramework/k/h;	A	waterCosts
+	f	S	s	width
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;Lcom/corrodinggames/rts/gameFramework/k/j;)V	a	assignPath
+	m	()V	b	cancelAllPaths
+	m	()V	i	clearQueuedPaths
+	m	(Z)Lcom/corrodinggames/rts/gameFramework/k/j;	a	createPath
+	m	()Lcom/corrodinggames/rts/gameFramework/k/j;	h	dequeueUrgentPath
+	m	()Ljava/lang/String;	e	describeOverduePaths
+	m	()V	f	dispatchQueuedPaths
+	m	()V	g	drawCosts
+	m	()V	c	drawDebug
+	m	()Lcom/corrodinggames/rts/gameFramework/k/n;	j	findIdleSolver
+	m	(Lcom/corrodinggames/rts/game/units/cg;)Lcom/corrodinggames/rts/gameFramework/k/h;	a	getCosts
+	m	()Z	d	hasOverduePaths
+	m	(Lcom/corrodinggames/rts/game/units/cg;II)Z	a	isBlocked
+	m	(Lcom/corrodinggames/rts/gameFramework/k/h;II)Z	a	isBlocked
+	m	(Lcom/corrodinggames/rts/gameFramework/k/h;IIZ)Z	a	isBlocked
+	m	(Lcom/corrodinggames/rts/game/units/cg;II)Z	b	isBlockedIgnoringBuildings
+	m	(Lcom/corrodinggames/rts/gameFramework/k/j;)V	a	queuePath
+	m	()V	a	rebuildUnitCosts
+	m	(Lcom/corrodinggames/rts/game/b/b;Z)V	a	setupMap
+	m	(Lcom/corrodinggames/rts/gameFramework/k/j;Z)V	a	startPath
+	m	(Lcom/corrodinggames/rts/gameFramework/k/j;Z)V	b	startPathInternal
+	m	(F)V	a	update
+	m	(Lcom/corrodinggames/rts/game/units/bp;)V	a	updateBuildingCosts
+	m	(Lcom/corrodinggames/rts/gameFramework/k/h;Z)V	a	updateCosts
+	m	(Lcom/corrodinggames/rts/gameFramework/k/j;)V	b	waitForPath
+c	com/corrodinggames/rts/gameFramework/k/l	com/corrodinggames/rts/gameFramework/path/PathOpenList
+	f	Lcom/corrodinggames/rts/gameFramework/k/a;	d	nodePool
+	f	I	c	poolMisses
+	f	Lcom/corrodinggames/rts/gameFramework/k/d;	e	queue
+	f	I	a	targetX
+	f	I	b	targetY
+	m	(ISS)V	a	addNode
+	m	()Lcom/corrodinggames/rts/gameFramework/k/m;	a	poll
+	m	(Lcom/corrodinggames/rts/gameFramework/k/m;)V	a	recycle
+	m	(II)V	a	reset
 c	com/corrodinggames/rts/gameFramework/k/m	com/corrodinggames/rts/gameFramework/path/PathOpenListNode
 	f	I	c	score
 	f	S	a	tileX
 	f	S	b	tileY
+c	com/corrodinggames/rts/gameFramework/k/n	com/corrodinggames/rts/gameFramework/path/PathSolver
+	f	[B	c	buildingCosts
+	f	[B	f	clearance
+	f	I	i	costOffset
+	f	[[I	l	costs
+	f	Lcom/corrodinggames/rts/gameFramework/k/j;	D	currentPath
+	f	Lcom/corrodinggames/rts/gameFramework/k/k;	C	engine
+	f	[[B	m	flags
+	f	Ljava/util/LinkedList;	t	flowFieldResult
+	f	Lcom/corrodinggames/rts/gameFramework/k/l;	o	forwardOpenList
+	f	I	h	height
+	f	Z	s	idle
+	f	[S	e	isolatedGroups
+	f	Lcom/corrodinggames/rts/gameFramework/k/h;	n	mapCosts
+	f	I	u	nextSolverId
+	f	Lcom/corrodinggames/rts/gameFramework/k/l;	p	reverseOpenList
+	f	Z	a	running
+	f	Lcom/corrodinggames/rts/gameFramework/k/o;	r	scratchNeighbor
+	f	Lcom/corrodinggames/rts/gameFramework/k/o;	q	scratchNode
+	f	I	v	solverId
+	f	[B	b	terrainCosts
+	f	Ljava/lang/Thread;	w	thread
+	f	[B	d	unitCosts
+	f	Ljava/lang/Object;	x	wakeLock
+	f	I	g	width
+	m	(II)I	c	getReversibleTurnCost
+	m	(II)I	a	getTileCost
+	m	(II)I	b	getTurnCost
+	m	(SSS)V	a	initializeEnd
+	m	(SSLjava/lang/Float;)V	a	initializeStart
+	m	()V	d	resetCosts
+	m	(Ljava/util/LinkedList;)Ljava/util/LinkedList;	a	reversePath
+	m	(Lcom/corrodinggames/rts/game/b/b;)V	a	setupMap
+	m	(Lcom/corrodinggames/rts/gameFramework/k/j;)V	a	setupNewPath
+	m	()V	b	solveCurrentPath
+	m	()V	f	solveFlowField
+	m	()Ljava/util/LinkedList;	e	solvePath
+	m	()V	c	startThread
+	m	(BSS)Ljava/util/LinkedList;	a	traceParents
+	m	()V	a	wakeThread
+c	com/corrodinggames/rts/gameFramework/k/o	com/corrodinggames/rts/gameFramework/path/PathSolverNode
+	f	S	a	tileX
+	f	S	b	tileY
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;B)I	a	getCost
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;B)B	c	getDirection
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;B)Lcom/corrodinggames/rts/gameFramework/k/o;	g	getParent
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;)I	a	getTileCost
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;B)Z	f	hasCost
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;B)Z	b	isClosed
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;B)Z	d	isRoot
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;B)V	e	markRoot
+	m	(SS)Lcom/corrodinggames/rts/gameFramework/k/o;	a	set
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;BZ)V	a	setClosed
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;BI)V	a	setCost
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;BB)V	a	setDirection
+	m	(Lcom/corrodinggames/rts/gameFramework/k/m;)Lcom/corrodinggames/rts/gameFramework/k/o;	a	setFrom
+	m	(Lcom/corrodinggames/rts/gameFramework/k/o;)Lcom/corrodinggames/rts/gameFramework/k/o;	a	setFrom
+	m	(Lcom/corrodinggames/rts/gameFramework/k/n;BLcom/corrodinggames/rts/gameFramework/k/o;)Z	a	tryGetParent
 c	com/corrodinggames/rts/gameFramework/m/a	com/corrodinggames/rts/gameFramework/render/Basic2DGLRenderer
 c	com/corrodinggames/rts/gameFramework/m/aa	com/corrodinggames/rts/gameFramework/render/CanvasRecorderActionType$DrawBitmapMesh_Bitmap_int_int_floatarray_int_intarray_int_Paint
 	m	(Lcom/corrodinggames/rts/gameFramework/m/l;Lcom/corrodinggames/rts/gameFramework/m/cm;)V	a	execute
