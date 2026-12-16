@@ -80,7 +80,7 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 当前 1.15 游戏部分仍有 32 个类、103 个方法、522 个字段未达到可读命名标准。桌面三版 RUDP 的统计范围内声明均已有映射；覆盖表仍排除 `PendingClientSocket`、`pendingClients`、`sendPendingAcks` 和 `in`，因为保守筛选会剔除含 `pending` 或过短的名称。空实现、仅序列化或写入而没有可区分消费的状态、缺少来源的碰撞类型和反射依赖的名称继续保留。以上统计不是对已具名成员语义准确性的保证。
 
-Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 1,215 / 1,609（75.51%）、6,622 / 9,355（70.79%）、6,452 / 10,787（59.81%）。本批输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别。时间读取使用两个平台共有的错误消息。
+Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 1,293 / 1,609（80.36%）、6,992 / 9,355（74.74%）、7,137 / 10,787（66.16%）。本批输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别。时间读取使用两个平台共有的错误消息。
 
 航点、统计与集合批次因原 APK 缺失，曾使用经独立原始 ASM 核验的逆映射恢复 JAR。文件、资源与文本批次重新取得摘要完全相同的原 APK，直接转换并逐字节复现此前的 2,241 条结构规则。枚举批次复核了 APK 和转换 JAR 的摘要，重新导出的 2,136 类、13,811 字段、15,292 方法的 ASM 记录与原始记录逐字节相同。当前转换 JAR SHA-256 为 `a2c8a5068df960f6be2c36eacc92bfcb68b76110447875f9e4086ea9bd1cce04`，类内容摘要为 `cad919dabc5bd99f4dc9e3ba51ea7a96db118ebfb1ece0f1986f01a889b37406`，已写入产物首行。ASM 比较覆盖声明、指令与异常表，完整 APK 资源与游戏运行仍需单独验收。
 
@@ -154,6 +154,12 @@ CanvasGL 批次相对 `91a9545` 新增 507 个映射声明（39 类、214 方法
 - `DynamicMetadata` 按注册键关联 19 个字段实现。生命、护盾和能量直接读写单位，另 16 项参与模板差异同步。首次修改共享模板时，单位先复制动态数据。
 - `InputController` 与引擎初始化分别注册公开和隐藏动作。通过注册字符串、字段写入及设置文件读写，区分按键的显示名称、配置键和绑定状态。
 - `PathOpenList.poll` 取出最低分节点并在返回前将其放回对象池。流场的方向与关闭标志使用独立数组，按 `x * height + y` 索引。路径请求按剩余时限调度，求解器完成后清除代价表引用并通知等待方。
+
+地图和引擎批次相对 `732e2c6` 新增 1,135 个声明（78 类、370 方法、687 字段）。两个 `id` 字段因名称过短不计入可读率。独立结构规则增至 9,172 条，原有名称全部保留。
+
+- `MapTriggerParser` 从地图对象读取激活条件、延时和单位筛选项。`TriggerLinks` 至少需要一个激活的关联项，开启 `requireAll` 后还要求所有关联项都激活。`repeatCount` 对应同名配置键，未确认原版会依此限制重复次数。
+- `worldToTile` 和 `tileToWorld` 都将结果写入 `convertedX/Y`。`snapToTileOrigin` 依次调用两者，`tileToWorldCenter` 另加半格。地图加载时按相同顺序填充原尺寸和半尺寸图集，核对两个索引是否一致。
+- `EffectTemplate.spawn` 将模板属性写入效果实例，更新和绘制分别消费寿命、动画和图像帧。音效沿 `R.raw`、工厂加载和字段写入确认 29 个资源。界面的九宫格绘制分别按纹理比例和目标位置计算两个矩形。
 
 统计分母包含全部游戏类（含内部类），方法排除构造器、类初始化器、synthetic 和 bridge，字段排除 synthetic。覆盖数包含新增语义名与原本保留的可读名称；短混淆名（含 `a_` 等形式）、编号名、指纹名和 `PENDING` 名不计入。匿名类仅在所属类已具名时随外部类计入。重写方法沿真实继承关系同步名称，静态和私有方法不会因此计入。
 
@@ -282,6 +288,7 @@ java src/verification/java/AndroidFileNamesSmoke.java android-1.15-named.jar
 java src/verification/java/AndroidCanvasGLSmoke.java android-1.15-named.jar
 java src/verification/java/AndroidPathSmoke.java android-1.15-named.jar
 java src/verification/java/AndroidUnitDataSmoke.java android-1.15-named.jar
+java src/verification/java/AndroidTriggersSmoke.java android-1.15-named.jar
 ```
 
 `RudpRuntimeSmoke` 验证 Timer 的调度状态、守护线程回调与终止，以及输入/输出流的缓存和失败路径；仅打开并关闭本地未连接 UDP socket。`AndroidCollectionsSmoke` 验证列表扩容与迭代器修改、延迟操作回收、队列环绕、字节切片与缓冲区复用、对象池容量和历史查询边界。`AndroidArchiveSmoke` 检查 rwmod 路径边界、归档内分隔符、实际 ZIP 字符集读取和缺失归档失败，并清理自己创建的临时文件。Android 规则复现和全标识改名检查入口为 `VerifyAndroidKt`，先运行 `gradle verificationClasses installDist`，再执行（Windows classpath 分隔符为 `;`，其他平台改为 `:`）：
@@ -309,6 +316,8 @@ SAF 文件访问、资源预测与文件后端批次相对 `e5a324c` 新增 269 
 CanvasGL 批次通过离线编译、`verifyContexts`、独立规则及产物复现、歧义和证据损坏检查。1,637 类改名重排后恢复 7,450 个名称，11,738 个方法体逆映射差异为零，十个 smoke 入口均通过。`AndroidCanvasGLSmoke` 在旧 JAR 上因缺少 `RawTexture` 失败。在新 JAR 上核对了 5×13 图像分配为 8×16、零宽与整幂边界、字形顶点浮点位模式，以及缓冲区复用时缩短和清空后的游标与顶点数。测试不创建 GLES 上下文，本批未重跑桌面三版完整回归。
 
 单位、输入与寻路批次复现 Android 独立规则与四项产物。1,637 类改名重排后恢复 8,843 个名称，11,738 个方法体逆映射差异为零。旧命名 JAR 缺少 `PathOpenList` 和 `DynamicMetadata.shared`。在新 JAR 上，`AndroidPathSmoke` 直接填充原版队列分组，检查最低分、同分节点、重置回收与非方形流场的独立单元格。`AndroidUnitDataSmoke` 核对注册表、同步范围和副本修改不影响模板。完整寻路、单位移动和设备按键未在游戏内运行。
+
+地图和引擎批次通过三版桌面 `verifyMappings`、`verifyContexts`、Android 独立规则与四项产物复现。1,637 类改名重排后恢复 9,978 个名称，11,738 个方法体逆映射差异为零，13 个 smoke 入口均通过。`AndroidTriggersSmoke` 在旧命名 JAR 上因缺少 `MapTrigger` 失败，在新 JAR 上验证空组、任一激活、全部激活和取消激活。测试直接构造关联组，未在设备中加载地图或播放音效。
 
 此前配置测试在构造 `UnitConfig` 时因缺少 `android.graphics.PointF` 失败，资源测试在内置资源初始化触发语言环境解析时因缺少 `android.content.Context` 失败，均未计为通过。文本数学类静态初始化直接创建 `PointF`，未执行其运行测试。这些名称由静态数据流、原始 ASM/`javap` 取证和映射回归核验。SAF 的真实设备 I/O、完整文件后端、Canvas、音频和 GLES 未在 Android 设备运行。独立审查只覆盖定向抽查，完整游戏与所有新增名称的逐项运行验收未执行。
 
