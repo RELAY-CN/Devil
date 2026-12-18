@@ -480,35 +480,162 @@ c	com/corrodinggames/rts/gameFramework/ax	com/corrodinggames/rts/gameFramework/M
 c	a/a/a/e	net/rudp/impl/NULSegment
 	m	()Ljava/lang/String;	a	getType
 c	com/corrodinggames/rts/gameFramework/j/ae	com/corrodinggames/rts/gameFramework/net/NetworkEngine
+	f	Ljava/util/ArrayList;	O	bans
+	f	I	t	broadcastPort
+	f	Lcom/corrodinggames/rts/gameFramework/j/ap;	aM	broadcastWorker
+	f	Lcom/corrodinggames/rts/gameFramework/j/a;	aE	chatLog
+	f	Z	v	chatOnly
+	f	I	aj	checksumFrame
 	f	Ljava/lang/Object;	aS	connectionIdLock
 	f	Ljava/util/concurrent/ConcurrentLinkedQueue;	aO	connections
+	f	F	K	currentStepRate
+	f	Lcom/corrodinggames/rts/gameFramework/j/j;	aD	customMapData
+	f	Lcom/corrodinggames/rts/gameFramework/j/ao;	bH	defaultServerPrompt
+	f	I	ar	desyncErrorCount
+	f	Z	au	disableDesyncFixing
+	f	Ljava/util/concurrent/ConcurrentLinkedQueue;	bk	discoveredServers
+	f	Lcom/corrodinggames/rts/gameFramework/j/ay;	ao	gameChecksum
+	f	Z	aY	gameHasBeenStarted
 	f	Lcom/corrodinggames/rts/gameFramework/j/as;	aA	gameSetup
+	f	Z	I	hasProxyControl
 	f	Ljava/util/concurrent/ConcurrentLinkedQueue;	aP	incomingPacketQueue
 	f	Z	D	isServer
+	f	Lcom/corrodinggames/rts/gameFramework/j/bb;	bI	joinTask
+	f	Ljava/lang/String;	by	lastJoinedServerId
+	f	I	bs	lastResyncFrame
+	f	Lcom/corrodinggames/rts/game/p;	A	localPlayer
+	f	Ljava/lang/String;	u	mapNameOverride
+	f	Ljava/lang/String;	aB	mapPath
+	f	Ljava/util/Timer;	bG	masterServerUpdateTimer
+	f	I	m	networkPort
 	f	Z	C	networked
 	f	I	aR	nextConnectionId
+	f	I	Z	nextStepFrame
+	f	J	w	nextUnitId
+	f	Z	an	paused
+	f	Ljava/util/Timer;	aJ	pingTimer
+	f	Lcom/corrodinggames/rts/gameFramework/j/bj;	aK	pingerTask
+	f	Ljava/lang/String;	y	playerName
+	f	J	aw	playerUpdateRequestedAtMillis
+	f	Ljava/lang/String;	aV	publicAddress
+	f	Ljava/lang/Boolean;	aW	publicPortOpen
+	f	Z	bB	registerConnectionSent
+	f	Z	bb	returnCountdownActive
+	f	F	bc	returnCountdownSeconds
+	f	Z	ba	returnToBattleroomRequested
+	f	Lcom/corrodinggames/rts/gameFramework/j/j;	aC	savedGameData
+	f	Ljava/lang/String;	bj	serverListError
+	f	Z	aq	suppressDesyncErrors
+	f	Ljava/lang/Thread;	aF	tcpServerThread
+	f	Lcom/corrodinggames/rts/gameFramework/j/bc;	aG	tcpServerWorker
+	f	Ljava/lang/Object;	bF	teamLock
+	f	Ljava/lang/Thread;	aH	udpServerThread
+	f	Lcom/corrodinggames/rts/gameFramework/j/bc;	aI	udpServerWorker
+	f	I	az	unitsMaxCap
+	f	I	ay	unitsMaxDefault
 	f	Z	G	useSavedSinglePlayerRules
+	m	(Lcom/corrodinggames/rts/gameFramework/j/f;)V	a	addLanServer
+	m	(Z)Z	d	areAllPlayersReady
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;Ljava/lang/String;I)Z	a	banConnection
+	m	()V	n	broadcastServerInfo
+	m	()V	a	calculateGameChecksum
+	m	(I)V	f	cancelNotification
+	m	()V	I	clearBans
 	m	(Ljava/lang/String;Ljava/lang/String;)V	b	closeBattleroom
+	m	(Ljava/lang/String;Z)Ljava/net/Socket;	b	connectSocketToServer
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;ILjava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/j/c;	b	createForwardedConnection
+	m	(Landroid/app/NotificationManager;Ljava/lang/String;Ljava/lang/String;)V	a	createNotificationChannel
+	m	(Landroid/app/NotificationManager;)V	a	createNotificationChannels
+	m	()J	f	currentTimeMillis
 	m	(Ljava/lang/String;)V	b	disconnect
+	m	(Ljava/lang/String;)V	c	disconnectAllConnections
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;Lcom/corrodinggames/rts/game/p;Ljava/lang/String;Ljava/lang/String;)V	a	dispatchChatMessage
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;Lcom/corrodinggames/rts/game/p;Ljava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/gameFramework/j/c;)V	a	dispatchChatMessage
+	m	(Lcom/corrodinggames/rts/game/p;)Lcom/corrodinggames/rts/gameFramework/j/c;	e	findConnectionForTeam
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;I)Lcom/corrodinggames/rts/gameFramework/j/c;	a	findForwardedConnection
+	m	(Lcom/corrodinggames/rts/game/p;)Lcom/corrodinggames/rts/gameFramework/j/c;	c	findOpenConnectionForTeam
+	m	(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	c	formatChatMessage
+	m	(I)Ljava/lang/String;	b	getAIDifficultyName
+	m	()Ljava/util/ArrayList;	c	getAIDifficultyOptions
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;)Lcom/corrodinggames/rts/gameFramework/j/ax;	c	getBanEntry
+	m	()Landroid/bluetooth/BluetoothAdapter;	E	getBluetoothAdapter
+	m	(Ljava/lang/String;)Ljava/lang/String;	m	getChatCommandName
+	m	()Ljava/lang/String;	F	getEnabledModsSummary
+	m	(I)Ljava/lang/String;	a	getFogModeName
 	m	()Ljava/lang/String;	G	getNetworkMapPath
+	m	()J	h	getNextUnitId
+	m	()I	e	getStartingCredits
+	m	(I)I	d	getStartingCreditsForOption
+	m	()Ljava/util/ArrayList;	d	getStartingUnitOptions
+	m	(I)Ljava/lang/String;	c	getStartingUnitsName
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;Lcom/corrodinggames/rts/game/p;Ljava/lang/String;Ljava/lang/String;)Z	b	handleChatCommand
+	m	(ILcom/corrodinggames/rts/game/p;)Z	a	isPlayerColorTaken
+	m	()Z	H	isServerOrHasProxyControl
+	m	()Z	u	isUdpEnabled
+	m	(Lcom/corrodinggames/rts/game/p;)V	f	kickTeamAndAttachedPlayer
+	m	(Ljava/lang/String;)V	d	logNetwork
+	m	(Ljava/lang/String;)V	l	logNetworkDebug
+	m	(Lcom/corrodinggames/rts/game/p;I)V	a	moveTeamToSlot
+	m	(Lcom/corrodinggames/rts/game/p;I)V	c	moveTeamToSlotInternal
+	m	(Lcom/corrodinggames/rts/gameFramework/j/ba;)V	a	overrideTeamLayout
+	m	(Lcom/corrodinggames/rts/gameFramework/j/ba;)V	b	overrideTeamLayoutInternal
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)V	d	processGamePacket
+	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)V	a	processSystemPacket
+	m	()V	g	quickResync
+	m	()V	Q	randomizeGameSeed
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;ILjava/lang/String;Ljava/lang/String;)V	a	receiveChatMessage
+	m	()Z	v	reconnectToServer
 	m	()V	w	registerConnection
+	m	()V	L	removeClosedConnections
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;)V	a	removeConnection
+	m	(Ljava/lang/String;Z)V	a	reportDesync
+	m	(Lcom/corrodinggames/rts/game/p;I)V	b	requestAllyTeamChange
+	m	(Lcom/corrodinggames/rts/game/p;)V	d	requestKickTeam
+	m	()V	p	requestPlayerUpdate
+	m	(Z)V	a	resetNetworkState
+	m	(Ljava/lang/String;)Ljava/lang/String;	n	sanitizePlayerName
+	m	(Lcom/corrodinggames/rts/gameFramework/e;)V	a	scheduleCommand
+	m	()V	x	scheduleReturnToBattleroom
 	m	(Ljava/lang/String;)V	k	sendChatMessage
+	m	(Ljava/lang/String;Lcom/corrodinggames/rts/gameFramework/j/c;)V	a	sendCommandError
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;)V	e	sendIncorrectPassword
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;Ljava/lang/String;)V	b	sendKick
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;Lcom/corrodinggames/rts/gameFramework/j/bi;)V	a	sendPacketOnConnection
+	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)V	b	sendPacketToAll
+	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)V	g	sendPacketToAllIncludingRelay
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)V	c	sendPacketToClients
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)V	h	sendPacketToServer
+	m	()V	q	sendPlayerUpdateNow
+	m	(Ljava/lang/String;)V	i	sendQuickCommand
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;)V	f	sendRegisterConnection
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;[BZ)V	a	sendResyncSave
+	m	(ZZZ)V	a	sendResyncSave
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;)V	d	sendServerInfo
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;Z)Z	a	sendStartGame
 	m	(Ljava/lang/String;)V	h	sendSystemMessage
+	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)V	f	sendToNonRelayConnections
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;)V	b	sendUpdatePlayer
 	m	(FLjava/lang/String;)V	a	setCurrentStepRate
+	m	(Z)V	c	setGamePaused
+	m	(Landroid/app/Notification$Builder;Ljava/lang/String;)V	a	setNotificationChannelId
+	m	(Ljava/lang/String;)Ljava/lang/String;	a	setPlayerName
+	m	(ZLjava/lang/String;Ljava/lang/Boolean;)V	a	setPublicAddressInfo
+	m	()V	R	setupServerPlayerAndPinger
 	m	()Z	m	shouldGameBePaused
+	m	(Ljava/lang/String;Ljava/lang/String;)V	a	showChatMessageInGame
+	m	(Ljava/lang/String;Ljava/lang/String;)V	d	showChatNotification
+	m	()V	Y	showMultiplayerNotification
 	m	()V	j	showPlayerListPopup
+	m	(Lcom/corrodinggames/rts/gameFramework/j/ao;)V	a	showServerPrompt
+	m	()V	D	startMasterServerUpdates
+	m	()V	V	startNetworkGame
+	m	()Z	t	startServer
 	m	()Z	s	startSingleplayerServer
+	m	()V	C	stopMasterServerUpdates
+	m	(F)V	a	update
 	m	()V	b	updateAIDifficulty
+	m	(Lcom/corrodinggames/rts/game/p;)Z	b	updateAIName
+	m	(F)V	b	updateDesyncRecovery
 	m	()Z	B	updateNamesOfAI
 c	com/corrodinggames/rts/gameFramework/j/bg	com/corrodinggames/rts/gameFramework/net/OutputNetStream
 	f	Ljava/util/LinkedList;	e	blockStack
@@ -681,6 +808,8 @@ c	a/a/h	net/rudp/ReliableSocket
 	f	Ljava/util/ArrayList;	u	sendQueue
 	f	I	n	soTimeout
 	f	Ljava/net/DatagramSocket;	c	socket
+	f	Ljava/util/ArrayList;	t	socketListeners
+	f	I	q	stateAtClose
 	f	Ljava/util/ArrayList;	g	stateListeners
 	f	Ljava/lang/Object;	r	stateLock
 	f	Z	i	timersRunning
@@ -689,6 +818,7 @@ c	a/a/h	net/rudp/ReliableSocket
 	m	()V	b	closeTransport
 	m	(II)I	a	compareSeq
 	m	(Ljava/lang/String;)V	a	debugPrint
+	m	()V	f	fireConnectionAttemptFailed
 	m	()V	g	fireConnectionClosed
 	m	()Ljava/net/SocketAddress;	c	getPeerSocketAddress
 	m	()V	h	handleConnectionFailure
@@ -908,6 +1038,7 @@ c	com/corrodinggames/rts/gameFramework/utility/ae	com/corrodinggames/rts/gameFra
 	m	(Ljava/lang/String;Ljava/lang/String;)V	n	trackRead
 	m	(Ljava/lang/String;)Ljava/lang/String;	e	unescapeNewlines
 	m	()V	a	validateUsedKeys
+c	a/a/a	net/rudp/ClientDatagramHandler
 c	a/a/a/i	net/rudp/impl/Timer
 	f	Z	f	cancelled
 	f	J	d	delayMillis
@@ -929,6 +1060,7 @@ c	a/a/a/i	net/rudp/impl/Timer
 	m	()V	e	terminate
 c	a/a/b	net/rudp/ReliableServerSocket
 	f	Ljava/util/ArrayList;	h	acceptQueue
+	f	Ljava/util/HashMap;	k	clientDatagramHandlers
 	f	Ljava/util/HashMap;	i	clientSockets
 	f	Z	g	closed
 	f	La/a/c;	a	connectionFilter
@@ -9704,6 +9836,8 @@ c	com/corrodinggames/rts/game/units/u	com/corrodinggames/rts/game/units/actions/
 	m	(Lcom/corrodinggames/rts/game/units/ce;Z)Z	c	onClick
 c	com/corrodinggames/rts/game/units/v	com/corrodinggames/rts/game/units/actions/editor/SearchUnitsCallback
 	f	Lcom/corrodinggames/rts/game/units/u;	a	action
+	m	()V	a	onCancel
+	m	(Ljava/lang/String;)V	a	onSubmit
 c	com/corrodinggames/rts/game/units/w	com/corrodinggames/rts/game/units/actions/editor/DebugTooltipsAction
 	m	()Ljava/lang/String;	a	getDescription
 	m	()Ljava/lang/String;	b	getDisplayName
@@ -12434,6 +12568,19 @@ c	com/corrodinggames/rts/gameFramework/j/a	com/corrodinggames/rts/gameFramework/
 	m	(ILjava/lang/String;Ljava/lang/String;Lcom/corrodinggames/rts/gameFramework/j/c;)V	a	addMessage
 	m	()Ljava/lang/String;	b	getHtml
 	m	()Ljava/lang/String;	a	getText
+c	com/corrodinggames/rts/gameFramework/j/aa	com/corrodinggames/rts/gameFramework/network/RemoveGameFromMasterServerRunnable
+c	com/corrodinggames/rts/gameFramework/j/ab	com/corrodinggames/rts/gameFramework/network/UpdateGameOnMasterServerRunnable
+c	com/corrodinggames/rts/gameFramework/j/ac	com/corrodinggames/rts/gameFramework/network/GetGameServerInfoRunnable
+	f	Lcom/corrodinggames/rts/gameFramework/j/x;	a	callback
+	f	Ljava/lang/String;	b	gameId
+c	com/corrodinggames/rts/gameFramework/j/af	com/corrodinggames/rts/gameFramework/network/BlockingPasswordPrompt
+	f	Ljava/lang/Object;	a	completionLock
+	m	()V	a	onCancel
+	m	(Ljava/lang/String;)V	a	onSubmit
+c	com/corrodinggames/rts/gameFramework/j/ag	com/corrodinggames/rts/gameFramework/network/BlockingGameServerInfoCallback
+	f	Ljava/lang/Object;	d	completionLock
+	m	(Ljava/lang/String;ILjava/lang/Exception;)V	a	onError
+	m	(Ljava/lang/String;)V	a	onSuccess
 c	com/corrodinggames/rts/gameFramework/j/ah	com/corrodinggames/rts/gameFramework/net/ResumeClickListener
 	f	Lcom/corrodinggames/rts/gameFramework/f/a/f;	a	dialog
 	f	Lcom/corrodinggames/rts/gameFramework/j/ae;	b	networkEngine
@@ -12449,11 +12596,29 @@ c	com/corrodinggames/rts/gameFramework/j/aj	com/corrodinggames/rts/gameFramework
 	m	()Z	a	onClick
 c	com/corrodinggames/rts/gameFramework/j/ak	com/corrodinggames/rts/gameFramework/net/DisconnectRunnable
 	f	Lcom/corrodinggames/rts/gameFramework/j/aj;	a	listener
+c	com/corrodinggames/rts/gameFramework/j/al	com/corrodinggames/rts/gameFramework/network/MasterServerUpdateTask
+	f	Lcom/corrodinggames/rts/gameFramework/j/ae;	a	networkEngine
+c	com/corrodinggames/rts/gameFramework/j/am	com/corrodinggames/rts/gameFramework/network/ShowPasswordPromptRunnable
+	f	Lcom/corrodinggames/rts/gameFramework/j/ao;	a	prompt
+c	com/corrodinggames/rts/gameFramework/j/an	com/corrodinggames/rts/gameFramework/network/JoinServerCallback
+	f	Lcom/corrodinggames/rts/gameFramework/j/ae;	b	networkEngine
 c	com/corrodinggames/rts/gameFramework/j/ao	com/corrodinggames/rts/gameFramework/network/ServerPrompt
+	f	Z	d	answerServerQuestion
 	f	Ljava/lang/String;	e	dialogTitle
 	f	Ljava/lang/String;	g	negativeButtonText
 	f	Ljava/lang/String;	f	positiveButtonText
 	f	Ljava/lang/String;	b	question
+	f	I	c	questionId
+	m	()V	a	onCancel
+	m	(Ljava/lang/String;)V	a	onSubmit
+c	com/corrodinggames/rts/gameFramework/j/ap	com/corrodinggames/rts/gameFramework/network/NetworkBroadcastRunnable
+	f	Lcom/corrodinggames/rts/gameFramework/j/ae;	d	networkEngine
+	f	Ljava/util/Timer;	c	pingTimer
+	f	Z	a	running
+	f	Ljava/net/DatagramSocket;	b	socket
+c	com/corrodinggames/rts/gameFramework/j/aq	com/corrodinggames/rts/gameFramework/network/BroadcastPingTask
+	f	Lcom/corrodinggames/rts/gameFramework/j/ap;	a	broadcastWorker
+c	com/corrodinggames/rts/gameFramework/j/ar	com/corrodinggames/rts/gameFramework/network/ConnectCancelledException
 c	com/corrodinggames/rts/gameFramework/j/as	com/corrodinggames/rts/gameFramework/network/GameSetup
 	f	Z	k	actionCostsEnabled
 	f	I	f	aiDifficulty
@@ -12486,6 +12651,10 @@ c	com/corrodinggames/rts/gameFramework/j/av	com/corrodinggames/rts/gameFramework
 	m	()Ljava/lang/String;	a	getDisplayName
 c	com/corrodinggames/rts/gameFramework/j/aw	com/corrodinggames/rts/gameFramework/network/GameSetupMapType$SavedGame
 	m	()Ljava/lang/String;	a	getDisplayName
+c	com/corrodinggames/rts/gameFramework/j/ax	com/corrodinggames/rts/gameFramework/network/BanEntry
+	f	J	b	expiresAtMillis
+	f	Ljava/lang/String;	a	hostAddress
+	f	Ljava/lang/String;	c	reason
 c	com/corrodinggames/rts/gameFramework/j/ay	com/corrodinggames/rts/gameFramework/network/GameChecksum
 	f	Lcom/corrodinggames/rts/gameFramework/j/az;	p	commandCenter2
 	f	Lcom/corrodinggames/rts/gameFramework/j/az;	q	commandCenter3
@@ -12525,8 +12694,32 @@ c	com/corrodinggames/rts/gameFramework/j/ba	com/corrodinggames/rts/gameFramework
 	f	Lcom/corrodinggames/rts/gameFramework/j/ba;	b	layout_3sides
 	f	Lcom/corrodinggames/rts/gameFramework/j/ba;	c	layout_ffa
 	f	Lcom/corrodinggames/rts/gameFramework/j/ba;	d	layout_spectators
-c	com/corrodinggames/rts/gameFramework/j/bd	com/corrodinggames/rts/gameFramework/j/bd
+c	com/corrodinggames/rts/gameFramework/j/bb	com/corrodinggames/rts/gameFramework/network/ConnectSocketToServerRunnable
+	f	Ljava/lang/Runnable;	f	callback
+	f	Z	h	cancelled
+	f	Z	c	connecting
+	f	Ljava/lang/String;	e	errorMessage
+	f	Z	b	forceTcp
+	f	Ljava/lang/String;	a	serverAddress
+	f	Ljava/net/Socket;	g	socket
+	f	Ljava/lang/Thread;	d	thread
+c	com/corrodinggames/rts/gameFramework/j/bc	com/corrodinggames/rts/gameFramework/network/NewConnectionWorker
+	f	Z	c	active
+	f	Lcom/corrodinggames/rts/gameFramework/j/ae;	r	networkEngine
+	f	I	e	port
+	f	Ljava/net/ServerSocket;	d	serverSocket
+	f	Ljava/lang/Object;	j	socketLock
+	f	Z	f	udp
+	m	()V	a	closeServerSocket
+	m	(Z)V	a	openServerSocket
+	m	()V	b	recreateServerSocket
+c	com/corrodinggames/rts/gameFramework/j/bd	com/corrodinggames/rts/gameFramework/network/NewConnectionFilter
+	f	Lcom/corrodinggames/rts/gameFramework/j/bc;	a	worker
 	m	(Ljava/net/SocketAddress;)Z	a	accept
+c	com/corrodinggames/rts/gameFramework/j/be	com/corrodinggames/rts/gameFramework/network/NewConnectionAttempt
+	f	Ljava/net/InetAddress;	a	address
+	f	I	b	attemptCount
+	f	Lcom/corrodinggames/rts/gameFramework/j/bc;	e	worker
 c	com/corrodinggames/rts/gameFramework/j/bh	com/corrodinggames/rts/gameFramework/network/PacketOutputStream
 	f	Ljava/io/BufferedOutputStream;	b	bufferedStream
 	f	Ljava/io/ByteArrayOutputStream;	d	byteStream
@@ -12541,6 +12734,10 @@ c	com/corrodinggames/rts/gameFramework/j/bi	com/corrodinggames/rts/gameFramework
 	f	I	d	sendDelayMillis
 	f	Z	e	sendTwice
 	f	I	b	type
+c	com/corrodinggames/rts/gameFramework/j/bj	com/corrodinggames/rts/gameFramework/network/PingerTask
+	f	J	b	lastRunMillis
+	f	Lcom/corrodinggames/rts/gameFramework/j/ae;	c	networkEngine
+	f	Z	a	sendPingNext
 c	com/corrodinggames/rts/gameFramework/j/bk	com/corrodinggames/rts/gameFramework/network/DebugOutputStream
 	f	Ljava/util/LinkedList;	h	blockStack
 	f	Ljava/io/ByteArrayOutputStream;	e	byteStream
@@ -12588,20 +12785,29 @@ c	com/corrodinggames/rts/gameFramework/j/bl	com/corrodinggames/rts/gameFramework
 	f	Z	e	wrapped
 	m	()V	a	flush
 c	com/corrodinggames/rts/gameFramework/j/bm	com/corrodinggames/rts/gameFramework/network/WrappedPacket
+	f	I	g	forwardedId
 	f	Lcom/corrodinggames/rts/gameFramework/j/bi;	f	packet
 c	com/corrodinggames/rts/gameFramework/j/c	com/corrodinggames/rts/gameFramework/network/Connection
 	f	Z	b	closed
 	f	I	d	connectionId
 	f	Lcom/corrodinggames/rts/gameFramework/j/ae;	a	engine
+	f	Ljava/lang/String;	o	forwardedAddress
+	f	Ljava/lang/String;	n	forwardedClientId
+	f	I	l	forwardedId
+	f	Z	r	forwardingAllowed
 	f	J	C	lastPingTime
 	f	I	B	lastPingValue
+	f	Lcom/corrodinggames/rts/gameFramework/j/bi;	m	lastWrappedPacket
 	f	Ljava/util/concurrent/ConcurrentLinkedQueue;	g	packetQueue
+	f	Lcom/corrodinggames/rts/gameFramework/j/c;	k	parentConnection
 	f	Lcom/corrodinggames/rts/game/e;	A	player
+	f	I	F	protocolVersion
 	f	Z	L	receiveEnded
 	f	Ljava/lang/Thread;	I	receiveThread
 	f	Lcom/corrodinggames/rts/gameFramework/j/d;	G	receiveWorker
 	f	I	W	receivingProgressBytes
 	f	I	V	receivingProgressTotal
+	f	Ljava/net/InetAddress;	f	remoteAddress
 	f	Z	K	sendEnded
 	f	Ljava/lang/Thread;	J	sendThread
 	f	Lcom/corrodinggames/rts/gameFramework/j/e;	H	sendWorker
@@ -12611,6 +12817,7 @@ c	com/corrodinggames/rts/gameFramework/j/c	com/corrodinggames/rts/gameFramework/
 	m	()Ljava/lang/String;	e	getHostAddress
 	m	()I	a	getPing
 	m	()Ljava/lang/String;	d	getPlayerName
+	m	()I	b	getPlayerTeamId
 	m	(ZZ)V	a	handleRemoteDisconnect
 	m	(ZZLjava/lang/String;)V	a	handleRemoteDisconnect
 	m	()Z	g	isOpen
@@ -12623,8 +12830,16 @@ c	com/corrodinggames/rts/gameFramework/j/c	com/corrodinggames/rts/gameFramework/
 	m	()V	c	startWorkers
 	m	()V	i	stopSendWorkerAndRemove
 c	com/corrodinggames/rts/gameFramework/j/d	com/corrodinggames/rts/gameFramework/network/ConnectionReceiveWorker
+	f	Lcom/corrodinggames/rts/gameFramework/j/c;	b	connection
+	f	Ljava/lang/Boolean;	a	running
 	m	()V	a	readPackets
 c	com/corrodinggames/rts/gameFramework/j/e	com/corrodinggames/rts/gameFramework/network/ConnectionSendWorker
+	f	Ljava/io/BufferedOutputStream;	c	bufferedOutput
+	f	Lcom/corrodinggames/rts/gameFramework/j/c;	f	connection
+	f	Ljava/io/DataOutputStream;	d	dataOutput
+	f	Lcom/corrodinggames/rts/gameFramework/utility/z;	e	packetBuffer
+	f	Ljava/lang/Boolean;	a	running
+	f	Ljava/io/OutputStream;	b	socketOutput
 	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)V	a	enqueuePacket
 	m	()V	b	waitForPackets
 	m	()V	a	wakeUp
@@ -12634,6 +12849,8 @@ c	com/corrodinggames/rts/gameFramework/j/f	com/corrodinggames/rts/gameFramework/
 	f	Ljava/lang/String;	n	hostName
 	f	Z	a	lan
 	f	Ljava/lang/String;	d	lanAddress
+	f	I	p	lastListRequestId
+	f	J	o	lastSeenTimeMillis
 	f	Ljava/lang/String;	f	linkDescription
 	f	Ljava/lang/String;	q	mapName
 	f	I	w	maxPlayers
@@ -12651,6 +12868,20 @@ c	com/corrodinggames/rts/gameFramework/j/f	com/corrodinggames/rts/gameFramework/
 	f	Ljava/lang/String;	k	versionLabel
 	m	()Z	a	isLink
 	m	()Z	b	isVersionCompatible
+c	com/corrodinggames/rts/gameFramework/j/g	com/corrodinggames/rts/gameFramework/network/ForwardedSocket
+	f	Z	c	closed
+	f	I	b	forwardedId
+	f	Lcom/corrodinggames/rts/gameFramework/j/h;	d	inputStream
+	f	Lcom/corrodinggames/rts/gameFramework/j/i;	e	outputStream
+	f	Lcom/corrodinggames/rts/gameFramework/j/c;	a	parentConnection
+c	com/corrodinggames/rts/gameFramework/j/h	com/corrodinggames/rts/gameFramework/network/ForwardedSocketInputStream
+	f	Z	b	firstPacket
+	f	Ljava/util/concurrent/LinkedBlockingDeque;	a	queuedBuffers
+	f	[B	c	singleByteBuffer
+	f	Lcom/corrodinggames/rts/gameFramework/j/g;	d	socket
+	m	([B)V	a	enqueueBytes
+c	com/corrodinggames/rts/gameFramework/j/i	com/corrodinggames/rts/gameFramework/network/ForwardedSocketOutputStream
+	f	Lcom/corrodinggames/rts/gameFramework/j/g;	b	socket
 c	com/corrodinggames/rts/gameFramework/j/k	com/corrodinggames/rts/gameFramework/network/PacketInputStream
 	f	Ljava/io/ByteArrayInputStream;	b	byteStream
 	f	Ljava/io/DataInputStream;	c	dataStream
@@ -12659,6 +12890,81 @@ c	com/corrodinggames/rts/gameFramework/j/l	com/corrodinggames/rts/gameFramework/
 	f	I	a	expected
 	f	[I	c	valuesArray
 	f	I	b	warn
+c	com/corrodinggames/rts/gameFramework/j/m	com/corrodinggames/rts/gameFramework/network/MasterServerConnector
+	f	Lcom/corrodinggames/rts/gameFramework/j/s;	d	httpClientFactory
+	f	Ljava/lang/String;	g	lastBadHeader
+	f	I	e	listRequestId
+	f	Z	a	logParallelRequests
+	f	Z	b	logRequests
+	f	[Ljava/lang/String;	c	masterServerUrls
+	f	Ljava/lang/Object;	f	serverListLock
+	m	(Ljava/util/List;)V	c	addGameInfoParameters
+	m	(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V	a	addParameter
+	m	(Ljava/util/List;Ljava/lang/String;Z)Lcom/corrodinggames/rts/gameFramework/j/u;	a	doSingleRequest
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/j/f;	c	findOrCreateServer
+	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/j/f;	b	findServerById
+	m	(Lcom/corrodinggames/rts/gameFramework/j/x;Ljava/lang/String;ILjava/lang/String;)V	a	getGameServerInfoFromMasterServer
+	m	()V	a	getOwnInfoFromMasterServer
+	m	(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;	a	getParameter
+	m	(Ljava/lang/Runnable;)V	a	loadFromMasterServer
+	m	(Ljava/lang/String;)V	a	logRequest
+	m	([B)Ljava/lang/String;	a	readFirstLine
+	m	(II)V	a	removeStaleServers
+	m	(Ljava/util/List;[Ljava/lang/String;)Ljava/io/BufferedReader;	a	requestFromMasterServers
+	m	()V	b	startCreateOnMasterServer
+	m	(Ljava/lang/String;Ljava/lang/String;)V	a	startErrorReport
+	m	(Ljava/util/List;Lcom/corrodinggames/rts/gameFramework/j/t;)V	a	startParallelRequests
+	m	()V	d	startRemoveOnMasterServer
+	m	()V	c	startUpdateOnMasterServer
+c	com/corrodinggames/rts/gameFramework/j/n	com/corrodinggames/rts/gameFramework/network/MasterServerRequestCallable
+	f	Ljava/util/List;	b	parameters
+	f	Z	d	printStackTraceOnError
+	f	Ljava/lang/String;	a	serverUrl
+	f	Z	c	usePost
+	m	()Lcom/corrodinggames/rts/gameFramework/j/u;	a	executeRequest
+c	com/corrodinggames/rts/gameFramework/j/o	com/corrodinggames/rts/gameFramework/network/MasterServerTimeoutTask
+	f	I	a	listRequestId
+c	com/corrodinggames/rts/gameFramework/j/p	com/corrodinggames/rts/gameFramework/network/GetOwnInfoRunnable
+c	com/corrodinggames/rts/gameFramework/j/q	com/corrodinggames/rts/gameFramework/network/LoadFromMasterServerRunnable
+	f	Ljava/lang/Runnable;	a	refreshCallback
+c	com/corrodinggames/rts/gameFramework/j/r	com/corrodinggames/rts/gameFramework/network/ServerListCallback
+	f	Lcom/corrodinggames/rts/gameFramework/k;	b	gameEngine
+	f	I	a	listRequestId
+	f	Lcom/corrodinggames/rts/gameFramework/j/q;	c	loadTask
+	m	()V	a	onComplete
+	m	(Ljava/io/BufferedReader;I)V	a	onResponse
+c	com/corrodinggames/rts/gameFramework/j/s	com/corrodinggames/rts/gameFramework/network/MasterServerHttpClientFactory
+	f	Ljava/util/concurrent/locks/ReentrantLock;	a	clientCreationLock
+	m	(Z)Lorg/apache/http/client/HttpClient;	a	getNewHttpClient
+c	com/corrodinggames/rts/gameFramework/j/t	com/corrodinggames/rts/gameFramework/network/MasterServerRequestCallback
+	f	Ljava/lang/String;	d	errorMessage
+	f	Z	e	receivedValidList
+	f	I	f	remainingRequests
+	m	()V	a	onComplete
+	m	(Ljava/io/BufferedReader;I)V	a	onResponse
+c	com/corrodinggames/rts/gameFramework/j/u	com/corrodinggames/rts/gameFramework/network/MasterServerRequestResult
+	f	Z	c	failed
+	f	Z	b	hasValidHeader
+	f	Ljava/io/BufferedReader;	a	reader
+c	com/corrodinggames/rts/gameFramework/j/v	com/corrodinggames/rts/gameFramework/network/ParallelMasterServerRequest
+	f	Lcom/corrodinggames/rts/gameFramework/j/t;	c	callback
+	f	Ljava/util/List;	b	parameters
+	f	I	a	serverIndex
+	f	Ljava/lang/String;	d	serverUrl
+	f	Z	e	usePost
+c	com/corrodinggames/rts/gameFramework/j/w	com/corrodinggames/rts/gameFramework/network/SendErrorReportRunnable
+	f	Ljava/lang/String;	a	message
+	f	Ljava/lang/String;	b	stackTrace
+c	com/corrodinggames/rts/gameFramework/j/x	com/corrodinggames/rts/gameFramework/network/GameServerInfoCallback
+	f	I	c	errorCode
+	f	Ljava/lang/String;	b	errorMessage
+	f	Ljava/lang/String;	a	serverAddress
+	m	(Ljava/lang/String;ILjava/lang/Exception;)V	a	onError
+	m	(Ljava/lang/String;)V	a	onSuccess
+c	com/corrodinggames/rts/gameFramework/j/y	com/corrodinggames/rts/gameFramework/network/GameServerInfoError
+	f	I	b	generalError
+	f	I	a	wrongPassword
+c	com/corrodinggames/rts/gameFramework/j/z	com/corrodinggames/rts/gameFramework/network/CreateGameOnMasterServerRunnable
 c	com/corrodinggames/rts/gameFramework/k/a	com/corrodinggames/rts/gameFramework/path/DirectAccessPathNodeArrayList
 	f	[Lcom/corrodinggames/rts/gameFramework/k/m;	c	elements
 	f	[Lcom/corrodinggames/rts/gameFramework/k/m;	a	emptyArray
