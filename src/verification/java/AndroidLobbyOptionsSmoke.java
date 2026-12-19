@@ -4,17 +4,18 @@ import java.net.URLClassLoader;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /** 在本地验证 Android 大厅选项与实际游戏值的对应关系。 */
 public class AndroidLobbyOptionsSmoke {
     private static void check(Object expected, Object actual) {
-        if (!expected.equals(actual)) {
+        if (!Objects.equals(expected, actual)) {
             throw new AssertionError("Expected " + expected + ", got " + actual);
         }
     }
 
     /**
-     * 调用原版静态选项方法，不创建网络连接。
+     * 调用原版静态选项和文本处理方法，不创建网络连接。
      *
      * @param args 重映射后的 Android JAR 和 Android SDK 平台的 android.jar
      * @throws Throwable 无法访问具名方法、原版调用失败或选项值不匹配
@@ -53,7 +54,17 @@ public class AndroidLobbyOptionsSmoke {
             }
             check(999, credits.invoke(-1));
             check(999, credits.invoke(amounts.length));
-            System.out.println("Verified lobby fog, AI difficulty, starting units and credit options");
+
+            var sanitize = lookup.findStatic(engine, "sanitizeNetworkText",
+                    MethodType.methodType(String.class, String.class));
+            check(null, sanitize.invoke((String) null));
+            check("测试 abc", sanitize.invoke("测试 abc"));
+            check("A?B.CD", sanitize.invoke("A\nB\0C\t\r\u007f\u0085D"));
+            // 原版先截取 250 个 UTF-16 代码单元，再移除其间的控制字符。
+            var prefix = "x".repeat(249);
+            check(prefix + "y", sanitize.invoke(prefix + "yz"));
+            check(prefix, sanitize.invoke(prefix + "\tz"));
+            System.out.println("Verified lobby options and network text handling");
         }
     }
 }

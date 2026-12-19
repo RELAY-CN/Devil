@@ -1958,6 +1958,19 @@ c	com/corrodinggames/rts/game/f	com/corrodinggames/rts/game/Projectile
 	f	Landroid/graphics/Paint;	bf	blueBeamPaint
 	f	Landroid/graphics/Paint;	bg	thinArcPaint
 	f	Landroid/graphics/Paint;	bh	widePaleBluePaint
+	f	F	aF	retargetTimer
+	f	Lcom/corrodinggames/rts/gameFramework/d/e;	aP	attachedLight
+	f	F	ag	pushForce
+	f	F	ah	pushVelocity
+	f	Lcom/corrodinggames/rts/gameFramework/m/fq;	ba	defaultProjectilePaint
+	f	Lcom/corrodinggames/rts/gameFramework/m/fq;	bj	cachedColorPaint
+	f	Landroid/graphics/RectF;	f	beamImageBounds
+	f	F	u	initialUnguidedSpeedX
+	f	F	v	initialUnguidedSpeedY
+	m	(Lcom/corrodinggames/rts/game/units/ce;F)V	a	tryApplyAreaDamage
+	m	(Lcom/corrodinggames/rts/game/units/ce;Lcom/corrodinggames/rts/game/units/ce;FLcom/corrodinggames/rts/game/f;)V	a	applyDamageToUnit
+	m	(Lcom/corrodinggames/rts/game/units/ce;F)V	b	applyAreaDamageToUnit
+	m	()Landroid/graphics/Paint;	d	getProjectilePaint
 c	com/corrodinggames/rts/game/g	com/corrodinggames/rts/game/ProjectileMetadata
 	f	Z	A	invisible
 	f	Lcom/corrodinggames/rts/gameFramework/m/e;	B	image
@@ -2066,6 +2079,13 @@ c	com/corrodinggames/rts/game/g	com/corrodinggames/rts/game/ProjectileMetadata
 	f	S	z	shadowFrame
 	m	(Lcom/corrodinggames/rts/game/g;Lcom/corrodinggames/rts/gameFramework/j/bg;)V	a	writeLink
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;)Lcom/corrodinggames/rts/game/g;	a	readLink
+	f	Lcom/corrodinggames/rts/game/units/custom/z;	ah	trailEffect
+	f	Lcom/corrodinggames/rts/game/units/custom/z;	ai	effectOnCreate
+	f	Lcom/corrodinggames/rts/game/units/custom/h;	bd	tags
+	f	Z	k	friendlyFire
+	f	F	u	delayedStartTimer
+	f	F	v	life
+	m	(Lcom/corrodinggames/rts/game/units/ce;FZ)F	a	applyDamageMutators
 c	com/corrodinggames/rts/game/h	com/corrodinggames/rts/game/ProjectileMetadataMutator
 	f	Lcom/corrodinggames/rts/game/units/custom/h;	a	ifUnitWithTags
 	f	Lcom/corrodinggames/rts/game/units/custom/h;	b	ifUnitWithoutTags
@@ -2171,6 +2191,7 @@ c	com/corrodinggames/rts/game/i	com/corrodinggames/rts/game/RWGameEngine
 	m	()V	al	clearBackgroundOutsideMap
 	f	F	ag	cameraFollowTransitionProgress
 	f	Z	ah	cameraFollowTransitionActive
+	f	F	F	simulationTimeAccumulator
 c	com/corrodinggames/rts/game/j	com/corrodinggames/rts/game/StopGameTask
 	f	Lcom/corrodinggames/rts/game/i;	a	gameEngine
 c	com/corrodinggames/rts/game/k	com/corrodinggames/rts/game/NextLevelDisconnectThread
@@ -5377,8 +5398,16 @@ c	com/corrodinggames/rts/game/units/custom/ca	com/corrodinggames/rts/game/units/
 c	com/corrodinggames/rts/game/units/custom/cb	com/corrodinggames/rts/game/units/custom/ProjectileTypeList
 	f	Lcom/corrodinggames/rts/gameFramework/utility/p;	a	entries
 	f	Lcom/corrodinggames/rts/game/units/custom/cc;	b	spawnCallback
+	m	(FFFFLcom/corrodinggames/rts/game/units/ce;ILcom/corrodinggames/rts/game/f;Lcom/corrodinggames/rts/game/units/ce;)V	a	spawnProjectiles
+	m	(Lcom/corrodinggames/rts/game/f;Lcom/corrodinggames/rts/game/units/custom/cd;Lcom/corrodinggames/rts/game/units/ce;Lcom/corrodinggames/rts/game/f;Lcom/corrodinggames/rts/game/units/ce;)V	a	queryUnitsAtSpawn
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Lcom/corrodinggames/rts/gameFramework/utility/ae;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/cb;	a	readFromConfig
+	m	(Lcom/corrodinggames/rts/game/units/custom/l;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/cb;	a	parse
 c	com/corrodinggames/rts/game/units/custom/cc	com/corrodinggames/rts/game/units/custom/ProjectileSpawnCallback
 	f	Lcom/corrodinggames/rts/game/units/custom/cd;	b	definition
+	f	Lcom/corrodinggames/rts/game/f;	a	spawnedProjectile
+	f	Lcom/corrodinggames/rts/game/units/ce;	c	sourceUnit
+	f	Lcom/corrodinggames/rts/game/f;	d	parentProjectile
+	f	Lcom/corrodinggames/rts/game/units/ce;	e	targetUnit
 c	com/corrodinggames/rts/game/units/custom/cd	com/corrodinggames/rts/game/units/custom/ProjectileDefinition
 	f	Lcom/corrodinggames/rts/game/units/custom/x;	a	type
 	f	I	b	count
@@ -6185,6 +6214,8 @@ c	com/corrodinggames/rts/game/units/custom/j	com/corrodinggames/rts/game/units/c
 	m	(Lcom/corrodinggames/rts/game/units/ce;)I	n	getReclaimRange
 	m	(I)Landroid/graphics/PointF;	z	getTurretMuzzlePosition2D
 	m	(I)Z	I	playCommandSound
+	m	(Lcom/corrodinggames/rts/game/f;Lcom/corrodinggames/rts/game/units/ce;ILcom/corrodinggames/rts/game/units/custom/ca;FF)V	a	configureProjectile
+	m	(Lcom/corrodinggames/rts/game/units/ce;Lcom/corrodinggames/rts/game/units/custom/ca;FFFF)Lcom/corrodinggames/rts/game/f;	a	createProjectile
 c	com/corrodinggames/rts/game/units/custom/k	com/corrodinggames/rts/game/units/custom/UnitEventRequest
 	f	Lcom/corrodinggames/rts/game/units/custom/ae;	a	hook
 	f	Lcom/corrodinggames/rts/game/units/custom/j;	b	unit
@@ -10083,6 +10114,13 @@ c	com/corrodinggames/rts/gameFramework/bp	com/corrodinggames/rts/gameFramework/R
 	f	Ljava/lang/String;	u	replayFileName
 	f	Lcom/corrodinggames/rts/gameFramework/bs;	x	nextCommand
 	f	Lcom/corrodinggames/rts/gameFramework/bs;	y	lastLoggedCommand
+	f	Z	b	logUpcomingCommands
+	f	Z	d	logCommandCredits
+	f	I	o	lastReadCommandFrame
+	m	(Ljava/lang/String;Ljava/lang/Exception;)V	a	logException
+	m	()V	c	saveChecksumIfTracing
+	m	()V	e	stopUnlessAutoSaveDone
+	m	()V	k	pauseAIUpdates
 c	com/corrodinggames/rts/gameFramework/bq	com/corrodinggames/rts/gameFramework/ReplayEngineBackgroundFileWriteRunnable
 	f	Z	a	running
 	f	I	f	lastCommandFrame
@@ -10111,6 +10149,8 @@ c	com/corrodinggames/rts/gameFramework/bs	com/corrodinggames/rts/gameFramework/R
 	f	Lcom/corrodinggames/rts/gameFramework/br;	g	chatMessage
 	f	F	j	resyncCurrentStepRate
 	f	Z	b	isWaitCommand
+	f	I	h	resyncGameFrame
+	f	I	i	resyncGameTimeMillis
 c	com/corrodinggames/rts/gameFramework/bt	com/corrodinggames/rts/gameFramework/StateEngine
 	f	Z	a	disabled
 	f	Ljava/lang/String;	b	saveFileName
@@ -12137,6 +12177,87 @@ c	com/corrodinggames/rts/gameFramework/j/ae	com/corrodinggames/rts/gameFramework
 	m	()Z	u	isUdpEnabled
 	m	()Z	v	reconnectToServer
 	m	()V	x	scheduleReturnToBattleroom
+	f	Ljava/lang/Float;	M	stepRateOverride
+	f	Z	P	quickResyncRequested
+	f	I	Q	stepRateSampleCount
+	f	I	R	slowStepSampleCount
+	f	I	S	stepSizeFrames
+	f	I	T	stepLeadFrames
+	f	Z	a	bluetoothEnabled
+	f	Lcom/corrodinggames/rts/gameFramework/j/c;	aN	localResyncConnection
+	f	Ljava/lang/String;	aU	masterServerGameId
+	f	Z	aZ	teamSizesChecked
+	f	Z	aa	simulationBlocked
+	f	F	ab	readyCountdown
+	f	Z	ac	readyWaitComplete
+	f	F	ad	readyWaitTime
+	f	F	ae	readyReminderTimer
+	f	Z	af	catchingUp
+	f	F	ag	catchUpTimer
+	f	Z	ah	fastForwarding
+	f	Z	ai	waitingForResync
+	f	I	ak	checksumIntervalFrames
+	f	Z	al	pauseOnDesync
+	f	Z	am	pausedForDesync
+	f	Z	ap	checksumSent
+	f	I	as	checksumTotalMatchCount
+	f	I	at	appliedResyncCount
+	f	F	av	pingCheckTimer
+	f	Z	ax	serverInfoReceived
+	f	Z	b	quickResyncEnabled
+	f	Z	bE	chatNotificationShown
+	f	Z	bJ	readyStatusSent
+	f	Z	bd	freeForAll
+	f	Z	be	mapLoadFailed
+	f	Z	bf	mapLoadSucceeded
+	f	Z	bg	gameEndedByServer
+	f	Lcom/corrodinggames/rts/game/e;	bl	spectatorPlayer
+	f	Lcom/corrodinggames/rts/game/e;	bm	adminPlayer
+	f	Ljava/lang/Object;	bn	disconnectLock
+	f	Z	bo	disconnectQueued
+	f	F	bp	lastResyncTimer
+	f	F	bq	desyncTimer
+	f	I	br	resyncBackoffStage
+	f	Z	bt	quickResyncCommandQueued
+	f	J	bu	lastSimulationUpdateMillis
+	f	J	bv	lastReceiveMessageMillis
+	f	Z	bw	wasBlockedByPathfinding
+	f	Ljava/net/Socket;	bx	lastConnectedSocket
+	f	Z	c	acceleratedDesyncRecovery
+	f	I	e	gameVersionCode
+	f	Z	g	extraDebug
+	f	Z	l	debugResyncSaves
+	f	Z	o	useMods
+	f	Z	p	sandboxMode
+	f	Z	q	publicServer
+	f	Z	s	allowLateJoin
+	f	Z	x	customUnitsEnabled
+	f	Z	z	playerReady
+	m	()V	A	updateMultiplayerNotifications
+	m	()V	J	resetNetworkState
+	m	()V	K	resetMatchState
+	m	()V	M	recordResync
+	m	()V	N	resetPlayerReadyStates
+	m	()V	O	checkConnectionPings
+	m	()V	P	updateTeamOrderAndColors
+	m	()I	X	getPendingIntentFlags
+	m	()Ljava/util/ArrayList;	Z	getActiveTeams
+	m	(Lcom/corrodinggames/rts/game/p;)V	a	applyAIDifficulty
+	m	(Lcom/corrodinggames/rts/gameFramework/j/c;Ljava/lang/String;)V	a	handleRemoteDisconnect
+	m	(Ljava/net/Socket;)Z	a	startClient
+	m	([BLcom/corrodinggames/rts/gameFramework/j/c;)V	a	saveDesyncDebugData
+	m	(Z)V	b	checkSimulationBlock
+	m	(Ljava/lang/String;Z)Ljava/lang/String;	c	joinServer
+	m	(Ljava/lang/String;)V	e	reportDesync
+	m	(Ljava/lang/String;)V	f	reportDesyncAsInfo
+	m	(Ljava/lang/String;)Ljava/lang/String;	g	sanitizeNetworkText
+	m	()I	i	countRegisteredNonRelayConnections
+	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)V	i	sendPacketToNonRelayClients
+	m	(Ljava/lang/String;)V	j	sendTeamChatMessage
+	m	()V	k	updateConnectionStatus
+	m	()V	l	updateChecksumsAndResync
+	m	()V	o	updatePlayerStatus
+	m	()Z	r	startSandboxServer
 c	com/corrodinggames/rts/gameFramework/j/af	com/corrodinggames/rts/gameFramework/network/BlockingPasswordPrompt
 	f	Ljava/lang/Object;	a	completionLock
 	m	()V	a	onCancel
@@ -12437,6 +12558,17 @@ c	com/corrodinggames/rts/gameFramework/j/c	com/corrodinggames/rts/gameFramework/
 	f	Ljava/lang/String;	o	forwardedAddress
 	f	Z	r	forwardingAllowed
 	m	()I	b	getPlayerTeamId
+	f	Z	D	playerReady
+	f	Z	E	gameLoopActive
+	f	Z	q	registered
+	f	Z	s	multicastEnabled
+	f	Z	t	relayServer
+	f	Z	u	ignoreCommands
+	f	Z	v	desyncSaveReceived
+	f	Z	w	desynced
+	f	Z	x	needsResync
+	f	I	y	checksumMatchCount
+	f	I	z	desyncCount
 c	com/corrodinggames/rts/gameFramework/j/d	com/corrodinggames/rts/gameFramework/network/ConnectionReceiveWorker
 	m	()V	a	readPackets
 	f	Ljava/lang/Boolean;	a	running
