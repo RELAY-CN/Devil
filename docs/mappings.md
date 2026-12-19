@@ -80,7 +80,7 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 当前 1.15 游戏部分仍有 32 个类、103 个方法、522 个字段未达到可读命名标准。桌面三版 RUDP 的统计范围内声明均已有映射；覆盖表仍排除 `PendingClientSocket`、`pendingClients`、`sendPendingAcks` 和 `in`，因为保守筛选会剔除含 `pending` 或过短的名称。空实现、仅序列化或写入而没有可区分消费的状态、缺少来源的碰撞类型和反射依赖的名称继续保留。以上统计不是对已具名成员语义准确性的保证。
 
-Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 1,575 / 1,609（97.89%）、8,962 / 9,355（95.80%）、10,021 / 10,787（92.90%）。本批输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别。时间读取使用两个平台共有的错误消息。
+Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 1,575 / 1,609（97.89%）、9,021 / 9,355（96.43%）、10,047 / 10,787（93.14%）。本批输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别。时间读取使用两个平台共有的错误消息。
 
 航点、统计与集合批次因原 APK 缺失，曾使用经独立原始 ASM 核验的逆映射恢复 JAR。文件、资源与文本批次重新取得摘要完全相同的原 APK，直接转换并逐字节复现此前的 2,241 条结构规则。枚举批次复核了 APK 和转换 JAR 的摘要，重新导出的 2,136 类、13,811 字段、15,292 方法的 ASM 记录与原始记录逐字节相同。当前转换 JAR SHA-256 为 `a2c8a5068df960f6be2c36eacc92bfcb68b76110447875f9e4086ea9bd1cce04`，类内容摘要为 `cad919dabc5bd99f4dc9e3ba51ea7a96db118ebfb1ece0f1986f01a889b37406`，已写入产物首行。ASM 比较覆盖声明、指令与异常表，完整 APK 资源与游戏运行仍需单独验收。
 
@@ -185,6 +185,12 @@ CanvasGL 批次相对 `91a9545` 新增 507 个映射声明（39 类、214 方法
 - 服务器列表按请求批次清除过期项。并行请求分别交给 `onResponse`，剩余请求数归零后调用 `onComplete`。`MasterServerConnector` 的两个同构 `List` 方法保留原名。
 - RUDP 按来源地址选择 `ClientDatagramHandler`，收发与重传路径遍历 `socketListeners`。超时或拒绝连接时进入 `fireConnectionAttemptFailed`，Android 原版在这里仅遍历状态监听器，没有调用监听器方法。RUDP 可读类、方法、字段分别为 27 / 28、149 / 149、110 / 112。已映射的 `PendingClientSocket`、`pendingClients` 和 `in` 仍由覆盖筛选排除。
 - 六个字段仅观察到写入。`stateAtClose` 保存关闭前的非零状态，`lastSeenTimeMillis` 记录发现或刷新时间，`connecting` 在线程启动前置真并在退出时清除。`errorCode` 来自错误回调参数，另外两个字段保存构造时传入的引擎和连接工作对象。
+
+文件、字符串与队伍批次相对 `6998f52` 新增 85 个声明（59 方法、26 字段），独立结构规则增至 14,348 条。保留此前的名称与参数，两个既有方法的证据标签补上了重载签名。
+
+- 结合双后端的实际分派重新核对了此前保留的包装方法。`getDisplayNameIfSecondaryPath` 命中次路径标签才返回两个后端的组合显示名，其他路径返回空串。`getBackendName` 返回所选后端的名称。`renameFileWithMap` 在主文件改名成功后才按需处理附带的 `.map`，其返回值只反映主文件结果。
+- `splitOutsideBrackets` 保留末尾空项，目录缓存的 `splitEscaped` 会丢弃末尾空项。`indexOfFirstComparisonOutsideParentheses` 只检查传入数组的前六项，与配置解析器提供的比较符对应。
+- `declareRemainingTeamsVictorious` 跳过观察者和已出局的队伍，对尚未宣布获胜的剩余队伍设置 `victorious` 并发送消息。`truncateAndDecrementNegative` 在负整数输入时也会减一。
 
 统计分母包含全部游戏类（含内部类），方法排除构造器、类初始化器、synthetic 和 bridge，字段排除 synthetic。覆盖数包含新增语义名与原本保留的可读名称；短混淆名（含 `a_` 等形式）、编号名、指纹名和 `PENDING` 名不计入。匿名类仅在所属类已具名时随外部类计入。重写方法沿真实继承关系同步名称，静态和私有方法不会因此计入。
 
@@ -318,6 +324,7 @@ java src/verification/java/AndroidRunnableQueueSmoke.java android-1.15-named.jar
 java src/verification/java/AndroidKeyFramesSmoke.java android-1.15-named.jar
 java src/verification/java/AndroidResourceAmountsSmoke.java android-1.15-named.jar
 java src/verification/java/AndroidLobbyOptionsSmoke.java android-1.15-named.jar /path/to/android-sdk/platforms/android-35/android.jar
+java src/verification/java/AndroidStringUtilsSmoke.java android-1.15-named.jar
 ```
 
 `RudpRuntimeSmoke` 验证 Timer 的调度状态、守护线程回调与终止，以及输入/输出流的缓存和失败路径；仅打开并关闭本地未连接 UDP socket。`AndroidCollectionsSmoke` 验证列表扩容与迭代器修改、延迟操作回收、队列环绕、字节切片与缓冲区复用、对象池容量和历史查询边界。`AndroidArchiveSmoke` 检查 rwmod 路径边界、归档内分隔符、实际 ZIP 字符集读取和缺失归档失败，并清理自己创建的临时文件。Android 规则复现和全标识改名检查入口为 `VerifyAndroidKt`，先运行 `gradle verificationClasses installDist`，再执行（Windows classpath 分隔符为 `;`，其他平台改为 `:`）：
@@ -356,7 +363,9 @@ CanvasGL 批次通过离线编译、`verifyContexts`、独立规则及产物复�
 
 多人大厅与 RUDP 批次通过 Android 独立规则编译与产物复现，1,637 类改名重排后恢复 15,140 个名称。Tiny Remapper 重建后，11,738 个方法体逆映射差异为零，17 个 smoke 入口均通过。`AndroidLobbyOptionsSmoke` 在旧命名 JAR 上缺少 `getFogModeName`，在新 JAR 上验证选项和边界值。第二个参数为 Android SDK 的平台 JAR，用于 JVM 校验时解析通知等类型。测试只调用本地选项方法，未连接游戏服务器。
 
-此前配置测试在构造 `UnitConfig` 时因缺少 `android.graphics.PointF` 失败，资源测试在内置资源初始化触发语言环境解析时因缺少 `android.content.Context` 失败，均未计为通过。文本数学类静态初始化直接创建 `PointF`，未执行其运行测试。这些名称由静态数据流、原始 ASM/`javap` 取证和映射回归核验。SAF 的真实设备 I/O、完整文件后端、Canvas、音频和 GLES 未在 Android 设备运行。独立审查只覆盖定向抽查，完整游戏与所有新增名称的逐项运行验收未执行。
+文件、字符串与队伍批次通过 `verifyContexts`、Android 独立规则及产物复现。1,637 类改名重排后恢复 15,225 个名称。Tiny Remapper 重建后，11,738 个方法体逆映射差异为零，18 个 smoke 入口均通过。`AndroidStringUtilsSmoke` 在旧命名 JAR 上缺少 `splitOutsideBrackets`，在新 JAR 上核对嵌套括号、引号、比较符、目录项转义与空项。另在 JVM 上用 SDK 35 解析类型，以本地 `PointF`、`Rect` 和 `Log.d` 替身验证了数学与触摸边界、按键查表，并检查了地图类型、地形掩码和双后端分派。未运行缓存删除或实际文件改名。
+
+此前配置测试在构造 `UnitConfig` 时因缺少 `android.graphics.PointF` 失败，资源测试在内置资源初始化触发语言环境解析时因缺少 `android.content.Context` 失败，均未计为通过。这些名称由静态数据流、原始 ASM/`javap` 取证和映射回归核验。SAF 的真实设备 I/O、完整文件后端、Canvas、音频和 GLES 未在 Android 设备运行。独立审查只覆盖定向抽查，完整游戏与所有新增名称的逐项运行验收未执行。
 
 上面的重建命令读取普通试用的 `build/mappings/1.15.tiny`。维护者若已更新提交产物，需将该参数改为本次更新的 `mappings/<版本>.tiny`，并使用匹配版本的原版 JAR；不要误读先前的试用结果。
 
