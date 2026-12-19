@@ -1877,7 +1877,7 @@ c	com/corrodinggames/rts/game/f	com/corrodinggames/rts/game/Projectile
 	f	S	Q	shadowFrame
 	f	S	R	drawType
 	f	Z	S	visible
-	f	F	U	reloadTime
+	f	F	U	directDamage
 	f	Z	V	areaDamageDone
 	f	F	W	areaDamageTimer
 	f	F	X	areaDamageDelay
@@ -1887,7 +1887,7 @@ c	com/corrodinggames/rts/game/f	com/corrodinggames/rts/game/Projectile
 	f	F	aA	hitRadius
 	f	Z	aC	usesTargetCoordinates
 	f	I	aD	spawnDepth
-	f	Lcom/corrodinggames/rts/game/units/custom/i;	aE	onlyHitTags
+	f	Lcom/corrodinggames/rts/game/units/custom/i;	aE	tags
 	f	F	aF	retargetingSearchTimer
 	f	Z	aG	autoTargetingOnDeadTarget
 	f	Z	aH	ballistic

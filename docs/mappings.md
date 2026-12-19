@@ -80,6 +80,8 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 当前 1.15 游戏部分仍有 32 个类、103 个方法、522 个字段未达到可读命名标准。桌面三版 RUDP 的统计范围内声明均已有映射；覆盖表仍排除 `PendingClientSocket`、`pendingClients`、`sendPendingAcks` 和 `in`，因为保守筛选会剔除含 `pending` 或过短的名称。空实现、仅序列化或写入而没有可区分消费的状态、缺少来源的碰撞类型和反射依赖的名称继续保留。以上统计不是对已具名成员语义准确性的保证。
 
+**四版弹体字段迁移**。桌面 1.13.3、1.14、1.15 和 Android 1.15 的调用方需将 `Projectile.reloadTime` 改为 `Projectile.directDamage`，将 `Projectile.onlyHitTags` 改为 `Projectile.tags`。各版原始字节码中，模板的 `directDamage` 配置值转为浮点数写入弹体，命中时经过伤害修正后作用于目标。模板的 `tags` 写入弹体自身，防御逻辑用它和拦截条件做交集判断。两处纠正均保留原字段类型和覆盖率。
+
 Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 1,575 / 1,609（97.89%）、9,021 / 9,355（96.43%）、10,047 / 10,787（93.14%）。本批输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别。时间读取使用两个平台共有的错误消息。
 
 航点、统计与集合批次因原 APK 缺失，曾使用经独立原始 ASM 核验的逆映射恢复 JAR。文件、资源与文本批次重新取得摘要完全相同的原 APK，直接转换并逐字节复现此前的 2,241 条结构规则。枚举批次复核了 APK 和转换 JAR 的摘要，重新导出的 2,136 类、13,811 字段、15,292 方法的 ASM 记录与原始记录逐字节相同。当前转换 JAR SHA-256 为 `a2c8a5068df960f6be2c36eacc92bfcb68b76110447875f9e4086ea9bd1cce04`，类内容摘要为 `cad919dabc5bd99f4dc9e3ba51ea7a96db118ebfb1ece0f1986f01a889b37406`，已写入产物首行。ASM 比较覆盖声明、指令与异常表，完整 APK 资源与游戏运行仍需单独验收。
@@ -364,6 +366,8 @@ CanvasGL 批次通过离线编译、`verifyContexts`、独立规则及产物复�
 多人大厅与 RUDP 批次通过 Android 独立规则编译与产物复现，1,637 类改名重排后恢复 15,140 个名称。Tiny Remapper 重建后，11,738 个方法体逆映射差异为零，17 个 smoke 入口均通过。`AndroidLobbyOptionsSmoke` 在旧命名 JAR 上缺少 `getFogModeName`，在新 JAR 上验证选项和边界值。第二个参数为 Android SDK 的平台 JAR，用于 JVM 校验时解析通知等类型。测试只调用本地选项方法，未连接游戏服务器。
 
 文件、字符串与队伍批次通过 `verifyContexts`、Android 独立规则及产物复现。1,637 类改名重排后恢复 15,225 个名称。Tiny Remapper 重建后，11,738 个方法体逆映射差异为零，18 个 smoke 入口均通过。`AndroidStringUtilsSmoke` 在旧命名 JAR 上缺少 `splitOutsideBrackets`，在新 JAR 上核对嵌套括号、引号、比较符、目录项转义与空项。另在 JVM 上用 SDK 35 解析类型，以本地 `PointF`、`Rect` 和 `Log.d` 替身验证了数学与触摸边界、按键查表，并检查了地图类型、地形掩码和双后端分派。未运行缓存删除或实际文件改名。
+
+弹体字段纠正后，按原始类、字段和描述符比对，每版种子与生成映射仅上述两处名称变化。三版桌面 `verifyMappings`、`verifyContexts` 和 Android 独立规则复现通过。四版经 Tiny Remapper 重建并用 `javap` 确认字段名及类型，44,377 个方法体逆映射差异为零。四版 RUDP 检查与 Android 的 18 个 smoke 入口均通过。
 
 此前配置测试在构造 `UnitConfig` 时因缺少 `android.graphics.PointF` 失败，资源测试在内置资源初始化触发语言环境解析时因缺少 `android.content.Context` 失败，均未计为通过。这些名称由静态数据流、原始 ASM/`javap` 取证和映射回归核验。SAF 的真实设备 I/O、完整文件后端、Canvas、音频和 GLES 未在 Android 设备运行。独立审查只覆盖定向抽查，完整游戏与所有新增名称的逐项运行验收未执行。
 

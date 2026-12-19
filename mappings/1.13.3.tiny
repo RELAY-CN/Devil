@@ -3351,6 +3351,7 @@ c	com/corrodinggames/rts/game/f	com/corrodinggames/rts/game/Projectile
 	f	F	F	deflectionPower
 	f	F	i	delayedStartTimer
 	f	Z	aP	destroyRequested
+	f	F	R	directDamage
 	f	F	aQ	drawAngle
 	f	Z	aR	drawAngleInitialized
 	f	F	w	drawCircleRadius
@@ -3384,14 +3385,12 @@ c	com/corrodinggames/rts/game/f	com/corrodinggames/rts/game/Projectile
 	f	Landroid/graphics/Paint;	bc	lightningPaint
 	f	Lcom/corrodinggames/rts/game/g;	g	metadata
 	f	Z	B	nukeWeapon
-	f	Lcom/corrodinggames/rts/game/units/custom/h;	aA	onlyHitTags
 	f	Z	aO	playHitSound
 	f	Lcom/corrodinggames/rts/gameFramework/h/e;	b	projectileSprites
 	f	Lcom/corrodinggames/rts/gameFramework/h/e;	c	projectileSprites2
 	f	Lcom/corrodinggames/rts/gameFramework/h/e;	d	projectileSpritesLarge
 	f	F	ad	pushForce
 	f	F	ae	pushVelocity
-	f	F	R	reloadTime
 	f	Z	ab	requireAirLandMatch
 	f	Z	aB	retargetEveryUpdate
 	f	F	aD	retargetSearchForwardOffset
@@ -3410,6 +3409,7 @@ c	com/corrodinggames/rts/game/f	com/corrodinggames/rts/game/Projectile
 	f	F	t	speedY
 	f	F	m	staticTargetX
 	f	F	n	staticTargetY
+	f	Lcom/corrodinggames/rts/game/units/custom/h;	aA	tags
 	f	Landroid/graphics/Paint;	ba	targetLineGlowPaint
 	f	Landroid/graphics/Paint;	aZ	targetLinePaint
 	f	F	p	targetSpeed

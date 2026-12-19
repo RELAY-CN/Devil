@@ -1709,7 +1709,7 @@ c	com/corrodinggames/rts/game/f	com/corrodinggames/rts/game/Projectile
 	f	S	N	shadowFrame
 	f	S	O	drawType
 	f	Z	P	visible
-	f	F	R	reloadTime
+	f	F	R	directDamage
 	f	Z	S	areaDamageDone
 	f	F	T	areaDamageTimer
 	f	F	U	areaDamageDelay
@@ -1719,7 +1719,7 @@ c	com/corrodinggames/rts/game/f	com/corrodinggames/rts/game/Projectile
 	f	Z	Y	hitAlliesOnly
 	f	Z	Z	hitUnderwater
 	f	Lcom/corrodinggames/rts/gameFramework/utility/m;	a	allProjectiles
-	f	Lcom/corrodinggames/rts/game/units/custom/h;	aA	onlyHitTags
+	f	Lcom/corrodinggames/rts/game/units/custom/h;	aA	tags
 	f	Z	aE	autoTargetingOnDeadTarget
 	f	Z	aF	ballistic
 	f	F	aG	ballisticDelaymoveHeight
