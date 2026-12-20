@@ -28,6 +28,14 @@ public class AndroidImagesSmoke {
             var mode = loader.loadClass("com.corrodinggames.rts.game.TeamColorMode");
             var lookup = MethodHandles.publicLookup();
             var source = lookup.findConstructor(image, MethodType.methodType(void.class)).invoke();
+            var filter = lookup.findGetter(image, "filterBitmap", boolean.class);
+            var setFilter = lookup.findVirtual(image, "setFilterBitmap",
+                    MethodType.methodType(void.class, boolean.class));
+            require(!(boolean) filter.invoke(source), "filter initially off");
+            setFilter.invoke(source, true);
+            require((boolean) filter.invoke(source), "enable filtering");
+            setFilter.invoke(source, false);
+            require(!(boolean) filter.invoke(source), "disable filtering");
             lookup.findSetter(image, "width", int.class).invoke(source, 5);
             lookup.findSetter(image, "height", int.class).invoke(source, 3);
             lookup.findVirtual(image, "computeHalfSizes", MethodType.methodType(void.class)).invoke(source);

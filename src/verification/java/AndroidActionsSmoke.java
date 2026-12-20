@@ -41,6 +41,20 @@ public class AndroidActionsSmoke {
             require(type.getField("infoOnly").get(null) == getType.invoke(chat), "shortcut action type");
             require(category.getField("infoOnly").get(null) == getCategory.invoke(ping), "shortcut display type");
 
+            var flag = MethodType.methodType(boolean.class);
+            var info = lookup.findConstructor(loader.loadClass(pkg + "UnitInfoAction"),
+                    MethodType.methodType(void.class, boolean.class)).invoke(false);
+            var patrol = lookup.findConstructor(loader.loadClass(pkg + "PatrolAction"), constructor).invoke();
+            var showInfo = lookup.findVirtual(action, "showInfoOnClick", flag);
+            var dim = lookup.findVirtual(action, "useDimmedButtonStyle", flag);
+            var skipStatus = lookup.findVirtual(action, "skipActionStatusDisplay", flag);
+            var desktopTooltip = lookup.findVirtual(action, "showTooltipOnDesktop", flag);
+            require(!(boolean) showInfo.invoke(chat) && (boolean) showInfo.invoke(info), "info click");
+            require(!(boolean) dim.invoke(chat) && (boolean) dim.invoke(info), "dimmed button");
+            require(!(boolean) skipStatus.invoke(info) && (boolean) skipStatus.invoke(patrol), "action status");
+            require(!(boolean) desktopTooltip.invoke(info) && (boolean) desktopTooltip.invoke(patrol),
+                    "desktop tooltip");
+
             var getId = lookup.findVirtual(action, "getActionId", MethodType.methodType(id));
             var matches = lookup.findVirtual(action, "matchesActionId", MethodType.methodType(boolean.class, id));
             var valid = lookup.findStatic(action, "isValidActionId", MethodType.methodType(boolean.class, id));
@@ -55,7 +69,7 @@ public class AndroidActionsSmoke {
             var setId = lookup.findVirtual(action, "setActionId", MethodType.methodType(void.class, String.class));
             setId.invoke(ping, "custom");
             require(lookupId.invoke("custom") == getId.invoke(ping), "updated action id");
-            System.out.println("Verified action ids, shortcut text, action type and display type: " + args[0]);
+            System.out.println("Verified action ids, shortcut text, types and display flags: " + args[0]);
         }
     }
 }

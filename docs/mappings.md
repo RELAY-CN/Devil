@@ -82,7 +82,7 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 **四版弹体字段迁移**。桌面 1.13.3、1.14、1.15 和 Android 1.15 的调用方需将 `Projectile.reloadTime` 改为 `Projectile.directDamage`，将 `Projectile.onlyHitTags` 改为 `Projectile.tags`。各版原始字节码中，模板的 `directDamage` 配置值转为浮点数写入弹体，命中时经过伤害修正后作用于目标。模板的 `tags` 写入弹体自身，防御逻辑用它和拦截条件做交集判断。两处纠正均保留原字段类型和覆盖率。
 
-Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 1,575 / 1,609（97.89%）、9,060 / 9,355（96.85%）、10,139 / 10,787（93.99%）。本批输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别。时间读取使用两个平台共有的错误消息。
+Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 1,575 / 1,609（97.89%）、9,260 / 9,355（98.98%）、10,202 / 10,787（94.58%）。本批输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别。时间读取使用两个平台共有的错误消息。
 
 航点、统计与集合批次因原 APK 缺失，曾使用经独立原始 ASM 核验的逆映射恢复 JAR。文件、资源与文本批次重新取得摘要完全相同的原 APK，直接转换并逐字节复现此前的 2,241 条结构规则。枚举批次复核了 APK 和转换 JAR 的摘要，重新导出的 2,136 类、13,811 字段、15,292 方法的 ASM 记录与原始记录逐字节相同。当前转换 JAR SHA-256 为 `a2c8a5068df960f6be2c36eacc92bfcb68b76110447875f9e4086ea9bd1cce04`，类内容摘要为 `cad919dabc5bd99f4dc9e3ba51ea7a96db118ebfb1ece0f1986f01a889b37406`，已写入产物首行。ASM 比较覆盖声明、指令与异常表，完整 APK 资源与游戏运行仍需单独验收。
 
@@ -200,6 +200,13 @@ CanvasGL 批次相对 `91a9545` 新增 507 个映射声明（39 类、214 方法
 - 就绪消息依次传递 `playerReady` 和 `gameLoopActive`。服务端用后者检查就绪，超时也会设置 `readyWaitComplete`。追帧时按落后幅度区分 `catchingUp` 和 `fastForwarding`。两个发送方法日志相同，只有新增的 `sendPacketToNonRelayClients` 会排除中继。
 - `configureProjectile` 从模板复制直接伤害、范围伤害、标签和推力。`applyDamageMutators` 分开遍历直击与范围修正，逐个累乘符合条件的倍率。推力带来的速度增量取 `pushVelocity + pushForce / mass`。
 - 八个字段在样本中只有写入。回放帧取自读入命令，地图加载的两个标志来自成功与失败分支，连接的 `playerReady` 取自就绪消息的第一项。`ProjectileSpawnCallback` 的四个字段按生成点传入的新弹体、来源单位、父弹体和目标单位区分。
+
+单位指令与动作批次相对 `d895994` 新增 265 个声明（201 方法、64 字段），独立结构规则增至 14,741 条。既有名称和参数保持不变，`Base.buildUnit` 的证据标签补上重载签名。`applyPendingNetworkUnits` 和 `PromptResult.NO` 分别因包含 `pending` 和名称过短而排除，实际覆盖数增加 200 个方法和 63 个字段。
+
+- 巡逻时的 `lowPriorityPath` 经移动更新和路径请求传到 `Path.lowPriority`。编队先选领队并收集队员，再用 `assignFormationSlots` 分配相对位置，`optimizeFormationSlots` 交换位置后重算距离。
+- `canAnyTurretAttackIgnoringRange` 跳过射程检查，仍保留自定义炮塔的角度与标签限制。`isOverTransportCapacity` 在上限为正且占用量严格超过上限时才返回真，此时已到满进度的生产队列也会暂停。
+- `Action.hideQueueButtonsInTooltip` 为真时跳过队列数量按钮。自定义动作直接返回旧字段 `showAddRemoveButtons` 的值。这个旧名与实际显示方向相反，读取时应以按钮分支为准。
+- 图像与声音加载都可复用缓存，声音还会优先查找内置资源。`hasLaserDefence` 和 `hasAngleLimitedTurret` 只观察到解析器按耗能与角度限制写入，`textureId` 只观察到绘制时读取并绑定纹理。
 
 统计分母包含全部游戏类（含内部类），方法排除构造器、类初始化器、synthetic 和 bridge，字段排除 synthetic。覆盖数包含新增语义名与原本保留的可读名称；短混淆名（含 `a_` 等形式）、编号名、指纹名和 `PENDING` 名不计入。匿名类仅在所属类已具名时随外部类计入。重写方法沿真实继承关系同步名称，静态和私有方法不会因此计入。
 
@@ -378,6 +385,8 @@ CanvasGL 批次通过离线编译、`verifyContexts`、独立规则及产物复�
 弹体字段纠正后，按原始类、字段和描述符比对，每版种子与生成映射仅上述两处名称变化。三版桌面 `verifyMappings`、`verifyContexts` 和 Android 独立规则复现通过。四版经 Tiny Remapper 重建并用 `javap` 确认字段名及类型，44,377 个方法体逆映射差异为零。四版 RUDP 检查与 Android 的 18 个 smoke 入口均通过。
 
 回放、联机帧和弹体批次通过 `verifyContexts` 和 Android 独立规则及产物复现。1,637 类改名重排后恢复 15,357 个名称，11,738 个方法体逆映射差异为零，19 个 smoke 入口通过。旧 JAR 缺少 `stopUnlessAutoSaveDone` 和 `sanitizeNetworkText`。新 JAR 的 `AndroidReplaySmoke` 核对录制、播放、自动保存保护与重复停止，`AndroidLobbyOptionsSmoke` 增加空值、换行、控制字符与先截断再过滤的检查。另在 JVM 上以本地 `Color.argb` 替身初始化弹体模板，验证无修正、空列表、倍率累乘及负值共八例。未读写回放文件或连接游戏服务器。
+
+单位指令与动作批次通过 `verifyContexts`、三版桌面 `verifyMappings` 和 Android 独立规则及产物复现。Android 1,637 类改名重排后恢复 15,622 个名称，19 个 smoke 入口通过。旧命名 JAR 缺少 `showInfoOnClick` 与 `setFilterBitmap`。新 JAR 上验证了聊天、单位信息和巡逻动作的四组布尔分派，以及图像过滤从关闭到开启再关闭的状态变化。四版 Tiny Remapper 和 RUDP 检查均通过，44,377 个方法体逆映射差异为零。未在游戏内执行编队、建造与卸载操作。
 
 此前配置测试在构造 `UnitConfig` 时因缺少 `android.graphics.PointF` 失败，资源测试在内置资源初始化触发语言环境解析时因缺少 `android.content.Context` 失败，均未计为通过。这些名称由静态数据流、原始 ASM/`javap` 取证和映射回归核验。SAF 的真实设备 I/O、完整文件后端、Canvas、音频和 GLES 未在 Android 设备运行。独立审查只覆盖定向抽查，完整游戏与所有新增名称的逐项运行验收未执行。
 
