@@ -82,7 +82,7 @@ Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供
 
 **四版弹体字段迁移**。桌面 1.13.3、1.14、1.15 和 Android 1.15 的调用方需将 `Projectile.reloadTime` 改为 `Projectile.directDamage`，将 `Projectile.onlyHitTags` 改为 `Projectile.tags`。各版原始字节码中，模板的 `directDamage` 配置值转为浮点数写入弹体，命中时经过伤害修正后作用于目标。模板的 `tags` 写入弹体自身，防御逻辑用它和拦截条件做交集判断。两处纠正均保留原字段类型和覆盖率。
 
-Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 1,575 / 1,609（97.89%）、9,260 / 9,355（98.98%）、10,202 / 10,787（94.58%）。本批输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别。时间读取使用两个平台共有的错误消息。
+Android 1.15 使用独立入口，游戏类、方法、字段分别覆盖 1,575 / 1,609（97.89%）、9,261 / 9,355（99.00%）、10,202 / 10,787（94.58%）。本批输入由 SHA-256 为 `3f2da87c881ea0dd62d536066e62003fa14d434d265f47c6ba6d80ff5bb83d9e` 的原版 APK 经 dex2jar 2.4 转换而来。Android 数值读取器不保留桌面的类型标签，改以解析错误消息和精确签名识别。时间读取使用两个平台共有的错误消息。
 
 航点、统计与集合批次因原 APK 缺失，曾使用经独立原始 ASM 核验的逆映射恢复 JAR。文件、资源与文本批次重新取得摘要完全相同的原 APK，直接转换并逐字节复现此前的 2,241 条结构规则。枚举批次复核了 APK 和转换 JAR 的摘要，重新导出的 2,136 类、13,811 字段、15,292 方法的 ASM 记录与原始记录逐字节相同。当前转换 JAR SHA-256 为 `a2c8a5068df960f6be2c36eacc92bfcb68b76110447875f9e4086ea9bd1cce04`，类内容摘要为 `cad919dabc5bd99f4dc9e3ba51ea7a96db118ebfb1ece0f1986f01a889b37406`，已写入产物首行。ASM 比较覆盖声明、指令与异常表，完整 APK 资源与游戏运行仍需单独验收。
 
@@ -387,6 +387,8 @@ CanvasGL 批次通过离线编译、`verifyContexts`、独立规则及产物复�
 回放、联机帧和弹体批次通过 `verifyContexts` 和 Android 独立规则及产物复现。1,637 类改名重排后恢复 15,357 个名称，11,738 个方法体逆映射差异为零，19 个 smoke 入口通过。旧 JAR 缺少 `stopUnlessAutoSaveDone` 和 `sanitizeNetworkText`。新 JAR 的 `AndroidReplaySmoke` 核对录制、播放、自动保存保护与重复停止，`AndroidLobbyOptionsSmoke` 增加空值、换行、控制字符与先截断再过滤的检查。另在 JVM 上以本地 `Color.argb` 替身初始化弹体模板，验证无修正、空列表、倍率累乘及负值共八例。未读写回放文件或连接游戏服务器。
 
 单位指令与动作批次通过 `verifyContexts`、三版桌面 `verifyMappings` 和 Android 独立规则及产物复现。Android 1,637 类改名重排后恢复 15,622 个名称，19 个 smoke 入口通过。旧命名 JAR 缺少 `showInfoOnClick` 与 `setFilterBitmap`。新 JAR 上验证了聊天、单位信息和巡逻动作的四组布尔分派，以及图像过滤从关闭到开启再关闭的状态变化。四版 Tiny Remapper 和 RUDP 检查均通过，44,377 个方法体逆映射差异为零。未在游戏内执行编队、建造与卸载操作。
+
+文件读取器失效批次相对 `894a789` 新增 1 个 Android 方法，独立结构规则增至 2,564 条。`FileReaderManager.invalidateMountFileReader` 在 `ModEngine.reloadModDataInternal(ZZ)V` 重载模组数据前被调用，检查 `mountFileReader` 非空后调用 `FileReader.invalidate`。Android 1,637 类全标识改名重排后恢复 15,623 个名称；产物重生成、Tiny Remapper、RUDP 检查、19 个 Android smoke 入口和 11,738 个方法体逆映射均通过，方法体差异为零。剩余 Android 声明仍未逐项穷尽，SAF 真机 I/O 和完整游戏运行未执行。
 
 此前配置测试在构造 `UnitConfig` 时因缺少 `android.graphics.PointF` 失败，资源测试在内置资源初始化触发语言环境解析时因缺少 `android.content.Context` 失败，均未计为通过。这些名称由静态数据流、原始 ASM/`javap` 取证和映射回归核验。SAF 的真实设备 I/O、完整文件后端、Canvas、音频和 GLES 未在 Android 设备运行。独立审查只覆盖定向抽查，完整游戏与所有新增名称的逐项运行验收未执行。
 

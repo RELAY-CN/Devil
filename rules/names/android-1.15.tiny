@@ -15379,6 +15379,7 @@ c	com/corrodinggames/rts/gameFramework/utility/ah	com/corrodinggames/rts/gameFra
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/ai;	b	getMountFileReader
 	m	(Ljava/lang/String;)V	c	closeFileReader
 	m	()Z	b	safSupported
+	m	()V	a	invalidateMountFileReader
 c	com/corrodinggames/rts/gameFramework/utility/ai	com/corrodinggames/rts/gameFramework/utility/FileReader
 	m	()V	a	invalidate
 	m	(Ljava/lang/String;)Z	a	fileExists

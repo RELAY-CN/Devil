@@ -7289,6 +7289,7 @@ com/corrodinggames/rts/gameFramework/utility/FileReader.writableOutputStream	com
 com/corrodinggames/rts/gameFramework/utility/FileReaderManager.closeFileReader	com/corrodinggames/rts/gameFramework/utility/ah	c	(Ljava/lang/String;)V	structure
 com/corrodinggames/rts/gameFramework/utility/FileReaderManager.getFileReader	com/corrodinggames/rts/gameFramework/utility/ah	a	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/ai;	structure
 com/corrodinggames/rts/gameFramework/utility/FileReaderManager.getMountFileReader	com/corrodinggames/rts/gameFramework/utility/ah	b	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/ai;	structure
+com/corrodinggames/rts/gameFramework/utility/FileReaderManager.invalidateMountFileReader	com/corrodinggames/rts/gameFramework/utility/ah	a	()V	structure
 com/corrodinggames/rts/gameFramework/utility/FileReaderManager.safSupported	com/corrodinggames/rts/gameFramework/utility/ah	b	()Z	structure
 com/corrodinggames/rts/gameFramework/utility/GameObjectList.add	com/corrodinggames/rts/gameFramework/utility/v	a	(Lcom/corrodinggames/rts/gameFramework/ah;)Z	structure
 com/corrodinggames/rts/gameFramework/utility/GameObjectList.fastClear	com/corrodinggames/rts/gameFramework/utility/v	a	()V	structure

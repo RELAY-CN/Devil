@@ -15438,6 +15438,7 @@ c	com/corrodinggames/rts/gameFramework/utility/ah	com/corrodinggames/rts/gameFra
 	m	(Ljava/lang/String;)V	c	closeFileReader
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/ai;	a	getFileReader
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/utility/ai;	b	getMountFileReader
+	m	()V	a	invalidateMountFileReader
 	m	()Z	b	safSupported
 c	com/corrodinggames/rts/gameFramework/utility/ai	com/corrodinggames/rts/gameFramework/utility/FileReader
 	m	(Ljava/lang/String;)Ljava/lang/String;	h	convertAbstractPathForDebug
