@@ -633,11 +633,14 @@ c	com/corrodinggames/rts/gameFramework/j/ae	com/corrodinggames/rts/gameFramework
 	m	()Ljava/util/ArrayList;	Z	getActiveTeams
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;)Lcom/corrodinggames/rts/gameFramework/j/ax;	c	getBanEntry
 	m	()Landroid/bluetooth/BluetoothAdapter;	E	getBluetoothAdapter
+	m	()Ljava/net/InetAddress;	z	getBroadcastAddress
 	m	(Ljava/lang/String;)Ljava/lang/String;	m	getChatCommandName
 	m	()Ljava/lang/String;	F	getEnabledModsSummary
 	m	(I)Ljava/lang/String;	a	getFogModeName
+	m	()Ljava/util/ArrayList;	y	getLocalIpAddressList
 	m	()Ljava/lang/String;	G	getNetworkMapPath
 	m	()J	h	getNextUnitId
+	m	()Ljava/lang/String;	S	getOwnClientIdHashed
 	m	()I	X	getPendingIntentFlags
 	m	()I	e	getStartingCredits
 	m	(I)I	d	getStartingCreditsForOption

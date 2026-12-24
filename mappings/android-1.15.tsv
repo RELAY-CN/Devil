@@ -1,4 +1,4 @@
-# version=android-1.15 sha256=a2c8a5068df960f6be2c36eacc92bfcb68b76110447875f9e4086ea9bd1cce04 classesSha256=cad919dabc5bd99f4dc9e3ba51ea7a96db118ebfb1ece0f1986f01a889b37406
+# version=android-1.15 sha256=d98862dc24007f789fd2299db8f848c892d34c66b6c163ee816ed9b42bf1a968 classesSha256=701a2ae216cafe92d39480bc5f8bcef673f6a6d6724016755916d26ce7dd54c8
 stable	owner	method	descriptor	evidence
 ACKSegment.getType	a/a/a/a	a	()Ljava/lang/String;	bytecode
 DATSegment.getBytes	a/a/a/b	c	()[B	bytecode
@@ -242,11 +242,14 @@ NetworkEngine.getAIDifficultyOptions	com/corrodinggames/rts/gameFramework/j/ae	c
 NetworkEngine.getActiveTeams	com/corrodinggames/rts/gameFramework/j/ae	Z	()Ljava/util/ArrayList;	structure
 NetworkEngine.getBanEntry	com/corrodinggames/rts/gameFramework/j/ae	c	(Lcom/corrodinggames/rts/gameFramework/j/c;)Lcom/corrodinggames/rts/gameFramework/j/ax;	structure
 NetworkEngine.getBluetoothAdapter	com/corrodinggames/rts/gameFramework/j/ae	E	()Landroid/bluetooth/BluetoothAdapter;	structure
+NetworkEngine.getBroadcastAddress	com/corrodinggames/rts/gameFramework/j/ae	z	()Ljava/net/InetAddress;	structure
 NetworkEngine.getChatCommandName	com/corrodinggames/rts/gameFramework/j/ae	m	(Ljava/lang/String;)Ljava/lang/String;	structure
 NetworkEngine.getEnabledModsSummary	com/corrodinggames/rts/gameFramework/j/ae	F	()Ljava/lang/String;	structure
 NetworkEngine.getFogModeName	com/corrodinggames/rts/gameFramework/j/ae	a	(I)Ljava/lang/String;	structure
+NetworkEngine.getLocalIpAddressList	com/corrodinggames/rts/gameFramework/j/ae	y	()Ljava/util/ArrayList;	structure
 NetworkEngine.getNetworkMapPath	com/corrodinggames/rts/gameFramework/j/ae	G	()Ljava/lang/String;	anchor
 NetworkEngine.getNextUnitId	com/corrodinggames/rts/gameFramework/j/ae	h	()J	structure
+NetworkEngine.getOwnClientIdHashed	com/corrodinggames/rts/gameFramework/j/ae	S	()Ljava/lang/String;	structure
 NetworkEngine.getPendingIntentFlags	com/corrodinggames/rts/gameFramework/j/ae	X	()I	structure
 NetworkEngine.getStartingCredits	com/corrodinggames/rts/gameFramework/j/ae	e	()I	structure
 NetworkEngine.getStartingCreditsForOption	com/corrodinggames/rts/gameFramework/j/ae	d	(I)I	structure

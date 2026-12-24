@@ -12505,6 +12505,9 @@ c	com/corrodinggames/rts/gameFramework/j/ae	com/corrodinggames/rts/gameFramework
 	m	()V	l	updateChecksumsAndResync
 	m	()V	o	updatePlayerStatus
 	m	()Z	r	startSandboxServer
+	m	()Ljava/lang/String;	S	getOwnClientIdHashed
+	m	()Ljava/util/ArrayList;	y	getLocalIpAddressList
+	m	()Ljava/net/InetAddress;	z	getBroadcastAddress
 c	com/corrodinggames/rts/gameFramework/j/af	com/corrodinggames/rts/gameFramework/network/BlockingPasswordPrompt
 	f	Ljava/lang/Object;	a	completionLock
 	m	()V	a	onCancel
