@@ -351,6 +351,7 @@ c	com/corrodinggames/rts/gameFramework/aj	com/corrodinggames/rts/gameFramework/G
 	f	I	d	lastAutosaveTimeMillis
 	f	Z	a	plainTextDebugSave
 	f	Z	b	profileSaveLoad
+	m	(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;	a	getFileInFolder
 	m	(Ljava/lang/String;Z)Ljava/io/File;	a	getSaveFile
 	m	(Ljava/lang/String;Z)Z	c	loadFromFile
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;ZZ)Z	a	readSave
@@ -628,6 +629,7 @@ c	com/corrodinggames/rts/gameFramework/j/ae	com/corrodinggames/rts/gameFramework
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;I)Lcom/corrodinggames/rts/gameFramework/j/c;	a	findForwardedConnection
 	m	(Lcom/corrodinggames/rts/game/p;)Lcom/corrodinggames/rts/gameFramework/j/c;	c	findOpenConnectionForTeam
 	m	(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	c	formatChatMessage
+	m	()V	T	generateNewServerId
 	m	(I)Ljava/lang/String;	b	getAIDifficultyName
 	m	()Ljava/util/ArrayList;	c	getAIDifficultyOptions
 	m	()Ljava/util/ArrayList;	Z	getActiveTeams
@@ -6783,6 +6785,7 @@ c	com/corrodinggames/rts/game/units/custom/e/a	com/corrodinggames/rts/game/units
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/e/a;	a	getByNameIgnoreCase
 	m	()Ljava/lang/String;	e	getDisplayName
 	m	()Ljava/lang/String;	f	getDisplayNameShort
+	m	(Ljava/lang/String;Z)Lcom/corrodinggames/rts/game/units/custom/e/a;	a	getOrCreateByName
 	m	()Ljava/util/ArrayList;	d	getUsedResources
 	m	()Z	a	isBuiltIn
 	m	()Z	b	isGlobal
@@ -13380,6 +13383,7 @@ c	com/corrodinggames/rts/gameFramework/j/m	com/corrodinggames/rts/gameFramework/
 	m	(Ljava/lang/String;)V	a	logRequest
 	m	([B)Ljava/lang/String;	a	readFirstLine
 	m	(II)V	a	removeStaleServers
+	m	(Ljava/util/List;)Ljava/io/BufferedReader;	a	requestFromMasterServers
 	m	(Ljava/util/List;[Ljava/lang/String;)Ljava/io/BufferedReader;	a	requestFromMasterServers
 	m	()V	b	startCreateOnMasterServer
 	m	(Ljava/lang/String;Ljava/lang/String;)V	a	startErrorReport

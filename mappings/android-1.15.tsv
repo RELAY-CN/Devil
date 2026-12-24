@@ -132,6 +132,7 @@ GameEngine.updateAndDraw	com/corrodinggames/rts/gameFramework/k	a	(FI)V	structur
 GameEngine.updateKeyState	com/corrodinggames/rts/gameFramework/k	U	()V	anchor
 GameEngine.usesGameSetupRules	com/corrodinggames/rts/gameFramework/k	F	()Z	structure
 GameEngine.writeCrashToFile	com/corrodinggames/rts/gameFramework/k	d	(Ljava/lang/String;Ljava/lang/String;)V	anchor
+GameSaver.getFileInFolder	com/corrodinggames/rts/gameFramework/aj	a	(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;	structure
 GameSaver.getSaveFile	com/corrodinggames/rts/gameFramework/aj	a	(Ljava/lang/String;Z)Ljava/io/File;	structure
 GameSaver.loadFromFile	com/corrodinggames/rts/gameFramework/aj	c	(Ljava/lang/String;Z)Z	anchor
 GameSaver.readSave	com/corrodinggames/rts/gameFramework/aj	a	(Lcom/corrodinggames/rts/gameFramework/j/j;ZZ)Z	anchor
@@ -237,6 +238,7 @@ NetworkEngine.findConnectionForTeam	com/corrodinggames/rts/gameFramework/j/ae	e	
 NetworkEngine.findForwardedConnection	com/corrodinggames/rts/gameFramework/j/ae	a	(Lcom/corrodinggames/rts/gameFramework/j/c;I)Lcom/corrodinggames/rts/gameFramework/j/c;	structure
 NetworkEngine.findOpenConnectionForTeam	com/corrodinggames/rts/gameFramework/j/ae	c	(Lcom/corrodinggames/rts/game/p;)Lcom/corrodinggames/rts/gameFramework/j/c;	structure
 NetworkEngine.formatChatMessage	com/corrodinggames/rts/gameFramework/j/ae	c	(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;	structure
+NetworkEngine.generateNewServerId	com/corrodinggames/rts/gameFramework/j/ae	T	()V	structure
 NetworkEngine.getAIDifficultyName	com/corrodinggames/rts/gameFramework/j/ae	b	(I)Ljava/lang/String;	structure
 NetworkEngine.getAIDifficultyOptions	com/corrodinggames/rts/gameFramework/j/ae	c	()Ljava/util/ArrayList;	structure
 NetworkEngine.getActiveTeams	com/corrodinggames/rts/gameFramework/j/ae	Z	()Ljava/util/ArrayList;	structure
@@ -4368,6 +4370,7 @@ com/corrodinggames/rts/game/units/custom/resources/CustomResource.getByName	com/
 com/corrodinggames/rts/game/units/custom/resources/CustomResource.getByNameIgnoreCase	com/corrodinggames/rts/game/units/custom/e/a	a	(Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/e/a;	structure
 com/corrodinggames/rts/game/units/custom/resources/CustomResource.getDisplayName	com/corrodinggames/rts/game/units/custom/e/a	e	()Ljava/lang/String;	structure
 com/corrodinggames/rts/game/units/custom/resources/CustomResource.getDisplayNameShort	com/corrodinggames/rts/game/units/custom/e/a	f	()Ljava/lang/String;	structure
+com/corrodinggames/rts/game/units/custom/resources/CustomResource.getOrCreateByName	com/corrodinggames/rts/game/units/custom/e/a	a	(Ljava/lang/String;Z)Lcom/corrodinggames/rts/game/units/custom/e/a;	structure
 com/corrodinggames/rts/game/units/custom/resources/CustomResource.getUsedResources	com/corrodinggames/rts/game/units/custom/e/a	d	()Ljava/util/ArrayList;	structure
 com/corrodinggames/rts/game/units/custom/resources/CustomResource.isBuiltIn	com/corrodinggames/rts/game/units/custom/e/a	a	()Z	structure
 com/corrodinggames/rts/game/units/custom/resources/CustomResource.isGlobal	com/corrodinggames/rts/game/units/custom/e/a	b	()Z	structure
@@ -6186,7 +6189,8 @@ com/corrodinggames/rts/gameFramework/network/MasterServerConnector.loadFromMaste
 com/corrodinggames/rts/gameFramework/network/MasterServerConnector.logRequest	com/corrodinggames/rts/gameFramework/j/m	a	(Ljava/lang/String;)V	structure
 com/corrodinggames/rts/gameFramework/network/MasterServerConnector.readFirstLine	com/corrodinggames/rts/gameFramework/j/m	a	([B)Ljava/lang/String;	structure
 com/corrodinggames/rts/gameFramework/network/MasterServerConnector.removeStaleServers	com/corrodinggames/rts/gameFramework/j/m	a	(II)V	structure
-com/corrodinggames/rts/gameFramework/network/MasterServerConnector.requestFromMasterServers	com/corrodinggames/rts/gameFramework/j/m	a	(Ljava/util/List;[Ljava/lang/String;)Ljava/io/BufferedReader;	structure
+com/corrodinggames/rts/gameFramework/network/MasterServerConnector.requestFromMasterServers(Ljava/util/List;)Ljava/io/BufferedReader;	com/corrodinggames/rts/gameFramework/j/m	a	(Ljava/util/List;)Ljava/io/BufferedReader;	structure
+com/corrodinggames/rts/gameFramework/network/MasterServerConnector.requestFromMasterServers(Ljava/util/List;[Ljava/lang/String;)Ljava/io/BufferedReader;	com/corrodinggames/rts/gameFramework/j/m	a	(Ljava/util/List;[Ljava/lang/String;)Ljava/io/BufferedReader;	structure
 com/corrodinggames/rts/gameFramework/network/MasterServerConnector.startCreateOnMasterServer	com/corrodinggames/rts/gameFramework/j/m	b	()V	structure
 com/corrodinggames/rts/gameFramework/network/MasterServerConnector.startErrorReport	com/corrodinggames/rts/gameFramework/j/m	a	(Ljava/lang/String;Ljava/lang/String;)V	structure
 com/corrodinggames/rts/gameFramework/network/MasterServerConnector.startParallelRequests	com/corrodinggames/rts/gameFramework/j/m	a	(Ljava/util/List;Lcom/corrodinggames/rts/gameFramework/j/t;)V	structure

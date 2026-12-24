@@ -5855,6 +5855,7 @@ c	com/corrodinggames/rts/game/units/custom/e/a	com/corrodinggames/rts/game/units
 	m	(DZZ)Ljava/lang/String;	a	formatAmountWithLabel
 	m	(Lcom/corrodinggames/rts/game/units/custom/e/a;)Lcom/corrodinggames/rts/game/units/custom/e/a;	a	registerResource
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/e/a;	a	getByNameIgnoreCase
+	m	(Ljava/lang/String;Z)Lcom/corrodinggames/rts/game/units/custom/e/a;	a	getOrCreateByName
 	m	(Ljava/lang/String;Lcom/corrodinggames/rts/game/units/custom/e/b;)Ljava/lang/String;	a	applyDigitGrouping
 	m	(D)Ljava/lang/String;	b	formatAmountOneDecimal
 	m	(Ljava/lang/String;)Lcom/corrodinggames/rts/game/units/custom/e/a;	b	getByName
@@ -9457,6 +9458,7 @@ c	com/corrodinggames/rts/gameFramework/ah	com/corrodinggames/rts/gameFramework/G
 	m	(F)V	c	drawBeforeBody
 c	com/corrodinggames/rts/gameFramework/ai	com/corrodinggames/rts/gameFramework/GameObjectRenderOrderComparator
 c	com/corrodinggames/rts/gameFramework/aj	com/corrodinggames/rts/gameFramework/GameSaver
+	m	(Ljava/lang/String;Ljava/lang/String;)Ljava/io/File;	a	getFileInFolder
 	m	(Ljava/lang/String;Z)Z	c	loadFromFile
 	m	(Lcom/corrodinggames/rts/gameFramework/j/j;ZZ)Z	a	readSave
 	m	(Ljava/lang/String;Z)V	b	saveToFile
@@ -12487,6 +12489,7 @@ c	com/corrodinggames/rts/gameFramework/j/ae	com/corrodinggames/rts/gameFramework
 	m	()V	N	resetPlayerReadyStates
 	m	()V	O	checkConnectionPings
 	m	()V	P	updateTeamOrderAndColors
+	m	()V	T	generateNewServerId
 	m	()I	X	getPendingIntentFlags
 	m	()Ljava/util/ArrayList;	Z	getActiveTeams
 	m	(Lcom/corrodinggames/rts/game/p;)V	a	applyAIDifficulty
@@ -12913,6 +12916,7 @@ c	com/corrodinggames/rts/gameFramework/j/m	com/corrodinggames/rts/gameFramework/
 	f	Ljava/lang/String;	g	lastBadHeader
 	m	()V	a	getOwnInfoFromMasterServer
 	m	(II)V	a	removeStaleServers
+	m	(Ljava/util/List;)Ljava/io/BufferedReader;	a	requestFromMasterServers
 	m	(Lcom/corrodinggames/rts/gameFramework/j/x;Ljava/lang/String;ILjava/lang/String;)V	a	getGameServerInfoFromMasterServer
 	m	(Ljava/lang/Runnable;)V	a	loadFromMasterServer
 	m	(Ljava/lang/String;)V	a	logRequest
