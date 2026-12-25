@@ -638,9 +638,12 @@ c	com/corrodinggames/rts/gameFramework/j/ae	com/corrodinggames/rts/gameFramework
 	m	()Landroid/bluetooth/BluetoothAdapter;	E	getBluetoothAdapter
 	m	()Ljava/net/InetAddress;	z	getBroadcastAddress
 	m	(Ljava/lang/String;)Ljava/lang/String;	m	getChatCommandName
+	m	()Ljava/lang/String;	U	getCurrentServerId
 	m	()Ljava/lang/String;	F	getEnabledModsSummary
 	m	(I)Ljava/lang/String;	a	getFogModeName
 	m	()Ljava/util/ArrayList;	y	getLocalIpAddressList
+	m	(Z)Ljava/util/ArrayList;	e	getLocalIpAddresses
+	m	()Ljava/lang/String;	W	getMachineKey
 	m	()Ljava/lang/String;	G	getNetworkMapPath
 	m	()J	h	getNextUnitId
 	m	()Ljava/lang/String;	S	getOwnClientIdHashed
@@ -651,6 +654,7 @@ c	com/corrodinggames/rts/gameFramework/j/ae	com/corrodinggames/rts/gameFramework
 	m	(I)Ljava/lang/String;	c	getStartingUnitsName
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;Lcom/corrodinggames/rts/game/p;Ljava/lang/String;Ljava/lang/String;)Z	b	handleChatCommand
 	m	(Lcom/corrodinggames/rts/gameFramework/j/c;Ljava/lang/String;)V	a	handleRemoteDisconnect
+	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)Z	e	isPacketFiltered
 	m	(ILcom/corrodinggames/rts/game/p;)Z	a	isPlayerColorTaken
 	m	()Z	H	isServerOrHasProxyControl
 	m	()Z	u	isUdpEnabled
@@ -843,6 +847,7 @@ c	com/corrodinggames/rts/game/i	com/corrodinggames/rts/game/RWGameEngine
 	m	(F)V	c	drawWorld
 	m	(Lcom/corrodinggames/rts/game/l;)V	b	endLayerRender
 	m	()I	r	getAllUnitsChecksum
+	m	()Ljava/lang/String;	an	getAppSignatureHash
 	m	()I	b	getFps
 	m	()Ljava/lang/String;	o	getGameVersion
 	m	()Ljava/lang/String;	i	getInstallerPackageName
@@ -2238,6 +2243,7 @@ c	com/corrodinggames/rts/game/a/a	com/corrodinggames/rts/game/ai/AI
 	m	()Z	R	hasLargeWaterArea
 	m	(Lcom/corrodinggames/rts/game/units/bp;)V	a	invalidateBuildingCount
 	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	f	isAttackerUnit
+	m	()Z	P	isImpossibleAIDifficulty
 	m	(FFFFLcom/corrodinggames/rts/game/units/cg;)Z	a	isPathPossible
 	m	(Lcom/corrodinggames/rts/game/units/ce;FF)Z	a	isPathPossible
 	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	e	isTransportUnit
@@ -3382,6 +3388,7 @@ c	com/corrodinggames/rts/game/u	com/corrodinggames/rts/game/TeamUnitCaches
 	f	I	f	underConstructionCount
 	f	I	b	unitCapCount
 	f	I	a	unitsMax
+	m	(Lcom/corrodinggames/rts/game/units/d/s;)V	a	addQueuedTagCounts
 	m	(Lcom/corrodinggames/rts/game/units/ce;)V	b	addTagCounts
 	m	(Lcom/corrodinggames/rts/game/units/custom/g;)Lcom/corrodinggames/rts/game/r;	a	getTagCount
 	m	(Lcom/corrodinggames/rts/game/units/ce;)V	a	onUnitAdded
@@ -6748,6 +6755,7 @@ c	com/corrodinggames/rts/game/units/custom/e	com/corrodinggames/rts/game/units/c
 	m	(Lcom/corrodinggames/rts/game/units/custom/f;IZ)V	a	play
 	m	()V	b	setBaseBlendValues
 	m	()V	a	stopInternal
+	m	()V	c	triggerEvents
 	m	(F)V	a	update
 c	com/corrodinggames/rts/game/units/custom/e/a	com/corrodinggames/rts/game/units/custom/resources/CustomResource
 	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	F	AMMO
@@ -12240,6 +12248,7 @@ c	com/corrodinggames/rts/gameFramework/f/ad	com/corrodinggames/rts/gameFramework
 	f	Ljava/lang/String;	b	name
 	f	[Lcom/corrodinggames/rts/gameFramework/m/fq;	d	paints
 	f	[Lcom/corrodinggames/rts/gameFramework/m/fq;	e	paintsHighlighted
+	m	(IZ)Lcom/corrodinggames/rts/gameFramework/m/fq;	a	getPaint
 c	com/corrodinggames/rts/gameFramework/f/ae	com/corrodinggames/rts/gameFramework/gui/StatsHistoryCache
 	f	Lcom/corrodinggames/rts/gameFramework/by;	a	historyType
 	f	I	d	maxTime

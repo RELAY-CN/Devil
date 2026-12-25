@@ -247,9 +247,12 @@ NetworkEngine.getBanEntry	com/corrodinggames/rts/gameFramework/j/ae	c	(Lcom/corr
 NetworkEngine.getBluetoothAdapter	com/corrodinggames/rts/gameFramework/j/ae	E	()Landroid/bluetooth/BluetoothAdapter;	structure
 NetworkEngine.getBroadcastAddress	com/corrodinggames/rts/gameFramework/j/ae	z	()Ljava/net/InetAddress;	structure
 NetworkEngine.getChatCommandName	com/corrodinggames/rts/gameFramework/j/ae	m	(Ljava/lang/String;)Ljava/lang/String;	structure
+NetworkEngine.getCurrentServerId	com/corrodinggames/rts/gameFramework/j/ae	U	()Ljava/lang/String;	structure
 NetworkEngine.getEnabledModsSummary	com/corrodinggames/rts/gameFramework/j/ae	F	()Ljava/lang/String;	structure
 NetworkEngine.getFogModeName	com/corrodinggames/rts/gameFramework/j/ae	a	(I)Ljava/lang/String;	structure
 NetworkEngine.getLocalIpAddressList	com/corrodinggames/rts/gameFramework/j/ae	y	()Ljava/util/ArrayList;	structure
+NetworkEngine.getLocalIpAddresses	com/corrodinggames/rts/gameFramework/j/ae	e	(Z)Ljava/util/ArrayList;	structure
+NetworkEngine.getMachineKey	com/corrodinggames/rts/gameFramework/j/ae	W	()Ljava/lang/String;	structure
 NetworkEngine.getNetworkMapPath	com/corrodinggames/rts/gameFramework/j/ae	G	()Ljava/lang/String;	anchor
 NetworkEngine.getNextUnitId	com/corrodinggames/rts/gameFramework/j/ae	h	()J	structure
 NetworkEngine.getOwnClientIdHashed	com/corrodinggames/rts/gameFramework/j/ae	S	()Ljava/lang/String;	structure
@@ -260,6 +263,7 @@ NetworkEngine.getStartingUnitOptions	com/corrodinggames/rts/gameFramework/j/ae	d
 NetworkEngine.getStartingUnitsName	com/corrodinggames/rts/gameFramework/j/ae	c	(I)Ljava/lang/String;	structure
 NetworkEngine.handleChatCommand	com/corrodinggames/rts/gameFramework/j/ae	b	(Lcom/corrodinggames/rts/gameFramework/j/c;Lcom/corrodinggames/rts/game/p;Ljava/lang/String;Ljava/lang/String;)Z	structure
 NetworkEngine.handleRemoteDisconnect	com/corrodinggames/rts/gameFramework/j/ae	a	(Lcom/corrodinggames/rts/gameFramework/j/c;Ljava/lang/String;)V	structure
+NetworkEngine.isPacketFiltered	com/corrodinggames/rts/gameFramework/j/ae	e	(Lcom/corrodinggames/rts/gameFramework/j/bi;)Z	structure
 NetworkEngine.isPlayerColorTaken	com/corrodinggames/rts/gameFramework/j/ae	a	(ILcom/corrodinggames/rts/game/p;)Z	structure
 NetworkEngine.isServerOrHasProxyControl	com/corrodinggames/rts/gameFramework/j/ae	H	()Z	structure
 NetworkEngine.isUdpEnabled	com/corrodinggames/rts/gameFramework/j/ae	u	()Z	structure
@@ -395,6 +399,7 @@ RWGameEngine.drawWithLock	com/corrodinggames/rts/game/i	a	(Lcom/corrodinggames/r
 RWGameEngine.drawWorld	com/corrodinggames/rts/game/i	c	(F)V	structure
 RWGameEngine.endLayerRender	com/corrodinggames/rts/game/i	b	(Lcom/corrodinggames/rts/game/l;)V	structure
 RWGameEngine.getAllUnitsChecksum	com/corrodinggames/rts/game/i	r	()I	structure
+RWGameEngine.getAppSignatureHash	com/corrodinggames/rts/game/i	an	()Ljava/lang/String;	structure
 RWGameEngine.getFps	com/corrodinggames/rts/game/i	b	()I	structure
 RWGameEngine.getGameVersion	com/corrodinggames/rts/game/i	o	()Ljava/lang/String;	structure
 RWGameEngine.getInstallerPackageName	com/corrodinggames/rts/game/i	i	()Ljava/lang/String;	structure
@@ -826,6 +831,7 @@ com/corrodinggames/rts/game/Team.writePingAndSharedControl	com/corrodinggames/rt
 com/corrodinggames/rts/game/Team.writeTeamState	com/corrodinggames/rts/game/p	b	(Lcom/corrodinggames/rts/gameFramework/j/bg;)V	structure
 com/corrodinggames/rts/game/TeamPlayer.updateResourceTimers	com/corrodinggames/rts/game/d	a	(F)V	structure
 com/corrodinggames/rts/game/TeamTagCountList.add	com/corrodinggames/rts/game/v	a	(Lcom/corrodinggames/rts/game/r;)Z	structure
+com/corrodinggames/rts/game/TeamUnitCaches.addQueuedTagCounts	com/corrodinggames/rts/game/u	a	(Lcom/corrodinggames/rts/game/units/d/s;)V	structure
 com/corrodinggames/rts/game/TeamUnitCaches.addTagCounts	com/corrodinggames/rts/game/u	b	(Lcom/corrodinggames/rts/game/units/ce;)V	structure
 com/corrodinggames/rts/game/TeamUnitCaches.getTagCount	com/corrodinggames/rts/game/u	a	(Lcom/corrodinggames/rts/game/units/custom/g;)Lcom/corrodinggames/rts/game/r;	structure
 com/corrodinggames/rts/game/TeamUnitCaches.onUnitAdded	com/corrodinggames/rts/game/u	a	(Lcom/corrodinggames/rts/game/units/ce;)V	structure
@@ -852,6 +858,7 @@ com/corrodinggames/rts/game/ai/AI.getZoneIdOrMinusOne	com/corrodinggames/rts/gam
 com/corrodinggames/rts/game/ai/AI.hasLargeWaterArea	com/corrodinggames/rts/game/a/a	R	()Z	structure
 com/corrodinggames/rts/game/ai/AI.invalidateBuildingCount	com/corrodinggames/rts/game/a/a	a	(Lcom/corrodinggames/rts/game/units/bp;)V	structure
 com/corrodinggames/rts/game/ai/AI.isAttackerUnit	com/corrodinggames/rts/game/a/a	f	(Lcom/corrodinggames/rts/game/units/ce;)Z	structure
+com/corrodinggames/rts/game/ai/AI.isImpossibleAIDifficulty	com/corrodinggames/rts/game/a/a	P	()Z	structure
 com/corrodinggames/rts/game/ai/AI.isPathPossible(FFFFLcom/corrodinggames/rts/game/units/MovementType;)Z	com/corrodinggames/rts/game/a/a	a	(FFFFLcom/corrodinggames/rts/game/units/cg;)Z	structure
 com/corrodinggames/rts/game/ai/AI.isPathPossible(Lcom/corrodinggames/rts/game/units/Unit;FF)Z	com/corrodinggames/rts/game/a/a	a	(Lcom/corrodinggames/rts/game/units/ce;FF)Z	structure
 com/corrodinggames/rts/game/ai/AI.isTransportUnit	com/corrodinggames/rts/game/a/a	e	(Lcom/corrodinggames/rts/game/units/ce;)Z	structure
@@ -3618,6 +3625,7 @@ com/corrodinggames/rts/game/units/custom/AnimationPlayer.applyBlend	com/corrodin
 com/corrodinggames/rts/game/units/custom/AnimationPlayer.play	com/corrodinggames/rts/game/units/custom/e	a	(Lcom/corrodinggames/rts/game/units/custom/f;IZ)V	structure
 com/corrodinggames/rts/game/units/custom/AnimationPlayer.setBaseBlendValues	com/corrodinggames/rts/game/units/custom/e	b	()V	structure
 com/corrodinggames/rts/game/units/custom/AnimationPlayer.stopInternal	com/corrodinggames/rts/game/units/custom/e	a	()V	structure
+com/corrodinggames/rts/game/units/custom/AnimationPlayer.triggerEvents	com/corrodinggames/rts/game/units/custom/e	c	()V	structure
 com/corrodinggames/rts/game/units/custom/AnimationPlayer.update	com/corrodinggames/rts/game/units/custom/e	a	(F)V	structure
 com/corrodinggames/rts/game/units/custom/AnimationReference.resolve	com/corrodinggames/rts/game/units/custom/o	b	()Lcom/corrodinggames/rts/game/units/custom/f;	structure
 com/corrodinggames/rts/game/units/custom/AnimationReference.validate	com/corrodinggames/rts/game/units/custom/o	a	()V	structure
@@ -5967,6 +5975,7 @@ com/corrodinggames/rts/gameFramework/gui/RichTextSpan.getWidth	com/corrodinggame
 com/corrodinggames/rts/gameFramework/gui/RichTextSpan.resolvePaint	com/corrodinggames/rts/gameFramework/f/al	b	(Landroid/graphics/Paint;)Landroid/graphics/Paint;	structure
 com/corrodinggames/rts/gameFramework/gui/RichTextSpan.withText	com/corrodinggames/rts/gameFramework/f/al	a	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/f/al;	structure
 com/corrodinggames/rts/gameFramework/gui/StatsHistoryCache.addValues	com/corrodinggames/rts/gameFramework/f/ae	a	(Ljava/util/ArrayList;)V	structure
+com/corrodinggames/rts/gameFramework/gui/StatsHistorySeries.getPaint	com/corrodinggames/rts/gameFramework/f/ad	a	(IZ)Lcom/corrodinggames/rts/gameFramework/m/fq;	structure
 com/corrodinggames/rts/gameFramework/gui/StyledTextElement.resolvePaint	com/corrodinggames/rts/gameFramework/f/aj	b	(Landroid/graphics/Paint;)Landroid/graphics/Paint;	structure
 com/corrodinggames/rts/gameFramework/gui/StyledTextElement.withText	com/corrodinggames/rts/gameFramework/f/aj	a	(Ljava/lang/String;)Lcom/corrodinggames/rts/gameFramework/f/al;	structure
 com/corrodinggames/rts/gameFramework/gui/TextDrawUtils.calculateImageScale	com/corrodinggames/rts/gameFramework/f/d	a	(Lcom/corrodinggames/rts/gameFramework/m/e;FF)F	structure

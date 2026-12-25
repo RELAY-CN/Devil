@@ -1262,6 +1262,7 @@ c	com/corrodinggames/rts/game/a/a	com/corrodinggames/rts/game/ai/AI
 	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	e	isTransportUnit
 	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	f	isAttackerUnit
 	m	(Lcom/corrodinggames/rts/game/units/ce;)Z	g	canUseUnit
+	m	()Z	P	isImpossibleAIDifficulty
 c	com/corrodinggames/rts/game/a/a/a	com/corrodinggames/rts/game/ai/component/BaseAIComponent
 	m	()Lcom/corrodinggames/rts/game/a/a/b;	a	getType
 	m	(Lcom/corrodinggames/rts/game/a/a;)V	a	update
@@ -2216,6 +2217,7 @@ c	com/corrodinggames/rts/game/i	com/corrodinggames/rts/game/RWGameEngine
 	f	F	F	simulationTimeAccumulator
 	f	[Lcom/corrodinggames/rts/game/m;	f	replayFrameSavers
 	m	()Z	k	isDebugBuild
+	m	()Ljava/lang/String;	an	getAppSignatureHash
 c	com/corrodinggames/rts/game/j	com/corrodinggames/rts/game/StopGameTask
 	f	Lcom/corrodinggames/rts/game/i;	a	gameEngine
 c	com/corrodinggames/rts/game/k	com/corrodinggames/rts/game/NextLevelDisconnectThread
@@ -2487,6 +2489,7 @@ c	com/corrodinggames/rts/game/u	com/corrodinggames/rts/game/TeamUnitCaches
 	m	(Lcom/corrodinggames/rts/game/units/ce;)V	a	onUnitAdded
 	m	(Lcom/corrodinggames/rts/game/units/custom/g;)Lcom/corrodinggames/rts/game/r;	a	getTagCount
 	m	(Lcom/corrodinggames/rts/game/units/ce;)V	b	addTagCounts
+	m	(Lcom/corrodinggames/rts/game/units/d/s;)V	a	addQueuedTagCounts
 c	com/corrodinggames/rts/game/units/a	com/corrodinggames/rts/game/units/AttackMode
 	f	Lcom/corrodinggames/rts/game/units/a;	a	outOfRange
 	f	Lcom/corrodinggames/rts/game/units/a;	b	onlyInRange
@@ -5837,6 +5840,7 @@ c	com/corrodinggames/rts/game/units/custom/e	com/corrodinggames/rts/game/units/c
 	m	(Lcom/corrodinggames/rts/game/units/custom/f;IZ)V	a	play
 	m	(Z)V	a	applyBlend
 	m	()V	b	setBaseBlendValues
+	m	()V	c	triggerEvents
 c	com/corrodinggames/rts/game/units/custom/e/a	com/corrodinggames/rts/game/units/custom/resources/CustomResource
 	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	D	CREDITS
 	f	Lcom/corrodinggames/rts/game/units/custom/e/a;	E	ENERGY
@@ -11417,6 +11421,7 @@ c	com/corrodinggames/rts/gameFramework/f/ad	com/corrodinggames/rts/gameFramework
 	f	I	c	color
 	f	[Lcom/corrodinggames/rts/gameFramework/m/fq;	d	paints
 	f	[Lcom/corrodinggames/rts/gameFramework/m/fq;	e	paintsHighlighted
+	m	(IZ)Lcom/corrodinggames/rts/gameFramework/m/fq;	a	getPaint
 c	com/corrodinggames/rts/gameFramework/f/ae	com/corrodinggames/rts/gameFramework/gui/StatsHistoryCache
 	f	Lcom/corrodinggames/rts/gameFramework/by;	a	historyType
 	f	I	b	maxValue
@@ -12524,6 +12529,10 @@ c	com/corrodinggames/rts/gameFramework/j/ae	com/corrodinggames/rts/gameFramework
 	m	()Ljava/lang/String;	S	getOwnClientIdHashed
 	m	()Ljava/util/ArrayList;	y	getLocalIpAddressList
 	m	()Ljava/net/InetAddress;	z	getBroadcastAddress
+	m	()Ljava/lang/String;	U	getCurrentServerId
+	m	()Ljava/lang/String;	W	getMachineKey
+	m	(Lcom/corrodinggames/rts/gameFramework/j/bi;)Z	e	isPacketFiltered
+	m	(Z)Ljava/util/ArrayList;	e	getLocalIpAddresses
 c	com/corrodinggames/rts/gameFramework/j/af	com/corrodinggames/rts/gameFramework/network/BlockingPasswordPrompt
 	f	Ljava/lang/Object;	a	completionLock
 	m	()V	a	onCancel
