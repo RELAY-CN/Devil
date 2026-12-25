@@ -4907,6 +4907,8 @@ c	com/corrodinggames/rts/game/units/custom/ab	com/corrodinggames/rts/game/units/
 c	com/corrodinggames/rts/game/units/custom/ac	com/corrodinggames/rts/game/units/custom/MissingUnitInfo
 	f	Ljava/lang/String;	a	modName
 	f	I	b	matchedUnitCount
+	f	I	c	missingUnitCount
+	f	I	d	checksumMismatchCount
 c	com/corrodinggames/rts/game/units/custom/ad	com/corrodinggames/rts/game/units/custom/CustomUnitMetadataSpawnAt
 	f	Lcom/corrodinggames/rts/game/units/custom/ad;	a	emptyResourcePools_asNeutral
 	f	Lcom/corrodinggames/rts/game/units/custom/ad;	b	emptyOrOccupiedResourcePools_asNeutral
@@ -10454,6 +10456,22 @@ c	com/corrodinggames/rts/gameFramework/c	com/corrodinggames/rts/gameFramework/Co
 	m	()V	c	issueAllCommands
 	m	()V	d	issueCommandsForFrame
 	f	Ljava/util/ArrayList;	c	issuedCommands
+c	com/corrodinggames/rts/gameFramework/c/a	com/corrodinggames/rts/gameFramework/debug/DebugServer
+	f	Z	a	enabled
+	f	Z	b	openSocket
+	f	Z	c	memoryDebug
+	f	Z	d	mapDebug
+	f	F	e	gcTimer
+	f	Z	f	firstTick
+	f	Ljava/net/ServerSocket;	h	serverSocket
+	f	Z	i	running
+	m	()V	a	init
+	m	(Ljava/lang/String;)Ljava/lang/String;	a	handleCommand
+c	com/corrodinggames/rts/gameFramework/c/b	com/corrodinggames/rts/gameFramework/debug/DebugServerConnection
+	f	Ljava/net/Socket;	a	socket
+	f	Lcom/corrodinggames/rts/gameFramework/c/a;	b	server
+c	com/corrodinggames/rts/gameFramework/c/c	com/corrodinggames/rts/gameFramework/debug/DebugServerTicker
+	f	Lcom/corrodinggames/rts/gameFramework/c/a;	a	server
 c	com/corrodinggames/rts/gameFramework/ca	com/corrodinggames/rts/gameFramework/StatsHandlerMergedTeamStats
 c	com/corrodinggames/rts/gameFramework/cb	com/corrodinggames/rts/gameFramework/StatsHandlerTeamHistory
 	f	I	a	teamId
@@ -12673,6 +12691,16 @@ c	com/corrodinggames/rts/gameFramework/j/bc	com/corrodinggames/rts/gameFramework
 	m	()V	a	closeServerSocket
 	m	(Z)V	a	openServerSocket
 	m	()V	b	recreateServerSocket
+	f	Z	b	connectionThrottleEnabled
+	f	J	g	lastIpAttemptResetMillis
+	f	Ljava/util/ArrayList;	k	ipConnectionAttempts
+	f	Ljava/lang/Object;	l	ipConnectionAttemptsLock
+	f	I	m	uniqueConnectionAttempts
+	f	I	n	acceptedCount
+	f	Z	o	lockdownLogged
+	f	Z	p	uniqueLimitLogged
+	f	Z	q	sameIpLimitLogged
+	m	(Ljava/net/InetAddress;Z)Z	a	isIpAllowed
 c	com/corrodinggames/rts/gameFramework/j/bd	com/corrodinggames/rts/gameFramework/network/NewConnectionFilter
 	m	(Ljava/net/SocketAddress;)Z	a	accept
 	f	Lcom/corrodinggames/rts/gameFramework/j/bc;	a	worker
@@ -12680,6 +12708,8 @@ c	com/corrodinggames/rts/gameFramework/j/be	com/corrodinggames/rts/gameFramework
 	f	Ljava/net/InetAddress;	a	address
 	f	I	b	attemptCount
 	f	Lcom/corrodinggames/rts/gameFramework/j/bc;	e	worker
+	f	Z	c	limitLogged
+	f	Z	d	excessiveLogged
 c	com/corrodinggames/rts/gameFramework/j/bg	com/corrodinggames/rts/gameFramework/net/OutputNetStream
 	m	(Ljava/lang/String;)V	e	endBlock
 	f	Ljava/io/ByteArrayOutputStream;	a	byteStream
