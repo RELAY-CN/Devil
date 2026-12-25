@@ -3,7 +3,7 @@ import java.lang.invoke.MethodType;
 import java.net.URLClassLoader;
 import java.nio.file.Path;
 
-/** 验证原版资源集合的缩放副本、区间扣除和锁定行为。 */
+/** 验证原版资源集合的缩放、扣除、锁定与动态价格的位掩码。 */
 public class AndroidResourceAmountsSmoke {
     private static void check(double expected, double actual) {
         if (expected != actual) {
@@ -57,7 +57,24 @@ public class AndroidResourceAmountsSmoke {
                 }
             }
             check(0.0, (double) get.invoke(empty, key));
-            System.out.println("Verified scaled resource copy, inclusive subtraction bounds and locked writes");
+            var price = loader.loadClass("com.corrodinggames.rts.game.units.custom.price.DynamicResourcePrice");
+            var priceLookup = MethodHandles.privateLookupIn(price, MethodHandles.lookup());
+            var bitsType = MethodType.methodType(boolean.class, int.class, int.class);
+            var allBits = priceLookup.findStatic(price, "containsAllBits", bitsType);
+            var anyBits = priceLookup.findStatic(price, "containsAnyBits", bitsType);
+            // 零掩码与符号位能区分全部位检查和任一位检查。
+            if (!(boolean) allBits.invoke(0, 0) || (boolean) anyBits.invoke(-1, 0)) {
+                throw new AssertionError("Incorrect empty mask semantics");
+            }
+            for (int bit = 0; bit < Integer.SIZE; bit++) {
+                int mask = 1 << bit;
+                if (!(boolean) allBits.invoke(-1, mask) || !(boolean) anyBits.invoke(mask, mask)
+                        || (boolean) allBits.invoke(~mask, mask) || (boolean) anyBits.invoke(~mask, mask)
+                        || (boolean) allBits.invoke(mask, -1) || !(boolean) anyBits.invoke(mask, -1)) {
+                    throw new AssertionError("Incorrect flag mask at bit " + bit);
+                }
+            }
+            System.out.println("Verified resource copy, subtraction bounds, locked writes and 32-bit price masks");
         }
     }
 }
