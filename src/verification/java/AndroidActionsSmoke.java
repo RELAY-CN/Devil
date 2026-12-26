@@ -3,12 +3,38 @@ import java.lang.invoke.MethodType;
 import java.net.URLClassLoader;
 import java.nio.file.Path;
 
-/** 在原版命名 JAR 上检查动作编号、界面文本与虚方法分派。 */
+/** 在原版命名 JAR 上检查动作编号、界面文本、虚方法分派与按钮闪烁。 */
 public class AndroidActionsSmoke {
     private static void require(boolean condition, String message) {
         if (!condition) {
             throw new AssertionError(message);
         }
+    }
+
+    private static void checkButtonEffects(ClassLoader loader, Class<?> action, Object chat) throws Throwable {
+        var effect = loader.loadClass("com.corrodinggames.rts.gameFramework.gui.ActionButtonEffect");
+        var unit = loader.loadClass("com.corrodinggames.rts.game.units.Unit");
+        var lookup = MethodHandles.privateLookupIn(effect, MethodHandles.lookup());
+        var add = lookup.findStatic(effect, "addEffect",
+                MethodType.methodType(void.class, unit, action, boolean.class, boolean.class));
+        var flash = lookup.findStatic(effect, "getFlashValue",
+                MethodType.methodType(float.class, unit, action, boolean.class));
+        var find = lookup.findStatic(effect, "getEffect", MethodType.methodType(effect, unit, action, boolean.class));
+        var tooltip = lookup.findGetter(effect, "inTooltip", boolean.class);
+        var tick = lookup.findStatic(effect, "tick", MethodType.methodType(void.class, float.class));
+
+        // 以同一空单位和动作隔离显示位置。两个位置起初使用相同的增减方向。
+        Object key = null;
+        add.invoke(key, chat, false, false);
+        add.invoke(key, chat, false, true);
+        require(!(boolean) tooltip.invoke(find.invoke(key, chat, false))
+                && (boolean) tooltip.invoke(find.invoke(key, chat, true)), "tooltip cache key");
+        add.invoke(key, chat, true, true);
+        tick.invoke(5f);
+        require((float) flash.invoke(key, chat, false) == 0.5f
+                && (float) flash.invoke(key, chat, true) == -0.5f, "independent button effects");
+        tick.invoke(5f);
+        require(find.invoke(key, chat, false) == null && find.invoke(key, chat, true) == null, "expired effects");
     }
 
     /**
@@ -69,7 +95,8 @@ public class AndroidActionsSmoke {
             var setId = lookup.findVirtual(action, "setActionId", MethodType.methodType(void.class, String.class));
             setId.invoke(ping, "custom");
             require(lookupId.invoke("custom") == getId.invoke(ping), "updated action id");
-            System.out.println("Verified action ids, shortcut text, types and display flags: " + args[0]);
+            checkButtonEffects(loader, action, chat);
+            System.out.println("Verified action ids, shortcut text, types, display flags and button effects: " + args[0]);
         }
     }
 }

@@ -37,6 +37,47 @@ public class AndroidResourceAmountsSmoke {
             // 集合按引用比较资源。用同一个空键隔离运算，避免初始化依赖 Android Context 的内置资源。
             Object key = null;
             set.invoke(source, key, 2.5);
+            var copyFrom = lookup.findVirtual(stored, "copyFrom", MethodType.methodType(void.class, stored));
+            var setTo = lookup.findVirtual(stored, "setTo", MethodType.methodType(void.class, stored));
+            var copied = lookup.findConstructor(stored, MethodType.methodType(void.class)).invoke();
+            set.invoke(copied, key, 8.0);
+            copyFrom.invoke(copied, source);
+            check(2.5, (double) get.invoke(copied, key));
+            set.invoke(copied, key, 8.0);
+            check(2.5, (double) get.invoke(source, key));
+            var restored = lookup.findConstructor(stored, MethodType.methodType(void.class)).invoke();
+            set.invoke(restored, key, 9.0);
+            setTo.invoke(restored, source);
+            check(2.5, (double) get.invoke(restored, key));
+            set.invoke(restored, key, 9.0);
+            check(2.5, (double) get.invoke(source, key));
+            var resourceLookup = MethodHandles.privateLookupIn(stored, MethodHandles.lookup());
+            var addPriceAmount = resourceLookup.findVirtual(stored, "addPriceAmount",
+                    MethodType.methodType(void.class, resource, double.class));
+            var priceAmount = lookup.findConstructor(stored, MethodType.methodType(void.class)).invoke();
+            set.invoke(priceAmount, key, 2.5);
+            addPriceAmount.invoke(priceAmount, key, 1.25);
+            addPriceAmount.invoke(priceAmount, key, -0.5);
+            addPriceAmount.invoke(priceAmount, key, 0.0);
+            check(3.25, (double) get.invoke(priceAmount, key));
+            var newPriceAmount = lookup.findConstructor(stored, MethodType.methodType(void.class)).invoke();
+            addPriceAmount.invoke(newPriceAmount, key, 0.0);
+            if (!(boolean) lookup.findVirtual(stored, "isEmpty", MethodType.methodType(boolean.class))
+                    .invoke(newPriceAmount)) {
+                throw new AssertionError("Zero price amount created a stored resource");
+            }
+            addPriceAmount.invoke(newPriceAmount, key, 3.0);
+            check(3.0, (double) get.invoke(newPriceAmount, key));
+            var empty = lookup.findStaticGetter(stored, "EMPTY", stored).invoke();
+            try {
+                addPriceAmount.invoke(empty, key, 1.0);
+                throw new AssertionError("Locked resources accepted a price amount");
+            } catch (RuntimeException expected) {
+                if (!"StoredResources are locked".equals(expected.getMessage())) {
+                    throw expected;
+                }
+            }
+            check(0.0, (double) get.invoke(empty, key));
             var copy = scale.invoke(source, 1.5);
             check(3.75, (double) get.invoke(copy, key));
             subtractRange.invoke(copy, source, 0.0, 2.0);
@@ -47,7 +88,6 @@ public class AndroidResourceAmountsSmoke {
             subtract.invoke(copy, source);
             check(-1.25, (double) get.invoke(copy, key));
             check(2.5, (double) get.invoke(source, key));
-            var empty = lookup.findStaticGetter(stored, "EMPTY", stored).invoke();
             try {
                 subtract.invoke(empty, source);
                 throw new AssertionError("Locked resources accepted subtraction");
@@ -74,7 +114,7 @@ public class AndroidResourceAmountsSmoke {
                     throw new AssertionError("Incorrect flag mask at bit " + bit);
                 }
             }
-            System.out.println("Verified resource copy, subtraction bounds, locked writes and 32-bit price masks");
+            System.out.println("Verified resource copies, price amounts, subtraction bounds, locked writes and 32-bit price masks");
         }
     }
 }
