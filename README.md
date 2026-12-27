@@ -4,11 +4,21 @@
 
 不同版本中的混淆类名、方法名和字段名会变化。Devil 从字符串锚点、方法签名、继承关系和上下文数据流中确认职责，把规则匹配结果写成 Tiny v2 映射，并保留原始签名与证据，便于阅读、对照和重建命名 JAR。
 
-[映射规则与验证](docs/mappings.md) · [Java-Doc](docs/java-doc.md) · [CC0 许可证](LICENSE.md)
+[映射规则与验证](docs/mappings.md) · [发布规范](docs/releases.md) · [Java-Doc](docs/java-doc.md) · [CC0 许可证](LICENSE.md)
 
 ![Devil 跨版本映射流程：原版字节码经规则核对生成 Tiny 与证据，再重建核验](docs/images/mapping-pipeline.svg)
 
 *映射生成与命名 JAR 重建原理图。*
+
+## 版本与支持状态
+
+当前 LTS 主线为《铁锈战争》1.15 正式版。下表列出已验证的游戏样本和对应的 Devil 发布情况。
+
+| 游戏版本 | 样本平台 | 状态 | Devil 最新发布 |
+| --- | --- | --- | --- |
+| 1.15 | 桌面、Android | LTS | [1.15-0.0.1+31fa043](https://github.com/RELAY-CN/Devil/releases/tag/1.15-0.0.1%2B31fa043) |
+| 1.14 | 桌面 | 历史映射样本 | 映射随 LTS 版提供 |
+| 1.13.3 | 桌面 | 历史映射样本 | 映射随 LTS 版提供 |
 
 ## 从证据到映射
 
@@ -51,6 +61,6 @@ gradle verifyMappings -Pgame114=/games/1.14/game-lib.jar -Pgame115=/games/1.15/g
 
 ## 许可证
 
-Devil Project 由 QuickLinkX Team 维护，许可文本见 [CC0 1.0 Universal](LICENSE.md)。游戏程序和素材的权利归其各自权利人。
+Devil Project 由 RELAY-CN Team 维护，许可文本见 [CC0 1.0 Universal](LICENSE.md)。游戏程序和素材的权利归其各自权利人。
 
 感谢 [Anvil](https://github.com/RWPP-Team/Anvil)、[Tape](https://github.com/TapeRTS/Tape)、[RWPP](https://github.com/RWPP-Team/RWPP) 和 [RUDP](https://github.com/GermanCoding/RUDP) 项目。

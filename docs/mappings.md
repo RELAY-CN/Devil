@@ -1,6 +1,6 @@
 # 多版本映射
 
-Devil Project 由 QuickLinkX Team 维护，映射以 [CC0](../LICENSE.md) 提供。原项目说明为「For non-commercial use/study only」。
+Devil Project 由 RELAY-CN Team 维护，映射以 [CC0](../LICENSE.md) 提供。原项目说明为「For non-commercial use/study only」。
 
 桌面 1.13.3、1.14 和 1.15 使用同一套规则生成映射。先按职责确认类，再在该类内确认方法，最后沿读写、调用参数和 JVM 槽位确认变量。类用 PascalCase，方法用动词开头的 lowerCamelCase，变量用表示用途的 lowerCamelCase。带单位的值保留 `Nanos` 或 `Millis` 后缀。部分名称按用途补充，不保证与原始源码拼写一致。
 
