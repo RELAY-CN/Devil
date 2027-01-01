@@ -6,8 +6,6 @@ import org.objectweb.asm.tree.*
 import java.nio.file.Files
 import java.nio.file.Path
 
-private data class ContextRule(val parts: List<String>, val source: String)
-private data class ContextFieldLookup(val declaration: MemberKey? = null, val complete: Boolean = true)
 private val contextInvocations = mapOf("virtual" to INVOKEVIRTUAL, "static" to INVOKESTATIC, "interface" to INVOKEINTERFACE)
 
 private fun AbstractInsnNode?.fieldRead(): FieldInsnNode? =
@@ -19,6 +17,9 @@ private fun AbstractInsnNode?.literal(): Boolean = this != null &&
 
 /** 上下文规则显式声明语义种子和数据流关系，不按配置键自动猜字段名。 */
 internal class ContextRules(path: Path) {
+    private data class ContextRule(val parts: List<String>, val source: String)
+    private data class ContextFieldLookup(val declaration: MemberKey? = null, val complete: Boolean = true)
+
     private val rules: List<ContextRule>
     init {
         val lines = Files.readAllLines(path)

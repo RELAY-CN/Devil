@@ -7,43 +7,43 @@ import org.objectweb.asm.tree.analysis.Analyzer
 import org.objectweb.asm.tree.analysis.SourceInterpreter
 import org.objectweb.asm.tree.analysis.SourceValue
 
-/** ASM 负责栈、宽值、控制流和异常边；这里只定义哪些操作保留同一个值来源。 */
-private class OriginInterpreter : SourceInterpreter(ASM9) {
-    private val unknown = LabelNode()
-    val parameters = mutableMapOf<AbstractInsnNode, Int>()
-
-    override fun newValue(type: Type?): SourceValue? =
-        super.newValue(type)?.let { SourceValue(it.size, unknown) }
-
-    override fun newParameterValue(isInstanceMethod: Boolean, local: Int, type: Type): SourceValue =
-        SourceValue(type.size, LabelNode().also { parameters[it] = local })
-
-    override fun copyOperation(insn: AbstractInsnNode, value: SourceValue): SourceValue = value
-
-    override fun unaryOperation(insn: AbstractInsnNode, value: SourceValue): SourceValue =
-        if (insn.opcode == CHECKCAST) value else super.unaryOperation(insn, value)
-
-    override fun naryOperation(insn: AbstractInsnNode, values: MutableList<out SourceValue>): SourceValue {
-        if (insn is MethodInsnNode && insn.opcode == INVOKEVIRTUAL && values.size == 1) {
-            val unbox = when (insn.owner) {
-                "java/lang/Boolean" -> "booleanValue" to "Z"
-                "java/lang/Byte" -> "byteValue" to "B"
-                "java/lang/Character" -> "charValue" to "C"
-                "java/lang/Short" -> "shortValue" to "S"
-                "java/lang/Integer" -> "intValue" to "I"
-                "java/lang/Long" -> "longValue" to "J"
-                "java/lang/Float" -> "floatValue" to "F"
-                "java/lang/Double" -> "doubleValue" to "D"
-                else -> null
-            }
-            if (unbox != null && insn.name == unbox.first && insn.desc == "()${unbox.second}")
-                return SourceValue(Type.getReturnType(insn.desc).size, values.single().insns)
-        }
-        return super.naryOperation(insn, values)
-    }
-}
-
 internal class ContextFlow(owner: String, val method: MethodNode) {
+    /** ASM 负责栈、宽值、控制流和异常边；这里只定义哪些操作保留同一个值来源。 */
+    private class OriginInterpreter : SourceInterpreter(ASM9) {
+        private val unknown = LabelNode()
+        val parameters = mutableMapOf<AbstractInsnNode, Int>()
+
+        override fun newValue(type: Type?): SourceValue? =
+            super.newValue(type)?.let { SourceValue(it.size, unknown) }
+
+        override fun newParameterValue(isInstanceMethod: Boolean, local: Int, type: Type): SourceValue =
+            SourceValue(type.size, LabelNode().also { parameters[it] = local })
+
+        override fun copyOperation(insn: AbstractInsnNode, value: SourceValue): SourceValue = value
+
+        override fun unaryOperation(insn: AbstractInsnNode, value: SourceValue): SourceValue =
+            if (insn.opcode == CHECKCAST) value else super.unaryOperation(insn, value)
+
+        override fun naryOperation(insn: AbstractInsnNode, values: MutableList<out SourceValue>): SourceValue {
+            if (insn is MethodInsnNode && insn.opcode == INVOKEVIRTUAL && values.size == 1) {
+                val unbox = when (insn.owner) {
+                    "java/lang/Boolean" -> "booleanValue" to "Z"
+                    "java/lang/Byte" -> "byteValue" to "B"
+                    "java/lang/Character" -> "charValue" to "C"
+                    "java/lang/Short" -> "shortValue" to "S"
+                    "java/lang/Integer" -> "intValue" to "I"
+                    "java/lang/Long" -> "longValue" to "J"
+                    "java/lang/Float" -> "floatValue" to "F"
+                    "java/lang/Double" -> "doubleValue" to "D"
+                    else -> null
+                }
+                if (unbox != null && insn.name == unbox.first && insn.desc == "()${unbox.second}")
+                    return SourceValue(Type.getReturnType(insn.desc).size, values.single().insns)
+            }
+            return super.naryOperation(insn, values)
+        }
+    }
+
     private val interpreter = OriginInterpreter()
     private val frames = Analyzer(interpreter).analyze(owner, method)
     private val positions = method.instructions.withIndex().associate { it.value to it.index }
